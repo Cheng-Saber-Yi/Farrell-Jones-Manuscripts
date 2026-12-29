@@ -1,0 +1,1141 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+
+\newcommand{\J}{\mathcal J}
+\newcommand{\GG}{\widetilde G}
+\newcommand{\RR}{\widetilde R}
+\newcommand{\U}{\mathcal U}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Om}{\Omega}
+\newcommand{\K}{\mathbf K}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\F}{\mathcal F}
+\newcommand{\N}{\mathbf N}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\perf}{\operatorname{Perf}}
+\newcommand{\cof}{\operatorname{cofib}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\HH}{\mathbf H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Or}{\operatorname{Or}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\loc}{\operatorname{Loc}}
+\newcommand{\thick}{\operatorname{thick}}
+\newcommand{\tensor}{\otimes^{\mathbf L}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\VC}{\mathrm{VCyc}}
+\newcommand{\Ob}{\mathcal O}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Comm}{\operatorname{Comm}}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\la}{\lambda}
+\newcommand{\Cyc}{\mathrm{Cyc}}
+\newcommand{\Zunit}{\mathbb Z\ltimes}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\coker}{\operatorname{coker}}
+
+\newcommand{\NK}{\mathrm{NK}}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\vc}{\mathrm{VCyc}}
+
+\newcommand{\cA}{\mathscr A}
+\newcommand{\nk}{\mathbf{NK}}
+\newcommand{\Aug}{\operatorname{Aug}}
+
+\newcommand{\OO}{\mathcal O}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Dt}{\operatorname{Dtr}}
+\newcommand{\HHh}{\operatorname{HH}}
+\newcommand{\Fin}{\mathrm{Fin}}
+\newcommand{\Sus}{\mathcal S}
+\newcommand{\kerp}{\kappa}
+
+\title[Integral traces and assembly]{Integral Dennis traces, local orbit tests and delayed cancellation in algebraic K-theory}
+\date{}
+\begin{document}
+\begin{abstract}
+We give a criterion for ordinary injectivity of virtually cyclic assembly
+in all degrees with additive coefficients for a fixed discrete group.
+It involves the integral Dennis trace in degree two and a local test on
+degree-zero orbit images for certain finite-by-cyclic subgroups.
+For torsion-free groups only the trace condition remains.
+We realize a trace discrepancy by a projection with two nonzero columns
+at most, preserving its additive order at every positive stage of a join
+model. We construct classes of infinite order up to any prescribed
+stage at least two which vanish at the next stage.
+The examples die under passage to the full assembly source.
+\end{abstract}
+\maketitle
+\section{Introduction}
+A class in the kernel of an assembly map need not come equipped with
+a class at a single orbit. Even a sum of orbit classes can be zero at
+the point without its individual summands being zero there.
+We treat this issue by changing the coefficient via a pullback of rings.
+This permits one to test a single orbit at a time while keeping all the
+relations imposed by the ambient group.
+
+We use integral nonconnective algebraic K-theory. An action on an additive
+category is written as a left action, with inversion converting the
+right-action convention. A graded ring is associative and unital with
+a direct sum grading. The unit has neutral degree. For a subgroup $H$
+we write $R_H=\bigoplus_{h\in H} R_h$.
+A finite homogeneous presentation has finitely many homogeneous generators
+and homogeneous relations over $\Z$. We use the ordinary Dennis trace
+from $K_2$ to Hochschild homology over $\Z$. Its bar formula is recalled
+in Section~\ref{discrepancy}.
+For a discrete group $G$ let $S^\F(R)\to\K(R)$ denote assembly for a family $\F$ and a unital $G$-graded ring $R$. We write $a_i^\F$ for its effect on $\pi_i$, $V_{H,i}^\F$ for the image from the whole orbit $G/H$, and suppress $\F$ for $\VC$. Let $F_i^S$ denote the image from $S_i^{\Fin}$ in $S_i$ and $F_i$ its image at the point. Consider the following two conditions.
+\begin{itemize}
+\item[(T)] For every finitely homogeneously presented unital $G$-graded ring $R$,
+$\Dt K_2(R)=\Dt(\im a_2(R))$ in ordinary $\HHh_2(R/\Z)$.
+\item[(D)] For each prime $p$ and subgroup $D=P\rtimes_\beta\ang s\le G$ with $P$ a nontrivial finite $p$-group, $|s|=\infty$ and $\beta$ of $p$-power order including one, one has
+\[
+       (V_{D,0}(R)\cap\ker a_0(R))_{(p)}=0
+\]
+for every unital graded $R$.
+\end{itemize}
+\begin{theorem}\label{main}
+The conjunction of \textup{(T)} and \textup{(D)} is equivalent to ordinary injectivity of assembly from $\VC$ to a point in all integer degrees for all small additive $G$-categories. In \textup{(D)} one can use only finite homogeneous presentations. There is a two-direction unit test at fixed $G$ and a one-direction test after quantifying over all ambient groups, as specified in Sections~\ref{units}--\ref{ambient}.
+\end{theorem}
+
+In particular, for a torsion-free group the criterion is just (T).
+The theorem leaves the tests open in general and makes no assertion
+of surjectivity or of a natural retraction.
+The fixed-prime calculation uses integral rings throughout.
+
+For the second result let
+\[
+  \U_G=\coprod_{H\in\VC(G)}G/H,\qquad
+  \J_j^G=(\U_G)^{*(j+1)}.
+\]
+We include the initial factors at each transition. The union is a
+model for $E_{\VC}G$ by taking fixed points.
+Write $L^G_{i,j}(A)$
+for the $i$-th homology of this space with the coefficient
+of a unital $G$-graded ring $A$, and $a^G_{i,j}$ for collapse
+to a point. Allow $j=\infty$, the union model for $E_\vc G$.
+Put
+\[
+ Q_j(A)=\Dt_A K_2(A)/\Dt_A(\im a^G_{2,j}(A))
+         \qquad(1\le j\le\infty).
+\]
+Use integral Hochschild chains over $\Z$.
+
+Thus $S_i(R)=L^G_{i,\infty}(R)$, and (T) says that $Q_\infty(R)=0$
+for the indicated rings. In Section~\ref{columns} we construct one
+projection representing the orders of a given discrepancy through
+all the positive stages, with a change of group and coefficient.
+
+\begin{theorem}\label{late}
+For every integer $d\ge2$, over $G=\Z^{d+2}$ there is a finitely
+homogeneously presented graded ring $A$ and a class $\xi\in K_2(A)$
+such that the image of $\Dt_A\xi$ has infinite order in $Q_j(A)$
+for $1\le j\le d$ and is zero in $Q_{d+1}(A)$.
+The same orders occur for one two-column projection difference in
+degree zero over a torsion-free two-generator group.
+\end{theorem}
+
+The two conclusions measure different phenomena. The criterion uses
+the entire source. The stage at which a witness can first be found
+is a separate question, even when the group is free abelian.
+
+We first separate orbit images, compute the finite-group inductions and
+derive the finite-family consequence of the trace test. A labelled
+algebra construction passes from vertices to a whole assembly source.
+We then prove the criterion, before turning to the finite-stage
+constructions. The public inputs on excision and tensor algebras are
+from \cite{LT1,LT2}. The passage between families relies on \cite{LS2}.
+\section{Positions, excision, and the first summand}\label{cone}
+For a left $G$-set $X$ use the additive hull of the category with objects $x\in X$ and entries $x\to y$ in $\bigoplus_{gx=y}R_g$. Use nonconnective $K$ after passage to perfect objects. Write $E_R(X)$ for its spectrum. A map of sets pushes positions forward, preserving the degree of each entry. For a $G$-CW complex $Y$ our homology spectrum is the homotopy coend
+\[
+       \int^{G/H\in\Or(G)}
+          (Y^H)_+\wedge E_R(G/H).
+\]
+In particular $S^\F(R)$ is computed by the colimit of the orbit diagram over $\Or_\F(G)$ and the map to $E_R(G/G)$ is induced by collapse. All diagram limits and colimits of spectra are derived.
+
+For an additive category take a finite sum $B$ of test objects and $R_g=\Hom(gB,B)$, with multiplication $u_g\,g(v_h)$. The category on the translates of $B$ has entries $R_{y^{-1}x}$ from $xB$ to $yB$. In transport the pair $(z,xB)$ goes to $x^{-1}z$ and the label $h$ from $(z,xB)$ to $(w,yB)$ gives degree $y^{-1}hx$. This is fully faithful and dense up to sums and retracts. Taking all finite test lists recovers the original diagram by filtered colimits. Conversely the translate category is a coefficient category for any such $R$. Formal direct sums handle the biproduct choices. This comparison applies to the point and to every family at once.
+
+For a nonempty list $(r_i)$ in $G$ regrade a matrix entry of old degree $g$ in slot $(i,j)$ by $r_i^{-1}g r_j$. Denote the new ring by $R'$. Expanding at $x$ gives the list $(r_i x)_i$. The condition on arrows agrees entry by entry. Diagonal slot projections are neutral and give all old objects as summands. This proves a natural Morita equivalence on the entire diagram. If a unital ring $C$ has support in $H\in\F$, its diagram is restriction of sets to $H$ followed by the $H$-diagram. This follows on orbits by the formula and on complexes by cellular extension, including disjoint unions. Thus assembly is an equivalence since $(E_\F G)|_H$ is $H$-contractible. Insertion at $1H$ is an inverse on groups by composition to the point. A finite direct product of such coefficients splits by its central neutral idempotents, allowing a different $H$ in each factor.
+
+Write $\Gamma R$ for row- and column-finite infinite matrices with a common finite set of degrees, and $\Sus R=\Gamma R/M_\infty R$ for the quotient by finite matrices. For any unital graded $f:C\to R'$ set
+\[
+                 A_f=\Gamma R'\times_{\Sus R'}\Sus C.
+\]
+The maps from $C$ need not be injective. The first-corner map on a position is interpreted as the object cut out by the first coordinate idempotent.
+
+\begin{lemma}\label{cf}
+There is a natural exact triangle
+\[
+                 E_C\longrightarrow E_{R'}\longrightarrow E_{A_f}
+                          \longrightarrow\Sigma E_C.                   \tag{1}
+\]
+The second arrow preserves orbit images and images from smaller families.
+\end{lemma}
+\begin{proof}
+Compare $\Gamma C\to \Sus C$ with $A_f\to\Sus C$. At a finite list of positions the kernels in the two rows are finite matrices over the corresponding position rings for $C$ and $R'$. Lifts of homogeneous entries exist degree by degree. The initial finite diagonal idempotents are common local units within either extension. Its ideal is a filtered union of the resulting one-sided projectives and is idempotent, so the quotient is Tor-unital. Thus excision \cite[Corollary 1.4 and Lemma 2.14]{LT1} identifies each fiber with the finite matrix term, using the split unitization of that ideal. This term is naturally identified by the first corner with the original position theory, by taking finite corners. Here and below a spectrum is $n$-connective if its homotopy groups below $n$ vanish.
+
+In more detail these comparisons use the subcategory selected by the first coordinate on every object, followed by the fiber map from its strictly zero composite in the quotient. Matrix Morita equivalence checks this map on finite lists. It is defined before making the finite-list choices, also for a map of sets that identifies positions. Taking unions is therefore legitimate. The middle cone over $C$ has zero $K$ by the endofunctor copying each matrix in countably many diagonal blocks, using a fixed bijection of indices. The sum of one copy and that functor is isomorphic to the functor by neutral reindexing matrices. Entries keep a common finite degree set. The cofibers of the vertical comparison of the two rows now give (1). Applying the same argument to $\Gamma C$ alone gives $E_{\Sus C}\simeq\Sigma E_C$.
+\end{proof}
+
+\subsection*{Comparison of models}
+Here is one way to check compatibility with the additive-category
+model used in the assembly theorems. The natural map from split
+connective theory to the localizing theory of perfect complexes is an
+isomorphism in positive degrees by cofinality and the bounded complex
+comparison (see also \cite[Section 9]{BGT}). It respects the paths of
+natural isomorphisms, induced in both cases by the same isomorphisms
+of complexes concentrated in degree zero. The untwisted
+Bass--Heller--Swan transformation for the latter theory is an equivalence.
+Indeed this holds in degrees at least two by the positive comparison
+and the connective fundamental theorem. To shift this assertion on
+a ring $D$, apply the first-corner argument above to the ungraded cone
+on $D$, also after adjoining polynomial or Laurent variables to the
+extension. Its ideal then consists of finite matrices over the
+corresponding variable ring and the same copying functor works
+coefficientwise. Thus passing from $D$ to $\Sus D$ suspends the entire
+transformation, including the path of multiplication by the variable
+and the evaluation fibers. Iteration gives all degrees. For an additive
+category take the filtered union over finite lists, using the additive
+closures of the lists and their sum generators also for the variable
+categories. Now \cite[Corollary 3.7, Theorem 4.2 and Remark 4.5]{LS0}
+give natural equivalences after delooping, since the target is already
+contracted in every degree. This gives comparison on diagrams.
+
+\begin{lemma}\label{sum}
+Fix a list of subgroups in a family $\F$. Suppose for every coefficient ring, in a fixed degree and after a fixed flat localization, that each listed orbit image meets the point kernel trivially. Then their sum has this property. An additional arbitrary element of the image of a whole smaller family may be included if that image also has the property for every ring.
+\end{lemma}
+\begin{proof}
+Induct on the number of orbit terms, aggregating the smaller family terms into one. Regrade using the first orbit's finite list of positions $r_iH$. Its class now comes from $C=(R')_H$, the subring with support restricted to $H$, at $1H$. This works for arbitrary projectives by taking summands of finite lists and using the initial Morita equivalence. Use (1) for its inclusion.
+
+The first term vanishes on the cone. Every other term still lies in its assigned image and their sum on the cone lies in the point kernel. Induction kills this sum there. Exactness after localization lifts the \emph{whole original sum} from $S^\F(C)$. It is now in the first orbit image and still in the point kernel, so the hypothesis kills it. No individual target vanishing was used. The induction with no orbit terms uses precisely the smaller family assumption.
+\end{proof}
+
+For fixed degrees, a single zero-degree orbit class with zero point image descends with that relation to a finite homogeneous presentation. Indeed finite idempotents, a stable isomorphism and its inverse after adding a common summand, and their identities use only finitely many homogeneous pieces and equations. This also follows by filtered colimits and exactness. Localized kernels are localizations of integral ones. Thus the hypothesis in (D) can be used on cones and shifted rings with no presentation bound.
+
+\section{A direct integral calculation of the local inputs}\label{swan}
+In this section $K$ denotes a group, as distinct from the functor $\K$. Let $H=K\rtimes_\alpha\ang t\le G$ with $K$ finite. Fix $p$. In a matrix algebra over a graded ring at the position $1H$, take $Y=\sum_{h\in Kt}Y_h$ with $Y^m=0$, $m\ge2$. We prove that a positive multiple of $[1-Y]$ prime to $p$ comes from a finite sum of infinite cyclic or (D) orbits inside $H$. This also handles the negative direction by inverting $t$, and the sign $+$ by negating $Y$. There is no restriction on torsion of the underlying ring.
+
+Choose a multiple $N$ of $|\alpha|$ whose prime factors include those of $|K|\,|\alpha|$, with $r^{v_r(N)}>m$ for each $r\mid N$. For $K=1$ the conclusion is immediate. Put $F=K\rtimes C_N$ and let $\pi:H\to F$. Local Swan induction \cite[p.~210]{HL} applied to the unit gives in the integral Swan group
+\[
+      b_p[\Z]=\sum_L\Ind_L^F(\tau_L),\qquad p\nmid b_p,              \tag{2}
+\]
+where $L$ is $p$-hyperelementary with cyclic normal $p'$-subgroup $A'$ and $p$-group quotient, and $\tau_L$ is a virtual integral lattice. To clear an equality after localization one also clears its localization kernel. Send a lattice $M$ to the class of
+$1-\sum_h\rho_M(\pi h)\otimes Y_h$. This is well-defined since each degree of $Y^m$ vanishes separately, and additive by an integral basis adapted to a short exact sequence. Work inside the $H$-position ring throughout.
+
+
+For an actual induced lattice take representatives $r_i$ of $H/D$, $D=\pi^{-1}L$. The matrix $B$ subtracted from the identity has contribution from $i$ to $j$ when $hr_iD=r_jD$, with coefficient $\rho(\pi(r_j^{-1}hr_i))\otimes Y_h$. If the heights of $D$ are $q\Z$, then $q\mid N$ and $B$ advances height by one modulo $q$. Eliminating the levels $1,\ldots,q-1$ using their unit diagonal yields
+\[
+                     [1-B]=[1-Z],\qquad Z=(B^q)_{00}.
+\]
+Indeed the lower block is triangular unipotent and its finite inverse sums exactly the unique ordered path of levels back to zero. For $q=1$ this is the original equality. For $q\ge m$ the result is zero. Otherwise choose height-zero representatives in the zero layer by right multiplication in $D$. Shifting by them gives support in the height-$q$ part of $D$ and $Z^d=0$, $d=\lceil m/q\rceil$.
+
+For $r\mid |A'|$ the $r$-part of $A'$ has nonzero image in $C_N$ since the image of $L$ has order $N/q$, $r^{v_r(N)}>q$ and $L/A'$ is a $p$-group. Conjugation is trivial on that image. The automorphisms of a cyclic $r$-group trivial modulo $r$ form an $r$-group, including at $r=2$. Since the conjugation image is a $p$-group, it is trivial. Thus $L=A'\times P'$ for its Sylow $p$-group $P'$. Intersecting with $K$ gives $A\times P$ by coprimality. A height-$q$ element $s\in D$ centralizes $A$ and acts on $P$ with $p$-power order, by injectivity of $\pi$ on $K$.
+
+Separate $Z=\sum_{a\in A}Z_a$ by the $A$-coordinate of $(A\times P)s$, and set $W=\sum L_a\otimes Z_a$ for the left regular action. It satisfies $W^d=0$ by the grading, and commutes with all right translations $R_a$. Put $J=\sum R_a$, the all-ones matrix, and
+\[
+ b=\prod_{r\mid |A|} r^{v_r(|A|)+\lfloor\log_r(d-1)\rfloor}.
+\]
+Then $p\nmid b$ and $|A|\mid\binom bi$ for $0<i<d$ by $i\binom bi=b\binom{b-1}{i-1}$. In the truncated opposite group algebra, remove the lowest term successively in the group basis to factor
+\[
+        1+J\sum_{i=1}^{d-1}\frac{(-1)^i\binom bi}{|A|}\,v^i
+                \pmod {v^d}
+\]
+into integral powers of $1-R_a v^i$.
+
+Substitute $v=W$. Since $JW^i=J\otimes Z^i$, the left side has class $b[1-Z]$. Indeed for $S$ the indicated polynomial without $J$ or constant term, the rectangular elementary identity for $1+UV,1+VU$ gives
+$[1+J\otimes S(Z)]=[1+|A|S(Z)]=[(1-Z)^b]$.
+In $R_aW^i$ an entry of degree $a'k s^i$ from $c$ to $a'ca$ has new degree
+\[
+            (a'ca)^{-1} a'k s^i c=a^{-1}k s^i,\qquad k\in P .
+\]
+Thus its unit class comes from $P\rtimes\ang{a^{-1}s^i}$, cyclic if $P=1$ and otherwise of type (D). For nested shifts the original position list is expanded in order, the representatives $r_i$ first in the product $r_i c$. All shifts of this calculation lie in $H$, so projection to $G/H$ gives the original position. Taking common multiples over the finite branches of (2) proves the assertion. No exact order formula for a quotient by smaller orbits is needed.
+
+\section{From a zero-degree class to the two directions}\label{pencil}
+By the natural Laurent summand \cite[Theorem 0.1(i)]{LS1} a neutral central variable $v$ gives a split map from degree zero to degree one on the entire assembly arrow. The external product sends a projection $e$ to $1-e+ve$, and evaluation at $1$ kills it. For the retraction one can use the Laurent projection or the ordinary Toeplitz boundary. Indeed the unilateral shifts $u,w$ have $wu=1$, $uw=1-e_{00}$. The extension by finite matrices is exact by eventual diagonals and has local units as in Section~\ref{cone}. The lifts $1-e+ue,1-e+we$ give index $[e]$ up to a fixed common orientation. The Laurent map and its retraction are diagram maps. Agreement solely on the homotopy groups of individual orbits would not suffice.
+
+Take $x\in V_{H,0}\cap\ker a_0$ and let $X$ be its Laurent image. Regrade its positions so $X$ is represented at $1H$ by a unit $U$ with inverse in the $H$-supported ring. We recompute the pencil. Write $U=\sum_{j=0}^a U_j$ by heights $\ell+j$, $a\ge1$, allowing zero entries. Take the block matrix $L$ with top row $U_0,\ldots,U_{a-2},U_{a-1}+U_a$ and lower rows having $-1,1$ in successive positions. For $a=1$ the sole entry is $U$. Elementary operations give $[L]=[U]$.
+
+Regrade block $i$ by $t^{-i}$ starting at zero. The new height in slot $(i,j)$ is the old height plus $i-j$. Let $\theta$ be the height coaction with central variable $z$. If $d_0,d_1$ are the top and lower projections, then
+\[
+ \begin{gathered}
+ \theta(L)=(z^\ell d_0+d_1)(A+zB),\qquad L=A+B,\\
+ T=L^{-1}B,\quad (1-T+zT)^{-1}=\sum v_k z^k .
+ \end{gathered}
+\]
+This is a finite Laurent sum since $\theta$ preserves the inverse. All $v_k$ commute with $T$. From
+$(1-T)v_k+Tv_{k-1}=\delta_{k0}$ and $v_k=0$ for $|k|\ge b$ one gets $T^b v_0=(1-T)^b v_{-1}=0$ and then $T^b(1-T)^b=0$. The two coprime integral polynomial factors give complementary projections $p_0,p_1$ with $Tp_0,(1-T)p_1$ nilpotent. Form
+$N_+=p_0(1-T)^{-1}T$, $N_-=p_1T^{-1}(1-T)$ using corner inverses. The identity
+\[
+ \begin{split}
+  \theta(L^{-1})(z^\ell d_0+d_1)B
+    &=\sum_k v_k Tz^k\\
+    &=(1+zN_+)^{-1}N_++z^{-1}(1+z^{-1}N_-)^{-1}p_1
+ \end{split}
+\]
+has coefficients of heights $k+1$ on the left. At $0,-1,-2$ they are $N_+,p_1,-N_-$. In particular the projections have height zero, possibly with nontrivial $K$-labels. Put $W=L(1+N_++N_-)^{-1}$. Multiplying on the two corners gives
+\[
+   \theta(W)=(z^\ell d_0+d_1)W(p_0+zp_1),\qquad
+   L=W(1+N_+)(1+N_-).
+\]
+The terms $d_iWp_j$ and $p_jW^{-1}d_i$ are at opposite heights $\ell_i+j$ and $-\ell_i-j$, where $\ell_0=\ell,\ \ell_1=0$.
+
+On $G/K$ place $p_j$ at $t^{-j}K$, $d_i$ at $t^{\ell_i}K$. The blocks of $W$ give an isomorphism between the two sums with the indicated inverse. Connect both lists to their placements at $K$ by right translation on $G/K$, using that $t$ normalizes $K$. The two splittings of the identity at $K$ complete a loop in finite-family homology. Concretely one uses the natural map from the realization of the orbit diagram of infinite loop spaces to the infinite loop space of the spectrum colimit, adding the individual paths there.
+
+Projection to $G/H$ composes every translation with the same orbit map. The composition two-simplices identify those paths with constant paths after projection, leaving precisely $[W]$ at $1H$. A loop based at a nonzero object is translated to the zero component in the grouplike space. Hence
+\[
+                 X=w+y,\qquad w\in F_1^S,\quad
+                 y=j_H(1+N_+)+j_H(1+N_-),                         \tag{3}
+\]
+where $j_H$ denotes insertion at $1H$ followed by passage into $S_1$. This uses the full finite family.
+
+\section{The finite family and trace input}\label{trace}
+Condition (T) extends to all unital graded rings by lifting a $K_2$ class to a finite homogeneous presentation and pushing the witness forward. Suppose $C$ is supported in $H\le G$ virtually cyclic, $f:C\to R'$ is graded unital, and
+\[
+    L=\ker(K_i(C)\to K_i(R')),\qquad
+    L_S=\ker(K_i(C)\xrightarrow{a_i(C)^{-1}}S_i(C)\to S_i(R')) .
+\]
+Use (1) for $\Sus^{1-i}f$, $i=0,1$. Its last term is the suspension of the domain. The projection of $K_2$ of the cone ring to $K_2(\Sus^{2-i}C)$ has image $\sigma^{2-i}L$, and restricting to assembled classes gives $\sigma^{2-i}L_S$ by exactness on sources. Here $\sigma$ is the suspension isomorphism. Applying (T) and projecting traces gives
+\[
+                  L\subseteq L_S+\ker(\Dt\,\sigma^{2-i}).         \tag{4}
+\]
+The residual element automatically belongs to $L$ since $L_S\subseteq L$.
+
+For finite $H$ use the universal ring
+\[
+ U=\Z\ang{e_h:h\in H}/\left(\sum_{ab=d}e_ae_b-e_d:d\in H\right),
+ \qquad e=\sum e_h,\quad \deg e_h=h .
+\]
+Its underlying group is free. With $e_1$ highest in degree lexicographic order the leading terms of the relations $r_d$ are $e_1e_d$. The overlap ambiguity $e_1e_1e_d$ resolves by
+$\sum_a e_a r_{a^{-1}d}=\sum_b r_{db^{-1}}e_b$, with the other terms strictly lower. Monic reduction thus leaves a basis of irreducible words.
+
+
+\subsection*{Field calculation and the second test}
+For $k=\Q$ or $\mathbb F_p$ and a finite dimensional $k$-algebra $D$, write $B(D)$ for the coordinate algebra representing idempotents of $A\otimes_k D$ on associative unital $k$-algebras $A$. Thus $B(kH)=U\otimes k$. Let $\Phi_k(W)$ be the projective class obtained by evaluating the $D$-coordinate in a finite left $D$-module $W$. Exact sequences give triangular idempotents and additivity. We need
+\[
+ K_0(B(D))=\Z[1]\oplus\Phi_k G_0(D),\qquad B(D)\text{ right hereditary}.  \tag{5}
+\]
+Indeed maps out of $B(D)$ lift over square-zero extensions by lifting idempotents. Applying this to split extensions by bimodules shows projectivity of the bimodule of one-forms by the derivation lifting criterion. The length-one bimodule resolution of $B(D)$ then gives a projective resolution of every right module by tensoring over $B(D)$, since $k$ is a field. This implies right regular coherence.
+
+For $S=D/\mathrm{rad}(D)$ and $n=\dim_k S$ one has
+\[
+              M_n(B(S))=M_n(k)*_{S^{op}}(S^{op}\times S^{op}).
+\]
+Under the matrix units this prescribes one idempotent commuting with right multiplication on $S$, whose commutant with coefficients in $A$ is $A\otimes_k S$. Both embeddings split as bimodules by separability over the perfect field. The pushout theorem \cite[4.15]{LT2} gives in degree zero the cokernel of $b\mapsto (j_*b,-b,-b)$ into $\Z\oplus K_0(S^{op})^2$ since negative $K$ of the base vanishes. The first coordinate is the matrix corner. The second cuts the universal idempotent by the projection onto the corresponding left summand of $S^r$, giving $\Phi_k$. This proves (5) for $S$.
+
+Lift the universal idempotent over $S$ to $E$ over $D$. For any image in $A$ all lifts are uniquely $(1+x)E(1+x)^{-1}$ for $x$ off diagonal relative to $E$ in $A\otimes\mathrm{rad}(D)$. Indeed $E'E+(1-E')(1-E)$ intertwines $E,E'$ and is one modulo the radical. Right divide by its invertible diagonal part. Uniqueness follows as the ratio of two such intertwiners commutes with $E$ and comparing diagonal parts forces this ratio to be one.
+
+The off-diagonal projection on these finitely many coordinates is given by sums of left and right multiplications from $B(S)$. On the free bimodule representing the coordinates this is precomposition by an idempotent, so $B(D)$ is the tensor algebra on a summand of a free bimodule over $B(S)$. This bimodule is left flat. More explicitly, for $B=B(S)$ the free module is
+$(B\otimes_k B^{op})^{\dim_k\mathrm{rad}(D)}$. The endomorphism
+representing $x\mapsto Ex(1-E)+(1-E)xE$ by precomposition is
+idempotent by evaluation on the universal tuple. Maps from its image
+to $A$ therefore give exactly the allowed tuples. Corollary 4.13 of \cite{LT2} gives $K_0$ unchanged. Simple $D$-modules are inflated from $S$, proving (5). Evaluating at zero and one primitive matrix idempotent in a splitting factor of each simple block detects all coordinates by integer ranks. A split factor detects its simple module with a positive multiplicity, and no other simple module.
+
+Put $N=\ker(K_0(U)\to K_0(U\otimes\Q))$. Then $N$ is generated by Euler images of $K_0(U/pU)$ for all primes. To see this, a difference of projectives trivial over $\Q$ gives after common free stabilization a rational isomorphism. Clearing denominators in it and its inverse gives an injection with perfect cokernel killed by an integer. Split primary summands. For a $p$-primary summand $M$, $M/pM$ is finitely presented over $U/pU$, hence perfect there by (5) and also over $U$ by the two-term resolution using $p$. The kernel $pM$ is again perfect, hence finitely presented, and induction applies. The class $[1]$ transfers to zero. For any finite $\mathbb F_p H$-module $W$ choose
+\[
+       0\to P^+\to P^-=(\Z H)^r\to W\to0.
+\]
+Both $P^\pm$ are integral lattices. The substitution $e_h\mapsto\rho_P(h)e_h$ induces $\Psi_P$ on $K_0(U)$ by Morita equivalence. Tensoring the sequence with $U$ over $\Z$ and taking the images of these commuting projections shows that the Euler image of $\Phi_{\mathbb F_p}(W)$ is $\Psi_{P^-}[e]-\Psi_{P^+}[e]$.
+
+Each of these two substitutions kills \emph{all} of $N$. Indeed in $G_0(\mathbb F_qH)$ one has $[P^\pm/qP^\pm]=r[\mathbb F_q H]$ for each prime $q$. At $q=p$ the extra Tor term $W$ cancels the quotient $W$. The matrix substitution is exact on projectives, and sends the two-term resolutions for multiplication by $q$ to those for the same central element on matrix blocks. In fact the extension bimodule, written as columns with left action by the substitution, is free on the left too. On a column of homogeneous degree $g$ multiply the lattice coordinate by $\rho_P(g)^{-1}$ to untwist that action. It thus carries any finite projective resolution of a module killed by $q$ to a resolution of its substitution modulo $q$. This proves commutation with Euler transfer. A substituted Euler generator for $W'$ in characteristic $q$ uses $W'\otimes P^\pm/qP^\pm$ with diagonal action. Its class is free by untwisting $w\otimes h\mapsto h^{-1}w\otimes h$ on the regular tensor. Its projective class lifts integrally from the regular lattice, so the Euler image is zero.
+
+\subsection*{Detecting rank before the quotient}
+We check $\ker(\Dt\,\sigma^2)\subseteq N$. Finite $H$ makes the cones unrestricted. Evaluate at characteristic-zero fields $k$ as above and pass to chains over $k$. For a field set $C=\Sus k$. Extend the finite matrix trace to a linear functional $\lambda$ on $\Gamma k$ and put $\phi(a,b)=\lambda([\tilde a,\tilde b])$ on $C$. Changing a lift makes a finite commutator of trace zero. This alternating form satisfies
+$\phi(ab,c)-\phi(a,bc)+\phi(ca,b)=0$. On $\Gamma C$ put
+$\Phi(a,b)=\sum_{ij}\phi(a_{ij},b_{ji})$ whenever either input is finite, and extend alternatingly by zero on two entries in a chosen vector-space complement containing the identity. Its Hochschild coboundary vanishes with any finite input by the preceding identity and row and column finiteness. It descends to a normalized two-cocycle on $\Sus^2 k$.
+
+Let $u$ be the diagonal inner forward shift and $v$ the outer forward shift in the quotient. They are commuting units. Use the alternating bar cycle of $\mathrm{diag}(u,u^{-1},1)$ and $\mathrm{diag}(v,1,v^{-1})$ in the stable elementary group. Its Dennis trace is $x[u|v]-x[v|u]$, $x=(uv)^{-1}$, as the other slots are degenerate. Lifting $x$ by the outer backward shift times the diagonal inverse, the pairing is
+\[
+       \Phi([x,u],v)+\Phi([v,x],u)=-\phi(u_{\rm in}^{-1},u_{\rm in})=-1 .
+\]
+Here brackets inside $\Phi$ use the specified lifts. Thus the trace detects $K_2(\Sus^2 k)\cong\Z$ integrally. Naturality and the rank tests prove the inclusion. No rationalization of the quotient $L/L_S$ follows or is used.
+
+Apply (4) with $i=0$, $C=U^r$. Modulo $L_S$ a member of $L$ is represented by $n\in N^r\cap L$. Write this as a signed sum of the substitutions just proved. Use one copy of $U$ for each summand in a block map $g:U^s\to M_b(C)$ with neutral slots, padding the unused ranks in each coordinate by an extra input via augmentation. Then $g_*y=n$ for a signed vector of universal classes, and $g_*(N^s)=0$ including the padding. Apply (4) anew to $M_b(f)g$ and $y$. The residual lies in $N^s$, so dies under $g$. This kills the entire original source image.
+
+
+Any finite-orbit zero-degree class is a difference of two such universal projections by separating its entries into homogeneous pieces after the position shift, with disjoint slots for the projections. Thus under (T) the point kernel misses every finite orbit image. By \cite[Theorem 0.1]{LS2}, $S^{\Fin}_i\to S_i$ is injective, so the same assertion holds in $S^{\Fin}_0$.
+
+\section{Why single orbits suffice for the whole source}\label{tower}
+We give the details because the full finite-family image in (3) cannot simply be replaced by a sum of finite orbits.
+
+\begin{lemma}\label{vertex}
+For any family $\F$ containing $1$, if every single orbit image in degree zero in $S^\F$ meets the point kernel trivially for all graded rings, then $a_1^\F$ is injective for all small additive coefficients.
+\end{lemma}
+\begin{proof}
+By Section~\ref{cone} we can use graded rings, and Lemma~\ref{sum} applies to finite sums. Write $E_M^\circ$ for the reduced diagram of a nonunital graded ring via $\Z\ltimes M\to\Z$. For a unital $M$ this is naturally $E_M$ by the product decomposition. Let $T(M)$ be the nonunital positive word algebra on the underlying homogeneous sets, $P(M)$ its kernel over $M$. The reduced diagram for $T(M)$ is zero. Indeed the unitized category on $X$ is the integral path category on letters at all starting positions. For each finite subgraph it is a tensor algebra over a finite product of copies of $\Z$ on the free arrow groups between vertices. Apply \cite[4.13 and the following remark]{LT2} with regular Noetherian base and left-flat arrow module. Pass by functors of path categories to the filtered union. The natural inclusion of the integer categories is an equivalence on $K$.
+
+At each orbit and the point,
+\[
+              E^\circ_{P(M)}\longrightarrow\Omega E_M^\circ            \tag{6}
+\]
+has $1$-connective fiber by the Milnor bound \cite[2.8, 2.9(i)]{LT1} for the pullback of $T(M)^+\to M^+$ along $\Z\to M^+$. A superscript $+$ denotes unitalization. Apply the bound on finite position sums, then take the union. The bound persists on the source by exactness and closure of $1$-connective spectra under colimits. Thus (6) induces an isomorphism on $\pi_0$ naturally on orbits, sources and targets. A nonzero degree-one kernel would give a nonzero reduced degree-zero kernel at $M_0=P(R)$, free abelian additively.
+
+Put $T=\coprod_{H\in\F}G/H$. For any additively free $M$ define $B(M)$ by additive labels $[m_g,t]$, $t\in T$, with
+\[
+                  [m_g,ht][n_h,t]=[m_g n_h,t].
+\]
+Do not set unmatched products to zero. Contract the maximal matched strings using multiplication. Endpoints survive each contraction, so associativity gives unique reduction, with a zero product giving zero. The additive group is a direct sum of tensor products on unmatched strings and remains free. Forgetting labels gives a surjection with kernel $J(M)$, again free abelian.
+
+There is a natural equivalence
+\[
+          E_M^\circ(X\times T)\longrightarrow E_{B(M)}^\circ(X).
+\]
+The functor sends $(x,t)$ to $x$ and uses the displayed labels, keeping the formal integer identities separate. On a finite set $W\subset X\times T$ adjoin coherent isomorphisms within each fiber over $x$. The endomorphism ring of the sum becomes the pushout of the old one and $\prod_x M_{|W_x|}(\Z)$ over $\Z^W$ for nonempty fibers. The two inclusions split by augmentation and diagonal projection as bimodules, with left-flat complements. Apply \cite[4.15]{LT2}, using 4.1 and the remark after 4.13 for the full nonconnective vanishing of the Nil term over this regular Noetherian base. Taking the fibers over the two integer terms gives an equivalence. In the union, identify copies via the added isomorphisms. The only relations on arrows are the matches displayed above, since an intermediate isomorphism between matching copies is the identity. This checks the stated functor, including for noninjective maps of sets.
+
+The source for $B(M)$ thereby assembles by the projection $E_\F G\times T\to T$, a $G$-homotopy equivalence. Its image after forgetting labels is exactly the sum of orbit images because on each summand the inverse is given by the graph of $G/H\hookrightarrow T$ at that orbit. The graph also gives a section at each individual orbit of $\F$. These sections need not be coherent over the orbit category.
+
+For $M_{j+1}=J(M_j)$ use the truncated diagrams $\tau_{\le0}\Sigma^j E^\circ_{M_j}$. The Milnor estimate applied to forgetting labels compares $E^\circ_{M_{j+1}}$ with the fiber of the forgetful map, with $1$-connective error. Suspend that comparison $j+1$ times and truncate to invert it. This defines the next transition by the boundary.
+
+It is null on every orbit of $\F$ by the graph section. The telescope is thus zero on the source, by taking colimits in the other order. Truncation changes neither the source nor the point in degree zero, by connectivity of the discarded fibers. For precision, the telescope on each orbit vanishes on all homotopy groups because all transition homomorphisms there are zero. A nonzero starting class has a last nonzero source image. Its next boundary vanishes, so exactness lifts it from $B(M_j)$ in degree $-j$. It is therefore a sum of orbit images, still in the kernel. Include the reduced summand into unitized theory and take $j$ neutral Laurent summands to degree zero. This preserves nonvanishing and the finite sum of orbit images, contradicting Lemma~\ref{sum}. 
+\end{proof}
+
+Consequently (T) implies actual injectivity of $a_1^{\Fin}$, and also of $a_0^{\Fin}$ by the Laurent summand. In particular $F_i^S$ meets the point kernel trivially for $i=0,1$. For \emph{any} graded unital $f:C\to R'$ one has
+\[
+                 f_*K_1(C)\cap F_1(R')=f_*F_1(C).                   \tag{7}
+\]
+Indeed the point image of a finite-family witness on the left dies in $K_1(A_f)$. Injectivity at $A_f$ kills its finite-family source image there. Exactness of (1) in the finite family lifts the witness itself from $C$. This is where injectivity on that whole source is used.
+
+\section{Specialization, signs, and the cyclic case}\label{units}
+Use (3) for $X$ and take a common $m\ge2$ killing the two $N_\pm$. For each direction use the independent unital graded universal ring $U_\pm$ generated by $x_k$ of degrees $kt^{\pm1}$ subject to all homogeneous parts of $(\sum x_k)^m=0$. Map their product $C$ unitally into a \emph{full} two-by-two
+matrix ring over the current matrix coefficient. Use diagonal blocks
+for the two substitutions sending the letters to the components of
+$N_\pm$, respectively. Denote this full ring by $R'$ and identify its
+theory via the unshifted matrix equivalence. In particular, the two
+unit classes add there. A vanishing of their sum need not hold
+separately in the two factors of a product ring. In the notation of (7), $a_1 y\in f_*K_1(C)\cap F_1(R')$ since $a_1 X=0$.
+
+For each universal factor the inclusion of integers is a $K$-equivalence on every finite-subgroup orbit. Restrict to $H$ and split the restricted set into orbits $H/L$, $L$ finite. Height is well-defined there. Positive words strictly increase the chosen signed height, and equal heights have only integer identities. On finite position lists the endomorphism rings are triangular, with the diagonal giving their full $K$ by the split perfect-category filtration. Take unions and then the finite-family colimit.
+
+Thus $F_1(C)$ consists only of scalar signs since the two integer factors have trivial group support. Under $f$ their projections are constant even when entries of $N_\pm$ involve $v$. Use the same shifts and block sizes at $v=1$. With $\epsilon$ evaluation at $1$ followed by constant inclusion we obtain
+\[
+      a_1(y-\epsilon y)=0,\qquad X-(y-\epsilon y)\in F_1^S,
+      \qquad X=y-\epsilon y .                                    \tag{8}
+\]
+The second relation uses $\epsilon X=0$ in the source. The last follows by finite-family injectivity. We did not separately set either sign to zero.
+
+If $K=1$, the universal factors are $\Z[x]/x^m$. Apply (4) with $i=1$ to the preimage of $y-\epsilon y$, using four factors with disjoint slots and signs of classes as appropriate. For $A=\Z[x]/x^m$ one has
+\[
+              \ker(\Dt\,\sigma:K_1(A)\to\HHh_2(\Sus A/\Z))
+                        \subseteq \{\pm1\}.
+\]
+Indeed the determinant computes $K_1(A)$ since reduction to $\Z$ is split and matrices equal to the identity modulo $(x)$ admit elimination by unit pivots. For the derivation $\delta=x\,d/dx$ extend the trace on finite matrices additively to a functional $\lambda:\Gamma A\to A\otimes\Q$. On $\Sus A$ use the normalized Hochschild cocycle
+\[
+              (a,b,c)\longmapsto
+                \lambda([\tilde a\,\delta\tilde b,\tilde c]).
+\]
+A finite change has trace zero. For $h=a\,\delta b$ the coboundary reduces to
+$-[hc,d]+[h,cd]-[dh,c]=0$. As in Section~\ref{trace} the alternating elementary bar cycle for a constant unit $u$ and the shift evaluates to $u^{-1}\delta u$. Its class is an integer multiple of $\sigma[u]$ up to torsion, by first taking the universal unit in $\Z[z,z^{-1}]$, whose $K_1$ is generated by $z$ and the sign. Use the unrestricted cone for this ungraded naturality, or include the restricted cone into it by naturality of the first corner. Hence zero suspended trace forces $\delta u=0$ rationally and $u=\pm1$ integrally. Under (4) the remaining signs give a class in $F_1^S$ with point zero. Thus $X=0$ and the retraction gives $x=0$ for cyclic $H$.
+
+
+For general $H$ one may use (3) directly. Apply Section~\ref{swan} to $y$, then apply the neutral Laurent retraction everywhere, including to $w$. It follows that for some $p\nmid b$,
+\[
+                 bx=f_0+\sum_j x_j,\qquad
+                 f_0\in F_0^S,\qquad x_j\in V_{D_j,0},                \tag{9}
+\]
+where the $D_j$ are cyclic or as in (D). All Morita shifts used in (3) are independent of $v$ and are undone before this retraction. Apply Lemma~\ref{sum} with the one extra global finite-family term. It kills (9) locally under (T) and (D). Since this works at every prime, $x=0$ because the annihilator of a nonzero element is contained in some maximal ideal.
+
+The alternative test at fixed $G$ under (T) is that for every $D$ in (D), nilpotent matrices $Y_\pm$ supported in $Ps^{\pm1}$ with $Y_+Y_-=Y_-Y_+=0$ satisfy
+\[
+           [1+Y_++Y_-]=0\ \text{at the point}
+               \ \Longrightarrow\ j_D(1+Y_++Y_-)_{(p)}=0.           \tag{10}
+\]
+Here $j_D$ uses the base position, in arbitrary graded rings with arbitrary matrix sizes. To deduce (D) from (10), use (8) with $H=D$. For an $N$ with $N^m=0$ take an integral companion matrix $C_m$ with $\det(1+zC_m)=\sum_{i=0}^{m-1}(-z)^i$. Over the commutative subring $\Z[N]$ the matrix $1+C_m\otimes N$ is identity modulo a nilpotent ideal, so elementary elimination gives the determinant class, equal to $(1+N)^{-1}$. Pushing forward and applying Morita gives $-[1+N]$ with entries still in the original height. Apply this to the two specialized terms of (8) and take the four blocks externally. The two directions have zero cross products and together give $X$, with total point class zero. The test and the Laurent retraction imply (D). Conversely (10) under (T) and (D) follows from the completed injectivity implication below. A point relation in (10) descends to finite presentations by descending its stabilized elementary factorization.
+
+We have now obtained the single-orbit property for all finite and type I subgroups. By \cite[7.7]{LS2} the source of this family maps isomorphically to the full virtually cyclic source, including type II groups. Lemma~\ref{vertex} implies degree-one injectivity in the smaller family and hence for $\VC$.
+
+\section{Passage to all degrees}\label{degrees}
+For clarity we include the chain of comparisons needed for positive degrees. Use the infinite join of copies of $G$ with its free action. By \cite[Theorem A]{Le} the associated functorial locally CAT(0) cubical complex has the integral homology of the join. Its group of lifts gives an epimorphism $\pi:L\to G$ with integrally acyclic kernel $N$. The universal cover is contractible. For example its higher homotopy groups vanish already by factoring compact cellular representatives through finite stages and applying asphericity there.
+
+Every finitely generated subgroup of $L$ lies in a finite dimensional CAT(0) group inside $L$. Take paths to the images of a base vertex under finitely many generators and a finite connected subcomplex $Z$ of the join whose associated cubical complex contains the projected paths, using the union property. Include the chosen base vertex in the join and its translates by the projected generators. For $P$ the group generated by the projections, $PZ$ is connected and locally finite by freeness and the finite list of simplices. The associated cubical complex is a union of translates of a finite one with free vertex stabilizers by the equivariant map to $PZ$. It is finite dimensional, locally finite and cocompact. The lift group for $P$ on this complex embeds by the path model and $\pi_1$-injectivity in \cite{Le}. Indeed a vertex meets only finitely many translates of the finite
+block since each of its vertices can be moved there in at most one way.
+The universal cover is therefore proper. A lift is represented by a
+projected group element and a path to its translate, up to homotopy
+relative endpoints. Equality of two such classes in the larger space
+is detected by the loop obtained by reversing the second path.
+The smaller lift group contains the chosen lifts and acts properly and cocompactly on the CAT(0) universal cover. The usual subgroup and directed-colimit theorems \cite[Theorems 1.1 and 3.4]{W1} and \cite[Proposition 2.17]{W2} now give coefficient assembly for $L$ and all its subgroups.
+
+Write $O_R$ for the cofiber of the assembly arrow. Define
+\[
+  B_R=\bigoplus_{l\in L}R_{\pi l}[l],\quad
+  I_R=\ker(B_R\to R),\quad D_R=\Z\ltimes I_R .
+\]
+Use the $G$-grading. The square $D_R\to B_R$ over $\Z\to R$ is a pullback, even in finite characteristic. In each finite list of distinct positions write $A\to A'$ for its right-hand surjection of endomorphism rings. The diagonal $1[n]$ acts by free translation on label fibers. Tensor a free right $\Z N$-resolution of $\Z$ with $A$. It resolves $A'$ by free right $A$-modules because on every label orbit the augmented resolution is split over $\Z$ before tensoring with the coefficient group. Tensoring over $A$ with $A'$ computes homology with trivial $N$-action, so $A'\tensor_A A'\simeq A'$ by acyclicity.
+
+The common kernel $I$ has $I/I^2=0$ by the first Tor group. Here acyclicity works with the possibly
+torsion additive group of $A'$ because the augmented complex of free
+abelian groups computing integral homology of $N$ is split exact. Its powers are constant. Morrow \cite[0.2]{Mo} transfers Tor vanishing to the left vertical quotient even if the top horizontal map is not injective. Apply \cite[1.4, 2.14]{LT1}, then the filtered union, to get cartesian orbit squares. The $L$-grading of $B_R$ identifies the assembly arrow with the one for $\pi^{-1}\VC$ over $L$ by restricting sets along $\pi$. Transitivity gives $O_{B_R}=0$ since this family contains $\VC(L)$ and all its groups satisfy assembly. Also $O_\Z=0$, hence $O_{D_R}\simeq\Omega O_R$ naturally.
+
+For any graded Milnor square $Q$ let $Z(Q)$ be the total fiber of $O$ on that square. The functor $D$ preserves such squares, since after choosing lifts its augmentation kernel in each degree is a direct sum of copies of the original homogeneous group. Thus $Z(Q)\simeq\Sigma^r Z(D^r Q)$. By the Milnor estimate used in Section~\ref{tower}, each right side is $(r+1)$-connective. Finite limits commute with colimits in spectra and the cofiber preserves the lower bound. Hence $Z(Q)=0$.
+
+Now (6) gives an equivalence on assembly cofibers by applying this fact to the unitalized presentation square and taking reduced summands. Consequently the square of assembly arrows comparing $P(M)$ with $\Omega M$ in the sense of (6) is homotopy cartesian. In its long exact sequence one can lift the compatible pair $(0,x)$ for any lower kernel class. This gives a surjection from the upper kernel in degree $i$ onto the original kernel in degree $i+1$, with no individual equivalence or splitting of the vertical arrows assumed. Iteration from degree one handles $K_2$ and all higher degrees. Neutral Laurent summands handle lower degrees. Reduced kernels are summands of unital ones. This completes sufficiency for Theorem~\ref{main}.
+
+
+\section{A trace discrepancy at positive stages}\label{discrepancy}
+For necessity in Theorem~\ref{main}, condition (D) follows immediately.
+We prove the trace assertion on the whole tower.
+Set $B=\D(A)=A\oplus M$, $M=\Om^2_{A/\Z}$, with
+multiplication $(a,x)(b,y)=(ab,ay+xb+da\,db)$.
+Let $\kappa_{i,j}$ denote the kernel of the corresponding
+assembly from stage $j$.
+\begin{lemma}\label{traceformula}
+For every $j\ge1$ including $\infty$ there are natural
+identifications
+\[
+              Q_j(A)\cong
+               \ker(\kappa_{1,j}(B)\to\kappa_{1,j}(A)).
+ \tag{C1}
+\]
+They commute with the maps between stages.
+\end{lemma}
+\begin{proof}
+
+Use the grading by total degree on noncommutative differential forms.
+The Leibniz identity shows associativity of the indicated product.
+On each finite list of positions the ideal is square-zero.
+Idempotents and units lift, including in all neutral polynomial
+and Laurent extensions, so relative groups vanish in degrees at most
+zero. For the negative groups use the iterated Bass cokernel formula.
+The relative first group for an ideal $I$ of square zero in $S$ is
+$I/[S,I]$ via the trace of the increment, before quotienting by
+the boundary from $K_2(S/I)$. Indeed the relative elementary
+transvections remove all off-diagonal terms. Conjugating one by
+an opposite transvection identifies $am$ on one diagonal with $ma$
+on another for $m\in I$, $a\in S$. These relations suffice since
+the trace of any conjugated transvection vanishes in this quotient
+\cite[III.2]{We}. For clarity, this relative presentation computes the first group
+of the spectrum fiber. Relative matrices give loops with constant
+quotient loop. The relative elementary subgroup maps to zero by
+conjugation invariance and
+$e_{ij}(m)=[e_{ik}(m),e_{kj}(1)]$ for three different indices.
+The resulting map from the presentation to the fiber group compares
+the exact sequence of \cite[III.5.7.1]{We} to the homotopy sequence,
+identically on the surrounding absolute groups. The boundary agrees
+by lifting elementary words as below. Exactness gives the identification.
+Pass to the union of the lists.
+
+The relative spectra are therefore $1$-connective. The first homotopy
+of their homology on the join is therefore the cokernel
+of the edge boundary on the vertex first groups. Each
+such group has the presentation by terms $(x,m_g)$ with
+$gx=x$, subject to addition and cyclic relations
+\[
+          (x,a_h m_g)=(gx,m_g a_h),\qquad hgx=x .
+\]
+This is the relative matrix trace after killing off-diagonal
+entries by the position idempotents. For any orbit map
+between two vertex orbits in different factors, the graph
+of that map occurs among the edges. Its two ends impose
+precisely the identification under that map. Two copies
+of an orbit in distinct factors are identified by the
+identity graph. Thus even for just two factors all orbit
+map relations are present, and conversely every edge is
+given by two such maps from its stabilizer orbit.
+In particular the colimit in degree one is $M/[A,M]$.
+Each generator can be placed at $1\langle g\rangle$ and
+each cyclic relation at $1\langle hg\rangle$. The relative
+assembly in degree one is the identity under this description,
+and relative degree zero vanishes.
+
+For the actual boundary use an elementary bar two-cycle
+$\sum c_{g,h}[g|h]$ representing $\xi$, where $g,h$
+here are matrices. The representative in $M/[A,M]$ is
+\[
+                 m=\sum c_{g,h}\operatorname{tr}
+                             ((gh)^{-1}dg\,dh).
+ \tag{C2}
+\]
+Indeed entrywise additive lifting gives multiplicative
+error $dg\,dh$ and normalization by $(gh)^{-1}$ gives
+the relative trace of the central extension. More explicitly,
+$K_2(A)=H_2(E(A);\Z)$ for the stable elementary group.
+Take its inverse image in $\GL(B)$ modulo relative elementary matrices.
+The extension is central by invariance of the increment trace.
+Lifting a Steinberg generator by lifting its parameter gives a map
+to this extension, since the ambiguity is relatively elementary.
+On a relator the resulting product is precisely the boundary
+\cite[III.5.5 and III.5.7.1]{We}. The bar cocycle of this extension
+with the additive matrix section gives the stated formula.
+The normalized chain group $A\otimes_\Z(A/\Z1)^{\otimes n}$
+identifies with $\Om^n$ by iteration of the left-module splitting
+of multiplication. This description uses no flatness over $\Z$.
+The contracted matrix formula is the Dennis chain map.
+The Hochschild third boundaries in normalized differential
+forms are $[A,M]$, so $\HHh_2(A/\Z)$ injects into this
+quotient. Identity stabilizations contribute zero because
+a differentiated identity entry is zero.
+The two exact sequences of relative homology therefore
+identify the kernel in (C1) with the target boundary image
+modulo the boundary image from $L^G_{2,j}(A)$. This proves
+(C1), with the same sign at all stages. Concretely, choosing
+the sum in (C2) before taking the commutator quotient and
+writing $m=\sum m_g$ by group degree, the image in
+$L^G_{1,j}(B)$ is the sum of the automorphisms $1+m_g$
+at $1\langle g\rangle$ in the initial factor. The result
+depends only on the indicated quotient class.
+\end{proof}
+
+
+At $j=\infty$, injectivity for the coefficient $B$ gives (T).
+This finishes the proof of Theorem~\ref{main} apart from the change
+of ambient group in the one-direction version.
+\section{A single direction after changing groups}\label{ambient}
+Suppose now that (T) is given for every group. For all ambient groups it suffices in (10) to use $D_*=W_{p,e}\times\ang v$, with $W_{p,e}$ a chosen Sylow $p$-subgroup of the symmetric group on $p^e$ letters, and a single nilpotent supported in $W_{p,e}v$. First place the two directions in separate slots, valid since the product of the two units is the given unit. Form
+\[
+ D'=(P\times P)\rtimes_{(\beta,\beta^{-1})}\ang s,\quad
+ D''=D'\rtimes\ang r,\quad
+ G_1=G*_D D'',
+\]
+where $r$ is an involution swapping the factors and inverting $s$. Embed $D$ in the first factor with the same $s$. Extend the grading by zero and shift slots by $1,r$. Then $ks^{-1}$ in the second slot becomes $(1,k)s$.
+
+For $\gamma=(\beta,\beta^{-1})$ put $L=(P\times P)\rtimes_\gamma C_{|\gamma|}$ with finite generator $c$, possibly trivial. Its order is $p^e$. Its regular action embeds it in $W_{p,e}$ after a permutation conjugation. Use
+\[
+           D'\hookrightarrow D_*,\qquad k s^a\mapsto(kc^a,v^a),
+           \qquad G_2=G_1*_{D'}D_* .
+\]
+The exponent in the second coordinate proves injectivity after checking the multiplication. Extend by zero again. The input is now positive, nilpotent and point zero by the original total relation and Morita equivalence.
+
+For a subgroup $J\le B$ and a grading supported in $J$, the $B$-source identifies naturally with the $J$-source on restricting $E_{\VC}B$, since the restricted space is a model for $E_{\VC}J$. Under this identification the base position of $B/H$ maps via the orbit $J/(J\cap H)$ containing that position. This proves the return without requiring a choice of simultaneous orbit representatives. First use $G_1\cap D_*=D'$ in $G_2$. Undo the two matrix shifts while still over $G_1$. The two positions $D'$ and $rD'$ project to the same position in $G_1/D''$. Now the coefficient is supported in $G$ and $G\cap D''=D$ in $G_1$. Both intersections follow from the amalgam normal form. Thus the original class dies locally in $G$. A finite join stage witnessing any integral multiple that dies exists by filtered colimits for the infinite join model. No transfer divides by an index. One cannot test just the ambient group $D_*$, whose own assembly is an equivalence.
+
+\section{Realization by two columns}\label{columns}
+For a virtually cyclic $V$ and $s\notin V$ in the group of a graded
+ring, let $o=V$ and $u=s^{-1}V$. A two-column input is a finite
+homogeneous sum $X=\sum X_a$ satisfying, for every $k$,
+\[
+ \sum_{ab=k}([ao]-[au])X_aX_b=([ko]-[u])X_k . \tag{F}
+\]
+The brackets denote formal basis elements on the coset space.
+Use the columns $\sum_a[ao]X_a$ and $[u]-\sum_a[au]X_a$ at $o,u$
+and zero columns elsewhere, on a finite list containing all
+occurring positions. Denote the matrix by $E$. With $w,c$ the row
+and column of ones, (F) is the first column of $EcwE=E$.
+The column sum gives the other equality and $wEc=1$.
+Retaining the admissible degrees in $EcwE$ gives $E^2$, since
+for degrees $a,b$ the composite $ab$ has the required endpoints
+exactly when the intermediate positions agree. Thus $E^2=E$.
+Its class at the point agrees with the unit by $Ec,wE$.
+Write $z_j$ for the image of $[E]-[1_o]$ from the first factor.
+
+\begin{theorem}\label{realize}
+For every finitely generated $G$, every unital $G$-graded ring $A$ and every
+$\xi\in K_2(A)$ there are an embedding $G\le\GG$, a
+virtually cyclic subgroup $V\le\GG$, an element $s$ with
+$\GG=\langle V,s\rangle$, a unital $\GG$-graded ring $\RR$
+and a two-column input satisfying (F), such that
+\[
+ \operatorname{ord}(z_j)
+       =\operatorname{ord}\bigl(\Dt_A(\xi)\bmod
+                   \Dt_A(\im a^G_{2,j}(A))\bigr)
+                 \qquad(1\le j\le\infty).
+ \tag{C3}
+\]
+Orders include infinite order. The same construction works
+simultaneously for the whole tower of one representative.
+If $G$ is torsion-free then $\GG$ is torsion-free and
+$V$ is infinite cyclic.
+\end{theorem}
+
+We prove Theorem~\ref{realize} in four steps. We use
+Lemma~\ref{traceformula} and its representative (C2).
+\subsection{Explicit zero-degree projectors}
+Use the free nonunital graded integer algebra $F$ on
+homogeneous elements of $B$ and the evaluation map $F\to B$.
+Put $I=\ker(F\to B)$ and $R=\Z\ltimes I$. The reduced
+Milnor comparison of Section~\ref{tower}, inverted on $\pi_0$, gives
+\[
+                 L^G_{1,j}(B)\cong L^G_{0,j}(I)^\circ
+                              \lhook\joinrel\longrightarrow L^G_{0,j}(R).
+ \tag{C4}
+\]
+Indeed the path category for $\Z\ltimes F$ has zero reduced
+spectrum on all orbits. The comparison from the reduced
+orbit spectrum for $I$ to the loop of that for $B$ has
+$1$-connective fiber by the ordinary Milnor bound \cite[Theorem 2.8 and Example 2.9(i)]{LT1}.
+The bound persists under homology on each join by cellular
+colimits and gives an isomorphism on degree zero. The last
+injection is split by reduction over $\Z$.
+All comparisons are natural to the point.
+
+For a homogeneous lift $a_g\in F$ of $m_g$ put
+$u_g=1+a_g$, $v_g=1-a_g$ in the unitization. With the
+Milnor boundary orientation giving the following sign,
+the class in (C4) is a sum of differences
+\[
+ [P_g]-[1],\qquad
+ P_g=\binom{u_g(2-v_g u_g)}{1-v_g u_g}
+                         (v_g,\ 1-v_g u_g)
+ \tag{C5}
+\]
+at the respective cyclic vertices. Reversing the convention
+negates the comparison and does not affect orders.
+
+The product in the reverse order in (C5) is $1$. The
+idempotent reduces to $\operatorname{diag}(1,0)$ since
+$m_g^2=0$. Its entries lie in $R$, in degrees in
+$\langle g\rangle$. This is precisely the elementary
+Milnor construction since the first column in (C5) is the first
+column of the elementary product
+\[
+ \begin{pmatrix}1&u_g\\0&1\end{pmatrix}
+ \begin{pmatrix}1&0\\-v_g&1\end{pmatrix}
+ \begin{pmatrix}1&u_g\\0&1\end{pmatrix}
+ \begin{pmatrix}0&-1\\1&0\end{pmatrix}
+\]
+and the row is the first row of its inverse. Modulo $I$
+the product is diagonal with the two inverse units, so
+conjugation implements the gluing boundary \cite[III.2.6]{We}. This also
+works at the position $1\langle g\rangle$ because all
+displayed entries there have the required degrees.
+
+The sum of (C5) at the point is zero by (C1) and (C4).
+Thus the direct sum of the projectives becomes free after
+adding a finite free summand. Indeed equality in $K_0$
+first supplies a common stabilizing projective and adding
+a complement makes it free. The sum of the negative
+terms is the free module with one basis vector per index.
+All these statements hold before any change of group.
+
+\subsection{Placing the orbits in one connected graph}
+More generally suppose given a nonempty finite list of
+cyclic subgroups $H_i\le G$. Repetitions may be removed
+from this list of subgroups. Take $V=\Z\times C_d$,
+where $d$ is a common multiple of the finite orders in
+the list and may be $1$. Start with $G*V$ and add separate
+HNN letters $r_i$ identifying copies $V_i\le V$ of $H_i$
+by
+\[
+                     r_i V_i r_i^{-1}=H_i
+\]
+with chosen isomorphisms. The trivial subgroup is allowed.
+In the resulting group $J$, the normal form theorem gives
+$G\cap r_i V r_i^{-1}=H_i$ since a letter in $V\setminus V_i$
+leaves a reduced pair of stable letters. The distinct
+$Gr_iV$ are disjoint by the exponent maps on the HNN
+letters. Consequently the orbits $G/H_i$ occur as disjoint
+$G$-subsets of $J/V$.
+
+We now enlarge $V$ while preserving those embeddings,
+to arrange generation by that subgroup and one element.
+Write $t$ for the infinite generator of $V$.
+Let $g_1,\ldots,g_N$ be a finite generating list of $J$.
+Choose $l>N$ with $l\ge2$ and replace $J$ by
+\[
+                J'=J *_V V',\qquad
+       V'=\langle b\rangle\times C_d,\qquad t=b^l,
+\]
+identifying the finite cyclic factors. Since $J\cap V'=V$
+the intersections and distinct double cosets above are
+unchanged with $V'$ in place of $V$. In $J'*\langle c\rangle$
+consider the two free lists
+\[
+      b,\ c^i b c^{-i}\ (1\le i\le N),\qquad
+      c,\ (b^i c b^{-i})g_i\ (1\le i\le N).
+\]
+The first is free by normal form. For the second map $J$
+to $1$ and $b$ to a generator of $C_l$, keeping the
+infinite $c$. The images are distinct free generators
+in the kernel of $C_l*\langle c\rangle\to C_l$.
+Use an HNN letter $s$ conjugating the first list to the
+second, in order. In the resulting group $\GG$ one has
+$c=sbs^{-1}$ and each $g_i\in\langle b,s\rangle$.
+Thus $\GG=\langle V',s\rangle$. The group is torsion-free
+when $G$ is, choosing $d=1$, since finite subgroups in
+these tree actions are conjugate into vertex groups.
+In the sequel denote $V'$ by $V$ again. The graph on
+$\GG/V$ with edges $\{rV,rs^{-1}V\}$ is connected because
+its component from $V$ contains the cosets reached by
+successive letters in $V$ and $s^{\pm1}$. Its ends
+are distinct by the exponent of $s$.
+
+Give $R$ its grading supported in $G\le\GG$. Restricting
+any $\GG$-set to $G$ leaves its transport category unchanged.
+This identifies equivariant homology on any $\GG$-space
+with the $G$-theory on the restricted space, by orbit
+decomposition and cellular colimits. There is a $G$-map
+$\U_G\to\U_{\GG}$ using the prescribed inclusions at the
+chosen $H_i$, and the standard maps $G/H\to\GG/H$
+at all other subgroups. These images are disjoint since
+the designated summand indexed by $V$ is new.
+
+There is a $G$-retraction of this map, by the inverse on
+its image and a choice of orbit maps on the complement,
+whose stabilizers belong to $\vc(G)$. Apply joins in
+corresponding factors. We obtain compatible split injections
+\[
+                   L^G_{0,j}(R)\longrightarrow
+                         L^{\GG}_{0,j}(R)
+ \tag{C6}
+\]
+for every $j$. This uses the actual finite joins, without
+requiring an inverse to a finite-stage assembly.
+
+\subsection{Splitting a basis along a path}
+All the positive projectives in (C5) now have gradings
+by the same orbit $\GG/V$. After the stabilization following (C5), choose an ungraded basis of their sum $M$.
+Choose a nonzero stabilizing rank if necessary. Equip the
+added summands with any free positions on that orbit.
+For each basis vector $e$, decompose it into a finite sum
+$\sum_{i=1}^h a_i$ of homogeneous position components in
+order along a finite edge path $p_1,\ldots,p_h$ visiting
+all its support. Use zero for extra visits. Add $h-1$
+new free summands, with basis $c_i$ placed at $p_i$.
+Replace $e$ and these extra basis vectors by
+\[
+                b_i=a_i+c_i-c_{i-1}\qquad(1\le i\le h),
+                      \quad c_0=c_h=0 .
+ \tag{C7}
+\]
+Across all the paths these form an ungraded basis.
+Indeed $\sum b_i=e$ recovers every old basis vector,
+and $c_i=\sum_{k\le i}(b_k-a_k)$ gives its inverse
+coordinate change, since the $a_k$ are specified linear
+combinations of the recovered old basis. Substituting
+back also yields each $b_i$, without a direct-finiteness
+assumption. Each $b_i$ lives at most at two adjacent
+positions. This includes the first vector and paths
+of a single vertex.
+
+Continue to call the enlarged module $M$ and its orbit
+grading $Y$. For each new basis vector choose a lift $r$
+of an edge such that its support is contained in
+$\{ro,ru\}$, where $o=V$, $u=s^{-1}V$. The orientation
+of the path need not be the orientation of the chosen
+edge. Equip the module also with the free grading $F$
+placing this vector at $r$. Each position is incident
+to an edge, so this works for singleton support too.
+
+\subsection{The two-column equation and the map back}
+Set $\RR=\End_R(M)$ with the grading for which a degree
+$a$ endomorphism sends $F$-position $r$ to $ra^{-1}$.
+Define an $R$-linear endomorphism $X$ by specifying it
+on each new basis vector as its $Y$-component at $ro$.
+For any element $m$ homogeneous at $r$ in $F$, one has
+\[
+             X m=\operatorname{pr}^Y_{ro}m,\qquad
+         (1-X)m=\operatorname{pr}^Y_{ru}m .
+\]
+Indeed multiplication by a degree $g$ element translates
+both types of position by $g^{-1}$ on the left. The
+assertion follows on homogeneous generators and then by
+addition. Write $X=\sum X_a$ in the endomorphism grading.
+To verify the flow condition apply the $Y$-projections
+to $Xm=\sum_b X_b m$. The summand $X_b m$ has free
+position $rb^{-1}$. Consequently
+\[
+ [o]Xm=\sum_b\bigl([b^{-1}o]X X_bm+
+                    [b^{-1}u](1-X)X_bm\bigr)
+\]
+as a formal sum on positions with entries in $M$.
+Keep output free position $rk^{-1}$ and translate the
+formal positions by $k$. The resulting equality is
+exactly (F) applied to $m$. It holds on all
+homogeneous inputs, proving the matrix equation.
+
+Tensoring with the free module $M$ takes the assembly
+diagram of $\RR$ to that of $R$ over $\GG$. On a set,
+a basis component at $r$ in an object placed at $x$
+goes to $rx$. This is shifted matrix Morita equivalence. Indeed, after splitting the neutral diagonal idempotents every
+entry is exactly the allowed morphism between its shifted
+positions, and all positions occur by varying $x$ for
+a single basis vector. The functors commute with all
+position maps. Thus this is an isomorphism also on all
+join groups.
+
+Under this functor the projection $E$ defined above goes to
+$(M,Y)$. Indeed the row $wE$ has entries $X,1-X$ and
+zeros. On the summand $E$ it is an ungraded isomorphism
+with inverse $Ec$. It preserves positions because $X$
+takes a free vector at $r$ to the $Y$-part at $ro$ and
+$1-X$ to the part at $ru$. A graded bijection has graded
+inverse by the direct sum decomposition.
+
+The image of $1_o$ is the free list of the new basis
+at the positions $ro$. At any stage $j\ge1$ all single
+free generators placed at arbitrary vertices have the
+same class by moving along two edges through a common
+free vertex in a second factor. These are images of
+the same free-orbit class by the two maps of edges.
+Therefore the negative list agrees there with the
+negative units of (C5) together with all the added free
+summands. The stabilizing and path summands cancel exactly.
+This proves (C3) by (C1), (C4) and (C6). The zero case can
+use just one stabilizing generator. No torsion order
+was divided out in any comparison.
+
+\qed
+
+The map from the trace quotient to the first source
+and its Milnor image are homomorphisms. For a fixed list
+of subgroups the join inclusion is split, and the final
+matrix change is an equivalence. Choices of the larger
+group and of the basis can depend on the input. Thus
+the theorem gives exact preservation of the order of
+each class, without claiming a single universal ring or a
+homomorphic choice of a two-column matrix for every class.
+
+\section{An exact vanishing stage}\label{last}
+Fix $d\ge2$. Take $n=d+2$, $G=\Z^n$ with
+basis $b_i$ written multiplicatively, and $F$ the products
+of subsets of this basis. Put $A_0=*_{i=1}^n\Z^F$ over
+$\Z$, using partitions $e_{i,g}$ indexed by $F$. Use
+\[
+    T_i=\sum_{g\in F}e_{i,g}[g],\quad
+    W_i=T_1\cdots T_i,\quad W_0=1,\quad
+    \delta(e_{i,g})=W_{i-1}e_{i,g} W_{i-1}^{-1}.
+\]
+These are finite expressions in the group ring since
+$T_i^{-1}=\sum e_{i,g}[g^{-1}]$. In two copies of the
+group symbols $(\delta\otimes1)W_i=(W_i)_{12}(W_i)_1^{-1}$
+by induction, using $(T_i)_1(T_i)_2=(T_i)_{12}$.
+Thus $\delta$ is a coaction by conjugating the generators
+and applying this formula. Write $W=W_n=\sum w_a[a]$,
+$W^{-1}=\sum v_b[b]$. The ring
+\[
+                C=\Z\langle w_a v_b:a,b\in G\rangle\subset A_0
+\]
+is graded since $\delta(w_a)=w_a[a]W^{-1}$ and
+$\delta(v_b)=Wv_b[b]$. The coactions $\delta$ and
+$W^{-1}\delta$ on the regular right module give free-orbit
+gradings $x,y$ by putting coefficient $[g^{-1}]$ at $g$.
+The displayed cocycle identity verifies the second coaction.
+It restricts to $C$ since $v_b=\sum_a w_a v_b$.
+Let $h_j=[C,y]-[C,x]$ at the free vertex of the first
+factor, mapped into $L^G_{0,j}(C)$. Both projectives
+are finitely generated for the free position category. To see this,
+decompose a finite generating list into position components
+and split the resulting graded free cover by taking the
+degree-preserving part of an ungraded splitting.
+
+\begin{lemma}\label{delay}
+$h_j$ has infinite order for $1\le j\le n-2$.
+
+It vanishes at stage $n-1$.
+\end{lemma}
+
+\begin{proof}
+Use the ordered cube triangulation of the torus, recording
+face occurrences. Its positive-dimensional simplices are
+lists of nonempty disjoint blocks of indices. A face map
+deletes an end block or merges consecutive blocks.
+The block labels $a_i$ are the products of the corresponding
+basis elements. For a list $\lambda$ of length $r$, take
+the ring $A_\lambda=*_{i=1}^r\Z^2$ with the above rule
+applied to choices $1,a_i$. Map $A_0$ to it by retaining
+these choices in the first $r$ factors and specializing
+later steps to $1$. Each partition is sent to a partition, with zero components permitted. The image of every prefix $W_i$ is the corresponding prefix with the remaining steps set to the identity. This verifies the coaction on each surviving idempotent. Face maps on the binary rings set a
+deleted bit to zero or identify merged bits. These are
+graded maps since the extra conjugation for two identified bits
+fixes that idempotent, and their combined product is the
+one merged step. The composites from $C$ to every face
+agree strictly on all generators since they use only $W$
+and $W^{-1}$ evaluated on the surviving steps. In particular dropping the first block resets the prefix to $1$. Deletion itself simply restricts a cochain to the new first vertex.
+In the coboundary on the larger simplex, the contribution from that
+face is transported by multiplication by $a_1$. This distinction
+prevents a second transport in the map out of $C$.
+
+For a $G$-set $X$, the orbit spectra of the binary rings
+are connective. After assigning each bit a value $0,1$,
+the evaluations of a zeroth class in $\Z[X]$ have the form
+\[
+     f(\epsilon)=f(0)+
+       \sum_{i:\epsilon_i=1}
+            \left(\prod_{k<i}a_k^{\epsilon_k}\right) d_i .
+ \tag{T1}
+\]
+To verify this, before adjoining bit $i$ conjugate the
+preceding grading by $W_{i-1}^{-1}$, using the coaction
+$W_{i-1}^{-1}\delta$ on the regular right module for
+graded Morita equivalence. Its left ring has coaction
+$W_{i-1}^{-1}\delta(-)W_{i-1}$. The inverse bimodule
+uses the reverse conjugation, and multiplication identifies
+the tensor products with the regular bimodules. The new
+bit now has neutral degree. On transport this free product
+is the categorical pushout over the integer positions.
+For finite input lists the base is a product of copies
+of $\Z$ and the complements are free abelian by the
+alternating words. Apply \cite[Theorem 4.15]{LT2} and take
+the filtered union of the finite input pushouts.
+Each homogeneous word determines its intermediate positions,
+so the union imposes exactly the free product relations.
+On the finite lists the embeddings split over the integer
+diagonal by taking augmented diagonal entries.
+The nonconnective vanishing of the extra term follows as in
+Section~\ref{tower}. Connectivity and generation of the zeroth
+group by the old classes and new-bit projectives follow
+by induction from the regular base.
+
+On returning through the bimodule equivalence the selected
+new summand has position shifted by exactly the chosen
+prefix, by evaluation of $W_{i-1}^{-1}$ at the bits. Thus
+its contribution is the indicated prefix times the bit
+indicator at the chosen position. The complementary bit
+is obtained by subtracting this from the prefix, which
+itself has (T1) by telescoping. This proves (T1).
+
+Here $d_i=f(0,\ldots,1_i,\ldots,0)-f(0)$. The single-bit differences $d_i$ transform by deletion
+and by $d_i+a_i d_{i+1}$ on merging. Indeed on a merged bit, evaluating the two consecutive bits at
+$(1,1)$ and subtracting the value at $(0,0)$ gives the stated sum
+by (T1). A longer consecutive interval gives the same ordered sum with
+successive prefix products, independent of parenthesization.
+These are the edge values of a simplex one-cocycle with local coefficients
+$\Z[X]$. Connectivity gives the natural projection to the
+zeroth Postnikov section. The strict cone from $C$ therefore
+induces a map of orbit spectra
+\[
+ E_C(X)\longrightarrow
+ D(X)=\lim_{\lambda}^{\mathrm{Sp}}
+              \HH Z^1(\lambda;\Z[X]).
+ \tag{T2}
+\]
+For completeness this limit is computed by the global
+cochains $C^1\to\cdots\to C^n$ of the triangulation,
+starting in degree zero. Indeed resolve the one-cocycles
+on each simplex by the cochains in degrees at least one.
+In degree $k\ge1$ this diagram is the product over
+$k$-simplices of right adjoints to evaluation, since its
+entries are the face occurrences with their first-vertex
+coefficient. Those diagrams are acyclic for limit by the exact product formula. With arrows from a simplex to each
+face occurrence, the right adjoint at $\mu$ takes a group $D$ to
+$\lambda\mapsto\prod_{\lambda\to\mu}D$. Its derived limit is $D$
+by adjunction against constant diagrams. The local resolution is
+exact above one because a simplex is contractible, and it has finite
+length here. Totalizing gives the asserted
+complex, also in spectra by taking Eilenberg--Mac Lane
+modules.
+
+For $X=G/V$ with $\operatorname{rank}V\le1$, cohomology
+of $G$ with coefficients $\Z[X]$ vanishes in degrees
+below $n-1$. Use a basis adapted to $V$ by Smith normal
+form. There are at least $n-1$ independent Laurent
+variables whose differences from one are a regular sequence,
+including over the possible residual finite group ring.
+The Koszul calculation on these variables gives the
+vanishing. Adding the remaining cochain factor cannot
+introduce lower degrees. Write $B(X)$ for the full torus cochain
+spectrum and $B^0(X)=\HH\Z[X]$ for its degree-zero cochains.
+The truncated complex just calculated gives a triangle
+\[
+ B(X)\longrightarrow B^0(X)\longrightarrow D(X)\longrightarrow
+ \Sigma B(X).
+\]
+Choose the sign of the middle arrow to be the cochain coboundary.
+The difference of the two gradings at the free vertex maps to the
+image of $[1]$ under this arrow. Indeed the evaluations of $y,x$
+are at $\prod_i a_i^{\epsilon_i}$ and $1$ respectively, so the
+edge differences are $(a_i-1)[1]$.
+
+Extend each term from orbits by equivariant cellular homology.
+The preceding vanishing gives $\pi_i B(G/V)=0$ for $i>-(n-1)$.
+A cell of dimension $k$ contributes the $k$-fold suspension of
+its orbit term. Hence $\pi_i B(\J_j^G)=0$ for $i>j-(n-1)$, even
+with arbitrarily many cells, by the finite skeletal filtration.
+For $1\le j\le n-2$ this gives an injection
+\[
+ \Z=H_0(|\J_j^G|;\Z)=\pi_0 B^0(\J_j^G)
+       \lhook\joinrel\longrightarrow\pi_0 D(\J_j^G).
+\]
+The second equality uses the free abelian group on all positions
+of each orbit. The image of $h_j$ is the image of $1$.
+
+For the upper bound take $H=\ang{b_1}$ and $Q=G/H$.
+Inflate $EQ=\mathbb R^{n-1}$ to $G$.
+Its assembly is injective for every additive coefficient.
+Indeed first cross the category by $H$. At the orbit $G/H$
+one may use the single position $H$ with all coefficient objects,
+since translation in the transport category gives isomorphisms to
+that position. The complementary factor $Q$ acts via its chosen
+lifts, which multiply strictly and commute with $H$. The splitting $G=H\times Q$
+identifies the orbit operations for the inflated space with the
+free-family operations of $Q$ on this new category. For each
+remaining basis direction the mapping torus summand of
+\cite[Theorem 0.1(i)]{LS1} splits the free cyclic assembly.
+The natural transformation defining the torus map is given by
+the degree-one shift, exactly the gluing path of the free circle.
+Naturality in the commuting directions permits taking their
+homotopy orbits before proceeding to the next one.
+The composite is split injective.
+
+The free vertex maps into $EQ$ and its class dies there, since
+forgetting gradings makes the two modules isomorphic.
+Every cell stabilizer of $EQ$ is $H$, and $(\J_{n-1}^G)^H$
+is a join of $n$ nonempty sets, hence $(n-2)$-connected.
+Cellular extension gives a map $EQ\to\J_{n-1}^G$.
+The composite on the free orbit is homotopic to the original
+placement by path connectivity. This proves the upper bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{late}]
+Use $R=\End_C((C,y)\oplus(C,x))$ with the free-position
+grading and let $f:\Z^2\to R$ be the two diagonal projections.
+Tensoring back takes the two classes to the prescribed
+gradings. For $D_0=\Z^2$ in neutral degree form the rings
+of Lemma~\ref{cf} applied to $\Sus f$. Here $\Z^2$ is a product
+of rings. The regular summand $(C,x)$ is a graded generator.
+The other summand is a retract of a finite sum of its translates.
+Consequently the endomorphism ring comparison is a Morita
+equivalence on every set of positions, by splitting these summands.
+Put
+\[
+        C_0=\Sus^2 D_0,\qquad
+        A=\Gamma(\Sus R)\times_{\Sus^2 R}C_0,\qquad q:A\to C_0.
+\]
+The vector $b=(1,-1)$ is in $\ker(K_0(D_0)\to K_0(R))$ because
+the summands are isomorphic after forgetting positions.
+
+For $j\ge1$ the neutral coefficient has
+$L^G_{0,j}(D_0)=K_0(D_0)$ via collapse. Indeed this is
+ordinary homology of the connected underlying join with
+the connective spectrum $K(D_0)$, so only degree-zero
+homology contributes. The source cone sequence gives
+\[
+            q_*\im a^G_{2,j}(A)=
+                  \ker(K_0(D_0)\to L^G_{0,j}(R)).
+\]
+A nonzero multiple of $b$ cannot lie in this subgroup
+for $1\le j\le d$, by tensoring back and Lemma~\ref{delay}.
+
+On the other hand $b$ belongs to this subgroup for $j=d+1$.
+Choose $\xi$ in the assembly image at this very stage with
+$q_*\xi=b$. The two-cocycle pairing of Section~\ref{trace} is
+injective on the two copies of $K_2(\Sus^2\Z)$ after projection
+to each factor. Indeed we may include the integer cone into the
+rational one, inducing the rank isomorphism on the corresponding
+$K_0$ groups. Naturality of the trace now gives infinite order
+at each of the earlier positive stages. At stage $d+1$ the
+trace class is zero by the choice of lift.
+
+Finally, the \emph{source witness} for this lift descends by filtered
+colimits to a finite homogeneous presentation. All the earlier
+nonvanishings persist by mapping back to $A$. Applying
+Theorem~\ref{realize} gives the two-column version.
+\end{proof}
+
+For a fixed ring the groups $Q_j$ form a sequence of quotients
+with colimit $Q_\infty$. This follows by filtered continuity of homotopy
+groups and the fixed target of the trace. Thus an individual class
+dies in the limit exactly when it dies at some finite stage.
+Theorem~\ref{late} precludes a common stage for this collection of
+examples. It gives no class surviving the limit.
+
+\input{references}
+\end{document}
