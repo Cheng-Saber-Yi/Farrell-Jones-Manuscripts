@@ -53,42 +53,97 @@
 \newcommand{\Or}{\operatorname{Or}}
 \newtheorem{theorem}[prop]{Theorem}
 \title[One-degree tests for quadratic assembly]{One-degree tests and a single ring for ultimate quadratic assembly}
+\subjclass[2020]{Primary 19G24, Secondary 19G12, 18F25, 20F05}
+\keywords{Farrell--Jones conjecture, quadratic assembly, controlled algebra, rings with involution}
 \date{}
 \begin{document}
 \begin{abstract}
-For a fixed discrete group, surjectivity of virtually cyclic
-assembly in degree zero with every additive coefficient with
-involution implies the full quadratic Farrell--Jones conjecture
-with these coefficients. We realize an obstruction category as
-the crossed category of a locally flasque coefficient. There is
-a fixed two-generator group acting on a countable ring for which
-this single surjectivity test is equivalent to the conjecture for
-all groups. The corresponding injectivity test detects universal
-injectivity.
+For a fixed group, surjectivity in degree zero for all additive
+coefficients with involution implies the full integral quadratic
+assembly isomorphism from the virtually cyclic family. We construct a
+coefficient whose source vanishes and whose target is the obstruction
+spectrum. We also give one assembly homomorphism in degree zero for
+a finitely presented two-generator group acting on a countable ring.
+Finite generation of its cokernel is equivalent to the isomorphism
+conjecture for all groups and coefficients. Finite generation of its
+kernel is equivalent to universal injectivity. The coefficient ring
+has a recursive presentation with one generator in the language of
+rings with involution and group action.
 \end{abstract}
 \maketitle
 \section{The two reductions}
-A degree-zero test involves two separate questions. The first is how
-to see all four residues of a quadratic assembly map. The second is
-how a hypothesis on cokernels can control kernels. We answer the first
-using the cyclic case of \cite[Theorem 7.14]{BFL}. For the second we
-use the obstruction criterion of \cite[Theorem 5.2(ii)]{BL}. Its
-hypothesis concerns the entire obstruction group. We construct a
-coefficient on which assembly has zero source and precisely that
-obstruction group as its degree-zero target.
+Write $a_G(\A)$ for assembly from the virtually cyclic family
+$\VC$ to a point in integral ultimate lower quadratic $L$-theory
+$\LL$. We include the virtually cyclic groups of type II. Coefficients
+are small additive $G$-categories with compatible involution.
+The cokernel of $\pi_0a_G(\A)$ sees only part of the obstruction.
+We show that changing the coefficient recovers the missing part.
 
-Throughout, $\LL$ denotes integral ultimate lower quadratic theory.
-Write $\VC$ for the family of all virtually cyclic subgroups, including
-those mapping onto the infinite dihedral group with finite kernel.
-For a family $\mathcal F$ closed under conjugation and taking
-subgroups we use the derived orbit coend of $E_{\mathcal F}G$
-with $G/H\mapsto \LL(\A*_G G/H)$. Assembly is induced by collapse
-of the space to a point. Actions are written on the left. We use
-strict models, by the comparison of \cite[Theorem 0.12 and Lemma 10.7]{Inv}.
-In particular the coefficient quantifier includes nontrivial actions.
-Section~\ref{ring} replaces this quantifier by a single ring and
-Section~\ref{group} gives a simultaneous test for all groups.
-Neither test assumes an answer for that ring.
+\begin{theorem}\label{intro}
+For a fixed discrete $G$, surjectivity of $\pi_0 a_G(\A)$ for every
+$\A$ is equivalent to bijectivity of $\pi_n a_G(\A)$ for every
+$\A$ and every integer $n$. Injectivity in degree zero for every
+$\A$ is equivalent to injectivity in all degrees for every $\A$.
+
+There exist a finitely presented two-generator group $\Om$ and a
+countable unital $\Om$-ring $R_*$ with involution such that, for
+$f=\pi_0 a_\Om(R_*)$, the following hold.
+\begin{enumerate}
+\item $\operatorname{coker} f$ is finitely generated if and only if
+$a_G(\A)$ is an equivalence for all $G,\A$.
+\item $\ker f$ is finitely generated if and only if $a_G(\A)$
+is injective in all degrees for all $G,\A$.
+\end{enumerate}
+In either test finite generation as an abelian group forces vanishing.
+One can specify $R_*$ by recursively enumerable relations on one
+nilpotent generator, allowing translates and adjoints.
+\end{theorem}
+
+The test leaves open both finiteness questions. It uses a specified
+action, and says nothing about testing just ordinary group rings.
+There is no assertion of a natural splitting.
+
+\subsection*{What is needed beyond the known reductions}
+Bartels and L\"uck \cite[Theorem 5.2(ii)]{BL} test vanishing of an
+entire obstruction group in one degree. In Section~3 we realize that
+group as the target of an assembly map with zero source. The key
+control issue occurs at infinite stabilizers. Wang's crossed category
+comparison \cite[Theorem 3.6]{Wang} assumes an inclusion of continuous
+control structures. We give an example where the unrestricted
+inclusion fails and prove the comparison on the supports actually
+used by morphisms. For injectivity the cyclic case of
+\cite[Theorem 7.14]{BFL} already supplies the input for the natural
+Laurent splitting in Section~2.
+
+L\"uck \cite[Remark 11.4]{Survey} observed that one universal
+finitely presented group suffices for the Full Farrell--Jones
+Conjecture. We use the group reduction for the quadratic theory,
+keeping injectivity and surjectivity separate. The further problem
+is to dispense with the quantifier over coefficients. Section~4
+first splits off additive coefficients from ring coefficients on
+the entire orbit diagram. It then realizes each finite presentation
+in arbitrarily many independent central factors. This repetition
+turns either failure into an obstruction to finite generation.
+Section~5 combines the reductions and proves Theorem~\ref{intro}.
+
+For any family $\mathcal F$ closed under conjugation and subgroups
+we use the derived orbit coend of $E_{\mathcal F}G$ with
+$G/H\mapsto\LL(\A*_G G/H)$. We write actions on the left.
+We use strict models as in \cite[Theorem 0.12, Lemma 10.7 and
+Remark 10.8]{Inv}. We recall the comparisons in
+Section~\ref{ring} since we also use just one side of an assembly map.
+
+\paragraph{Methodology (draft for author confirmation).}
+Generative AI contributed substantially to the mathematics and
+writing, including the construction of controlled coefficients and
+the reduction to a ring. Earlier project records identify OpenAI
+Codex (\texttt{gpt-6.3-astra}) for part of this work. OpenAI
+Codex (GPT-6) reviewed the proofs and sources and developed the
+support example, the repeated-factor criterion and the recursive
+one-generator construction. Python checks of finite examples
+are supplementary. No formal verification was performed.
+Human contributions, independent human review and the full tool
+history remain to be confirmed.
 
 \section{Three Laurent variables on the assembly arrow}
 Fix any discrete group $G$ and any family $\mathcal F$.
@@ -214,7 +269,7 @@ terms with zero.
 For any fixed $q$, the degrees $q-i$, $0\le i\le3$,
 occur on $\pi_q$. The same argument works for surjectivity.
 
-\section{Detecting the entire obstruction group}
+\section{Detecting the entire obstruction group}\label{control}
 Fix any discrete group. Use integral ultimate lower
 quadratic theory and small additive coefficients with
 compatible involution throughout. For a family
@@ -276,7 +331,11 @@ On crossing by $H\le G$ a component $f_a:aM\to N$
 is the block from $ha$ to $h$ given by $hf_a$.
 Thus an entry on the slice with source coordinate $x$
 and target coordinate $y$ has horizontal displacement
-$\|ax-y\|_1$, independently of $h$. A preceding block
+$\|ax-y\|_1$, independently of $h$. Here $x$ is the coordinate before translating the source
+by $a$. The actual pair at target slice $h$ has horizontal
+coordinates $hax,hy$ and group coordinates $ha,h$. In particular
+the group difference in \cite[(4.6)]{BL} is $a$ or $a^{-1}$
+according to orientation. A preceding block
 of label $b$ starts at $hab$. Its contribution to the
 composite at the identity is $f_a\circ a(f_b)$.
 Composition multiplies the labels in that order;
@@ -303,14 +362,38 @@ Local finiteness on its product with a compact
 height interval implies finiteness there. Conversely
 the list condition yields local finiteness and
 the required compact bound. A fixed object
-is recovered from its identity slice. The
+is recovered from its identity slice. In fact, for left
+actions its value at $(h,y,t)$ is $hM_{(1,h^{-1}y,t)}$.
+The slice construction preserves adjoints blockwise, with
+the biproduct comparisons intertwining double adjoints. The
 finite propagation set of \cite[(4.6)]{BL} recovers
 exactly finitely many group components. These
 arguments also apply for uncountable $H$.
 
 \subsection{Continuous control}
-Use Bartels--L\"uck--Reich (BLR), \cite{BLR},
-p.~9, (3.2)--(3.4). Symmetrize the actual
+Use \cite[p.~9, (3.2)--(3.4)]{BLR}. The distinction between
+unrestricted control and control on the support matters here.
+To apply \cite[Theorem 3.6]{Wang} directly with trivial normal
+subgroup one would need every equivariantly continuously controlled
+relation to be continuously controlled for the trivial group.
+This can fail even on our join.
+
+Indeed, take $G=\Z$ and $\mathcal F=\VC$. Choose a fixed
+vertex $z$ and, in a different color, a free orbit with distinct
+vertices $v_m$, $m\ge2$. Put
+$x_m=(1-1/m)z+v_m/m$. Take the symmetric invariant relation
+generated by the pairs $((z,m),(x_m,m))$. At $z$ every invariant
+neighborhood of infinity contains the tails near $z$ on one
+representative edge and hence on all its translates. At any other
+point a small metric ball misses both endpoints at sufficiently
+large height. Thus the relation has equivariant control.
+But the weak-open complement of $\{x_m:m\ge2\}$ contains $z$,
+since each closed simplex meets that set in a finite set. Its
+product with a tail witnesses failure of ordinary control at $z$.
+
+\smallskip
+\noindent\emph{Support comparison.}
+Symmetrize the actual
 projected support. For each matrix the normalized
 pairs lie in $K\times K$ horizontally for a
 single finite subcomplex $K$, including all
@@ -319,7 +402,12 @@ pairs lie in common translates $hK$. If tail
 distances fail to tend to zero, normalize pairs,
 pass to a subsequence with one endpoint converging
 in $K$, and use the stabilizer-invariant small
-ball about its limit times a high tail. Both
+ball about its limit times a high tail. More precisely, for
+a subsequence of distances at least $\epsilon$ take a ball
+of radius $\epsilon/3$. The converging endpoint eventually
+belongs to the smaller neighborhood supplied by (3.2), as
+convergence in the finite subcomplex implies weak convergence.
+The other endpoint stays outside the original ball. Both
 heights diverge by bounded propagation. This
 contradicts (3.2). Metric balls are weak-open
 by restriction to each simplex.
@@ -375,7 +463,11 @@ compact domain and the old distance estimate
 apply. For original height below any fixed
 threshold the two parameters converge uniformly
 to one as the new height grows, giving the
-common limit vertex. This proves the tail
+common limit vertex. For a crossed component of label $a$ the compact domain can
+be taken over the union of the target support complex and the
+$a$-translate of the source complex, since
+$h(ax,u)=a h(x,u)$ for $a\in V$. There are only finitely many
+labels. This proves the tail
 condition by first choosing the original height
 threshold and then the new one. Successive
 copies differ by at most $1/(t+n)$ in parameter
@@ -444,7 +536,9 @@ countability or two-generator bound.
 \end{prop}
 The reduction in fact works for any fixed family.
 Two generators allow the translates and adjoints
-of the second generator. There is no claim of a
+of the second generator. We will also give a version
+with one generator and recursively enumerable relations
+for finitely presented $G$. There is no claim of a
 finite presentation for this universal ring.
 The construction uses no inheritance of injectivity
 by passage to a quotient coefficient.
@@ -505,7 +599,9 @@ Surjectivity follows by taking differences. Any equality
 in the split Grothendieck group is witnessed by adding a
 common summand. Stabilize that summand by (2) and lift the
 resulting isomorphism by full faithfulness to get injectivity.
-This is the stable cofinal case of \cite[4.17]{CP}. It proves
+One may replace the functor by the inclusion
+of its full replete image. This is the stable cofinal case
+of \cite[Lemma 4.17]{CP}. It proves
 equivalence on the free-decorated $\mathbf L^h$
 spectra at every positive stage. In the controlled
 homotopy colimit the maps are induced by the given
@@ -582,14 +678,19 @@ with the duality sending a cut of $A$ to
 the cut of $A^*$. Choices per occurrence are
 directed by union, respect concatenation and
 capture any finite family of incident maps.
-Thus this is a Karoubi filtration at all
+For a map out of an atom list, enlarge the target
+cuts to contain all row indices occurring in its finitely many
+entries. For a map into an atom list use the translated-back
+column indices instead. This gives both factorization conditions
+in \cite[Definition 1.27]{CP}. Thus this is a Karoubi filtration at all
 positions, with quotient equivalent to the
 transport category of free integers. There
 is a section using $p_\varnothing$ and scalar
 entries, compatible with transport, duality,
 orbit maps and collapse.
 
-By ultimate localization \cite[5.1]{BL} and the
+By ultimate localization \cite[Theorem 4.2]{CP},
+\cite[Theorem 5.1(ii)]{BL} and the
 section we have an equivalence of arrows
 \[
                a_G(S)\ \simeq\ a_G(\A)\oplus a_G(\Z).         \tag{3}
@@ -640,8 +741,8 @@ when the presentations can be enumerated.
 
 \subsection{Two generators}
 For countable $G$ enumerate the finite
-presentations by $R_j$, $j\ge1$, allowing
-repetition. Choose distinct integers $d_j\ge2$
+presentations by $R_j$, $j\ge1$, repeating
+each presentation infinitely often. Choose distinct integers $d_j\ge2$
 strictly increasing and at least the number
 of generators of $R_j$. In
 $\prod_j\Mat_{d_j}(R_j)$ use the componentwise
@@ -722,11 +823,115 @@ For $G$ uncountable the unitized sum in
 the presentation argument has cardinality at most
 $\max(\aleph_0,|G|)$.
 
+\subsection{Effective relations and repeated factors}
+For finitely presented $G$ we can avoid any decision about
+identities in the infinite product. Fix a finite presentation
+of $G$ and enumerate the $R_j$ by finite strings using words
+in its generators for translates. Use a computable sequence
+$d_j$ as above. In place of the subring of the product take
+a ring $U_G$ presented on $S,D$ in the same language.
+Impose $gS=S$ for the group generators. For each $j$ use
+(4) and the subsequent words as \emph{definitions} of
+$e_{ab}=S^{a-1}p_j(S^*)^{b-1}$ and put $c=\sum_a e_{aa}$.
+Impose the following relations for this index, with $d=d_j$.
+\begin{enumerate}
+\item The $e_{ab}$ are matrix units with $e_{ab}^*=e_{ba}$,
+and $c$ commutes with $D,S$ and their adjoints.
+\item Put $x_l=\sum_{a=1}^d e_{al}D e_{la}$.
+Require the $x_l$ for the original generator slots to satisfy
+the relations of $R_j$, evaluating the unit as $c$.
+Set $x_l=0$ for the padding slots.
+\item Require
+\[
+ cS=\sum_{a<d}e_{a+1,a},\qquad
+ cD=\sum_{l=1}^d e_{ll}x_l .
+\]
+\end{enumerate}
+These relations are recursively enumerable. Each evaluation at
+a single original block satisfies \emph{all} of them, with the
+other systems of matrix units sent to zero. In particular the
+ring need not be defined by the complete list of identities
+holding in the product.
+
+The words $e_{ab}$ are fixed by $G$, so $c$ is central,
+self-adjoint and fixed. Each $x_l$ commutes with all the matrix
+units by their multiplication rules, as do its translates and
+adjoints. We obtain a unital equivariant map with involution
+$\Mat_d(R_j)\to cU_G$, using the $x_l$ for scalar matrices.
+In detail, $c$ is the unit in this corner and the imposed
+relations define a map $\rho:R_j\to cU_G$. Its matrix extension
+takes $(r_{ab})$ to $\sum e_{ab}\rho(r_{ab})$.
+It is surjective by the last pair of relations and has a left
+inverse given by block evaluation. Thus it is an isomorphism.
+Moreover $c_j c_k=0$ for $k\ne j$, by evaluation in the $j$-th
+corner, which is faithful there. The reduction to one ring
+therefore works for $U_G$ as well.
+
+\begin{lemma}\label{infinite}
+For $R_G$ with repeated presentations, and also for $U_G$
+when defined, take the kernel or the cokernel in any fixed
+degree of assembly. If nonzero it contains the direct sum
+of countably many copies of a single nonzero abelian group.
+Every finite partial sum so obtained splits off.
+\end{lemma}
+\begin{proof}
+If the selected group vanished for every finite presentation,
+filtered continuity would give vanishing for the test ring
+itself. Choose a presentation with nonzero group $B$.
+For any finite set of its occurrences, the corresponding
+central idempotents split the test ring as a finite product
+of those matrix factors and the residual ring. By (1) and
+the finite product calculation the chosen group thus contains
+$B$ once for each selected index. These inclusions can be
+taken simultaneously. Indeed, after passing to the paired
+free categories the inclusion at one index uses zero in
+all other entries, and projection to any different index
+is zero. Equivalently one can use the idempotent summands
+of the free units, with (1) identifying the enlarged category
+with the original theory. Projection to each index detects
+the corresponding coordinate of any finite sum. This gives
+the asserted injection of the direct sum. No projection onto
+the infinite sum is required.
+\end{proof}
+
+\subsection{A nilpotent generator}
+There is an elementary way to encode a tuple
+$z_1,\ldots,z_{m-2}$ over a ring with involution $C$.
+In $\Mat_m(C)$, with adjoint transpose, let
+\[
+ N(z_1,\ldots,z_{m-2})=
+ \sum_{a<m}E_{a+1,a}+\sum_{l=1}^{m-2} z_l E_{ml}.
+\]
+Then $N^m=0$ and $N^{m-1}=E_{m1}$, since any shortcut
+to the last row lowers the possible path length.
+The adjoint gives $E_{1m}$ and hence $E_{11},E_{mm}$.
+For $a\le m-2$ use
+$(1-E_{mm})N E_{a1}=E_{a+1,1}$. This recovers all
+matrix units, and $E_{1m}N E_{l1}=z_l E_{11}$ for
+$l\le m-2$. Thus a generating tuple gives one generator
+with involution after this matrix enlargement. The same
+proof works with group translates when the units are fixed.
+
+In particular $\Mat_6(U_G)$ is generated as a unital
+$G$-ring with involution by $N(S,D,0,0)$. It still has
+a recursively enumerable presentation. Start with matrix
+units fixed by $G$ and scalar copies of the old generators
+commuting with the units. Impose the old relations and
+$\sum E_{aa}=1$ with the adjoint matrix unit relations.
+This presents the matrix ring by the two inverse maps given
+by matrix expansion and scalar inclusion with the units.
+Adjoin the displayed $N$ by its formula and substitute the
+recovered words for the old generators, using
+$\sum_a E_{a1}(z_l E_{11})E_{1a}$ for scalar matrices.
+The two substitutions are inverse by the identities just
+proved. Matrix enlargement preserves the assembly arrow by
+(1), so Lemma~\ref{infinite} still applies.
+
 \section{A test independent of the group}\label{group}
 Throughout use $\LL$ over the integers, the
 virtually cyclic family including type II, and all
 small additive categories with compatible group
-action and involution. There are a fixed two-generator
+action and involution. There are a fixed finitely presented two-generator
 group $\Om$, a countable unital $\Om$-ring $R_*$ with
 involution and a fixed arrow
 \[
@@ -734,8 +939,9 @@ involution and a fixed arrow
 \]
 Here $S_*$ denotes the spectrum, and $a_*$ is the
 ordinary virtually cyclic assembly for this ring action.
-The crossed ring is generated by four elements
-as a unital ring with involution.
+Both the coefficient ring with its action and the crossed
+ring without an action have one generator with involution,
+using different elements.
 \begin{prop}
 \leavevmode
 \begin{enumerate}
@@ -744,21 +950,24 @@ all coefficients and all degrees, is equivalent
 to injectivity of $\pi_0 a_*$.
 \item Universal surjectivity, universal isomorphism,
 and surjectivity of $\pi_0 a_*$ are equivalent.
-
+\item Either vanishing condition on the kernel or cokernel
+of $\pi_0 a_*$ can be replaced by finite generation of the
+corresponding abelian group.
 \end{enumerate}
 \end{prop}
 \subsection{The group}
-Let $H$ be the free product over all finite presentations
-of groups, one group per presentation. A finite
-presentation here means finitely many generators and
-relators, with no finiteness requirement on the group
-presented. The set is countable and so is $H$.
-Use a sequence $h_i$, $i\ge1$, generating $H$,
-for instance the concatenated generator lists.
-Start with $B=H*F(a,b)$ and set
+Take a universal finitely presented group $H$ by
+Higman's theorem \cite[p.~456]{Higman}, as in
+\cite[Remark 11.4]{Survey}. Thus every finitely presented
+group embeds in $H$. For an alternative precise input take
+$X=\varnothing$ in \cite[Theorem 9.2]{CH}. The condition
+of $X$-torsion-freeness is then vacuous and one may use
+eight generators and 26 relators for $H$. Fix a finite presentation with
+generators $h_1,\ldots,h_k$. To retain a finite presentation
+with just two generators, put $B=H*F(a,b)$ and set
 \[
- u_i=a^{-i}ba^i\ (i\ge0),\qquad
- w_0=a,\qquad w_i=b^{-i}ab^i h_i\ (i\ge1).
+ u_i=a^{-i}ba^i\ (0\le i\le k),\qquad
+ w_0=a,\qquad w_i=b^{-i}ab^i h_i\ (1\le i\le k).
 \]
 Both families freely generate their subgroups.
 For the first, in a reduced product of nonzero
@@ -768,7 +977,7 @@ runs cancel. For the second project away $H$
 and use the same argument with $a,b$ exchanged.
 Define
 \[
-                \Om=\la B,t\mid t u_i t^{-1}=w_i,\ i\ge0\ra .
+                \Om=\la B,t\mid t u_i t^{-1}=w_i,\ 0\le i\le k\ra .
 \]
 For an elementary embedding check, act on
 $B\times\mathbb N$ by left translation. On restriction
@@ -778,27 +987,36 @@ their regular actions by $u_i\mapsto w_i$ using
 a permutation of the set. This represents $t$,
 so the action extends and $B$ embeds. Now
 $a=tbt^{-1}$, and each $h_i$ is recovered by the
-$i$-th relation. Thus $b,t$ generate $\Om$.
-In particular it contains every finitely presented
-group, not just torsion-free ones.
+$i$-th relation. Substitution in the finitely many
+relators leaves a finite presentation on $b,t$.
+Indeed the $k+1$ new relations eliminate $a,h_1,\ldots,h_k$,
+leaving just the original relators of $H$ after substitution.
+The embedding includes groups with torsion.
 
-Use $R_*=R_\Om$ from Section~\ref{ring}, enumerating the finite
-presentations in the language of $\Om$-rings with
-involution. One may use words on $b,t$ and their
-inverses for the translates, allowing repetitions
-in the enumeration. There is no need to decide
-equality in $\Om$.
+Alternatively, for the assertion without finite presentability
+one can take the free product of one group per finite presentation
+and use a countable generating sequence with all indices $i\ge1$.
+The same embedding proof then uses no universal group theorem.
 
-Together with $b,t$ the two generators of the preceding section
-generate the entire crossed ring with involution:
-adjoint gives inverse group letters and conjugation
-gives translates, with the inverse convention if
-right actions are used. The matrix category of the
-crossed ring identifies with the integrated category
-at the point. The action is generally nontrivial
-and is part of the specification.
+Use $R_*=\Mat_6(U_\Om)$ from Section~\ref{ring}, repeating
+all presentations infinitely often. We have
+\[
+ R_*\rtimes\Om\cong \Mat_6(U_\Om\rtimes\Om)
+\]
+with adjoint transpose since the matrix units are fixed.
+In the ring on the right take $N(S,D,b,t)$. Its recovered
+entries generate the base crossed ring with involution:
+adjoints provide the inverse group letters and conjugation
+provides translates. On the coefficient side we instead take
+$N(S,D,0,0)$ with translates allowed. Both generators have
+sixth power zero. The free matrix category of the crossed
+ring identifies with the integrated category at the point.
+The action is part of the specification.
 
 \subsection{Passing to subgroups}
+This is the induction argument of Bartels and Reich
+\cite[Proposition 4.2 and Theorem 5.2]{BR}. We recall it
+at the level of arrows to track one fixed degree.
 For $J\le G$ and any $J$-coefficient $\A$, use
 the induced $G$-coefficient, finite-support sums
 over $G/J$ of copies of $\A$. With representatives
@@ -829,6 +1047,8 @@ property for every finitely presented group
 from that property on $a_*$.
 
 \subsection{Noninjective filtered diagrams of groups}
+Compare the inheritance of the full isomorphism in
+\cite[Theorem 1.6]{BFL}.
 We give details of continuity on the source since
 homology of a free classifying space would miss
 the virtually cyclic stabilizers. Let $G=\operatorname{colim}G_j$
@@ -935,14 +1155,28 @@ map is surjective, the same reductions give surjectivity in degree
 zero for every group and coefficient. Applied to the controlled
 coefficients of Section~3 this implies assembly is an equivalence.
 The reverse implications follow by specialization.
+Lemma~\ref{infinite} shows that a nonzero kernel or cokernel
+cannot be finitely generated, since subgroups of finitely
+generated abelian groups are finitely generated. This proves
+the proposition and Theorem~\ref{intro}.
 
-For clarity, one may take the enumeration in the ring construction
-to run over all finite lists of relations in the symbols for the
-two group generators, their inverses, the ring generators and their
-adjoints. The group is fixed before any ring is chosen. The reduction
-does not require a finite presentation of either universal object.
-In particular the single map still contains the entire virtually
-cyclic orbit diagram of the chosen group.
+For example, suppose injectivity fails for some coefficient of
+some group in degree $n$. First pass to a Laurent coefficient
+to see a nonzero kernel in degree zero. By (5) a witness
+lifts to a finitely presented group, possibly moving to a
+later stage to impose the vanishing of its point image.
+It remains nonzero since its limiting image is nonzero.
+Induction to $\Om$ and (3) then give a ring witness. Lifting
+once more to a finite ring presentation gives the repeated
+nonzero subgroup of $\ker f$. For surjectivity failure it is
+enough to lift an unassembled target class, since a witness
+to assembly at any stage would persist at the limit.
+
+The construction requires no word problem algorithm in
+$\Om$ or $R_*$. Recursive enumerability is a statement about
+the presentation. It gives no procedure for deciding either
+finiteness condition, and the full virtually cyclic orbit
+diagram is still present.
 \qed
 \input{references}
 \end{document}
