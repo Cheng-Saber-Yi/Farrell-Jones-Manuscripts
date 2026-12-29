@@ -9,11 +9,13 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\K}{\widehat K}
 \title[Low-degree integral assembly]{Cyclic detection and abelian retractions in low-degree integral assembly}
+\subjclass[2020]{Primary 19D55, Secondary 19D06, 55N15}
+\keywords{Algebraic K-theory, integral assembly, cyclotomic trace, cyclic groups}
 \date{}
 \raggedbottom\emergencystretch=1.6em
 \begin{document}
 \begin{abstract}
-We study integral algebraic $K$-theory assembly for torsion-free groups. A secondary class for the cyclic group of order sixteen survives modulo sixteen in the $2$-completed theory over $\Z$. Its image in the $2$-completed theory over $\Z_2$ vanishes. We use the first three restriction stages of topological Hochschild homology to detect this class. A comparison with a quotient of the third Postnikov section of $K(\Z)$ then gives group retractions through degree four.
+We study integral algebraic $K$-theory assembly for torsion-free groups. A secondary class for the cyclic group of order sixteen survives modulo sixteen in the $2$-completed theory over $\Z$. Its image in the $2$-completed theory over $\Z_2$ vanishes. We use the first three restriction stages of topological Hochschild homology to detect this class. A comparison with a quotient of the third Postnikov section of $K(\Z)$ then gives group retractions through degree four. For arbitrary groups, the same cyclic calculation detects the abelianization modulo sixteen in degree four.
 \end{abstract}
 \maketitle
 \section{Introduction}
@@ -24,7 +26,36 @@ For every torsion-free discrete group $G$ and every $n\le4$, the homomorphism
 \]
 is split injective as a homomorphism of abelian groups. The same holds for assembly from virtually cyclic subgroups.
 \end{thm}
-We use nonconnective algebraic $K$-theory. No finite generation or finiteness condition on a model for $BG$ is imposed. The retractions may depend on choices. We make no assertion of a retraction of spectra. For the use of trace methods in assembly see \cite{LR}. Our argument separates the comparison on the lower Postnikov layers from an integral detection problem on the top layer. The latter requires the divisibility test in Proposition~\ref{height}. Sections 2--6 concern the prime two. Section 7 returns to integral assembly.
+We use nonconnective algebraic $K$-theory. No finite generation or finiteness condition on a model for $BG$ is imposed. The retractions may depend on choices. We make no assertion of a retraction of spectra.
+Matthey and Oyono-Oyono \cite{MO} study the factorization of the
+Novikov map in low homological degrees. The cyclotomic trace
+detects rational assembly classes under homological hypotheses
+\cite{LR}. Our problem involves a class lost under rationalization.
+The comparison of Postnikov sections leaves a possible error of
+order two, represented in degree four by a circle with coefficient
+$24u$, where $u$ generates $K_3(\Z)$. Detecting this class
+integrally suffices for injectivity. To construct a retraction we
+must also control its divisibility.
+
+For example, the element $16$ of $\Z/32$ is nonzero of order two
+but maps to zero modulo sixteen. Proposition~\ref{height} rules
+out precisely this behaviour for our cyclic test. It gives an
+additional detection result for groups with torsion in
+Proposition~\ref{abelian}. Sections 2--6 work at two. Section 7
+assembles the local comparisons, and Section 8 constructs the
+retractions.
+
+\subsection*{Methodology (draft for author confirmation)}
+Generative AI contributed extensively to the trace and filtration
+calculations, the comparison and retraction arguments, drafting,
+reference checks and proof revision. Project records identify
+OpenAI Codex (\texttt{gpt-6.3-astra}) for part of the earlier work
+and Codex (GPT-6) for this revision. Python checks of loop labels
+and finite abelian examples are retained with the working files.
+No proof relies on them. AI reviews shared context. No formal
+verification was performed. Human contributions, independent human
+verification and the complete tool history await confirmation.
+
 \section{The coefficient fiber}
 All hats denote derived $2$-completion of spectra. Set $R=\Z[C_{16}]$
 and write $t$ for the standard generator. For a finite free $\Z$-algebra $B$ put
@@ -411,7 +442,12 @@ Thus the inverses agree through this common comparison.
 Geometric fixed points of a suspension spectrum take fixed
 spaces, so passing to the restriction map and summing over
 the two short labels gives the comparison inside the
-selected term. No monomorphism of the selected term into
+selected term. For example, at $g=12$ the roots $6,14$ give the same selected
+label $3$ modulo four after division by two. At $g=0$ the roots
+$0,8$ give $0,4$ modulo eight and then both give zero modulo
+four. One must add the contributions of the roots, even where the
+two resulting labels coincide.
+No monomorphism of the selected term into
 the full fixed-point group is used.
 
 At an even label of the second stage the selected term is $E\wedge (BC_8)_+$. At the third stage a label divisible by four gives $P\wedge(BC_4)_+$. These identifications use trivial action on the repetitions, with the indicated loop translation. At a label divisible by two but not four the selected term is the residual half-rotation homotopy orbit spectrum with coefficient $E$ and odd short loop component over $BC_4$. Indeed take categorical $C_2$-fixed points first, as the repeated space is inflated from the quotient. The remaining action on the space is free, so the norm identifies categorical fixed points with homotopy orbits. Both assertions follow on orbit cells and then by the cellular filtration. The base of this last homology sequence is $BC_8$ by the half-rotation computation. Monodromy on coefficient groups is trivial since the residual action extends to the circle.
@@ -437,6 +473,11 @@ In the residual case use the equivariant unit from the
 constant sphere and multiply by $\eta$, which generates
 $\pi_1 E$ as shown above. These representatives are killed
 by four already before passing to the associated graded.
+Indeed, the unit defines a map from the constant sphere system
+to the local system of spectra. Multiplication by the stable Hopf
+class therefore realizes the whole residual $(3,1)$ row from
+framed fundamental classes. This uses the generator calculation
+in Section 3, beyond mere triviality of monodromy on groups.
 Subtracting such a representative leaves filtration one,
 so eight kills the whole group. Finally use the diagram
 of multiplication maps from $16$ to $2$, with left
@@ -469,7 +510,9 @@ a compatible inverse system.
 Each $s_h$ has zero upper component upon restriction to $X$.
 In fact this component is detected after reduction modulo two, using the retraction of $(H\F)/2$ to its bottom summand. Before lifting it comes from the quotient $BC_{16}\to BC_8$ on second homology with $\F$ coefficients, which is zero. Thus the preceding integral filtration argument applies to each lift.
 
-We also control the error of twice a class over $BC_4$. Its constant term vanishes. Remove the $V(1)$ rank and the unit rank as before, using the fourth power of the line bundle for the framed circle bundle. The transfer rank dies on projection to $BC_2$ and the other lift is spherical. The remainder before doubling has filtration at most four. Its projection has filtration at most two, since the map on fourth homology with $\F$ coefficients is zero. This last filtration is killed by two, being a quotient of $H_2(BC_2;\Z/8)$. Thus the error contributes only spherical terms after projection.
+We also control the error $2w$ over $BC_4$. We have no
+upper-component condition on $w$. Split off its augmentation and
+apply the next argument to its reduced part. Remove the $V(1)$ rank and the unit rank as before, using the fourth power of the line bundle for the framed circle bundle. The transfer rank dies on projection to $BC_2$ and the other lift is spherical. The remainder before doubling has filtration at most four. Its projection has filtration at most two, since the map on fourth homology with $\F$ coefficients is zero. This last filtration is killed by two, being a quotient of $H_2(BC_2;\Z/8)$. Thus the error contributes only spherical terms after projection.
 
 More precisely, the constant term of $2w$ is zero because
 $\pi_5 E$ has exponent two. The augmentation of each $s_h$
@@ -483,6 +526,30 @@ The class $x$ is outside $16\pi_4\K(\Z[A])$.
 \end{prop}
 \begin{proof}
 If it were a multiple of sixteen, the reduction of $y[t]$ in the trace fiber modulo sixteen would be the boundary of some $z\in\pi_5(T_A/16)$. Taking the difference and reducing modulo two gives the nonzero reduction of $\eta y$ as boundary. But $\pi_4T=\Z/8$ by \cite[Lemma 5.1]{R1}, so the reduced difference is the reduction of an integral class. On such reductions $\pi_5(T/2)\to\pi_5(P/2)$ is injective by (2), contradicting the claim. This proves the assertion, and in particular $x\notin16K_4(\Z[A])$.
+\end{proof}
+
+\begin{prop}\label{abelian}
+For every discrete group $G$, choose a generator $u$ of
+$K_3(\Z)$. The product
+\[
+  G_{\rm ab}/16G_{\rm ab}\longrightarrow K_4(\Z[G])/16K_4(\Z[G]),
+  \qquad \bar g\longmapsto 3u[g],
+\]
+is injective. With the generator fixed the map is natural in $G$.
+\end{prop}
+\begin{proof}
+Use the external product over $\Z$ and the homomorphism from $G$
+to $K_1(\Z[G])$. In the cyclic target for $C_{16}$ the element
+$3u[t]$ has order sixteen even in the quotient. Its eighth
+multiple is $x$ and Proposition~\ref{height} detects the latter.
+For any nonzero $a\in G_{\rm ab}/16G_{\rm ab}$ choose a nonzero
+character on $\langle a\rangle$ into $\mathbb Q/\Z$ and extend it
+by divisibility. Its image lies in the subgroup of order sixteen.
+Writing that subgroup as $\langle t\rangle$, the induced map on
+group rings takes the proposed image of $a$ to $j(3u[t])$ for
+some $j$ nonzero modulo sixteen. This proves injectivity.
+No retraction for general $G$ is asserted here. For instance the
+embedding of $\Z/2$ in $\Z/16$ by $1\mapsto 8$ does not split.
 \end{proof}
 
 \section{The integral comparison}
@@ -718,7 +785,7 @@ there. A general assertion that purity alone
 implies splitting would not justify this argument.
 
 \begin{proof}[Proof of Theorem~\ref{main}]
-On the reduced source take $B=\pi_n(X\wedge K)$ and $D'=\pi_n(X\wedge D)$. For $0\le n\le4$ the comparison $p:B\to D'$ is onto by the vanishing of reduced homology in degree $n-4$. It factors through the reduced assembly $f$ by Proposition 7.1, projecting the output back to the reduced summand. Its kernel is killed by two and can be nonzero only in degree four. There every element is a circle class with coefficient $24U$ for a generator $U$ of $K_3(\Z)$, hence is in $8B$. The character constructed above takes the assembly of each nonzero such element to an odd multiple of $x$. Proposition~\ref{height} therefore gives injectivity of the kernel into the quotient of the target by sixteen. Apply the lemma. Restrict the resulting left inverse to the augmentation kernel and restore the constant summand by augmentation. Negative degrees have zero source. The virtually cyclic comparison was proved in Section 7.
+On the reduced source take $B=\pi_n(X\wedge K)$ and $D'=\pi_n(X\wedge D)$. For $0\le n\le4$ the comparison $p:B\to D'$ is onto by the vanishing of reduced homology in degree $n-4$. It factors through the reduced assembly $f$ by Proposition 7.1, projecting the output back to the reduced summand. Its kernel is killed by two and can be nonzero only in degree four. There every element is a circle class with coefficient $24U$ for a generator $U$ of $K_3(\Z)$, hence is in $8B$. The character constructed above takes the assembly of each nonzero such element to an odd multiple of $x$. Equivalently its image modulo sixteen is the image of $8v$ in Proposition~\ref{abelian}. Thus the kernel injects into the quotient of the target by sixteen. Apply the lemma. Restrict the resulting left inverse to the augmentation kernel and restore the constant summand by augmentation. Negative degrees have zero source. The virtually cyclic comparison was proved in Section 7.
 \end{proof}
 \input{references}
 \end{document}
