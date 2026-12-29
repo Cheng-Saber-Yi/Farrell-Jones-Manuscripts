@@ -16,12 +16,17 @@
 \newcommand{\Sph}{\mathbb S}
 
 \title[Integral assembly in low cohomological dimension]{Integral algebraic $K$-assembly for tree actions and three-dimensional Poincar\'e duality groups}
+\subjclass[2020]{Primary 19D55, Secondary 20J06, 20E08}
+\keywords{Assembly map, algebraic K-theory, groups acting on trees, Poincar\'e duality}
 \date{}
 \begin{document}
 \begin{abstract}
 We prove integral injectivity in all degrees for groups acting on
 trees with vertex stabilizers of integral cohomological dimension at
-most two. For integral Poincar\'e duality groups of dimension three
+most two. The injection survives smashing with any finite spectrum.
+For finitely generated groups of integral cohomological dimension
+at most two with finitely generated second integral homology we
+also obtain a stable retraction. For integral Poincar\'e duality groups of dimension three
 we construct a left inverse in the stable homotopy category, allowing
 a nontrivial orientation character. The common issue is detection
 of torsion in the abelianization. Free nilpotent quotients control the
@@ -33,6 +38,23 @@ map by separating the free homology coordinates.
 \maketitle
 \raggedbottom
 \section*{1. Statement and conventions}
+There are two distinct issues in passing from groups of small
+cohomological dimension to a group acting on a tree. The tree
+property for homotopy $K$-theory supplies an exact sequence
+\cite[Theorem 11.1]{BL}. Injectivity for the individual stabilizers
+leaves a question about the cokernel of its incidence map. Even
+infinite cyclic stabilizers can produce torsion in this cokernel.
+We construct compatible character evaluations on a subgroup of
+each target, after a common correction along the edges.
+
+Our second result treats abstract integral Poincar\'e duality
+groups of dimension three. For fundamental groups of three-manifolds
+a stronger isomorphism theorem is available
+\cite[Corollary 0.3]{BFL}. Here the duality hypothesis is algebraic.
+We do not assume a manifold realization or a finite presentation.
+The last section explains why injectivity on finite spectrum tests
+suffices in this setting and gives another application in dimension two.
+
 We write $E=K(\Z)=\KH(\Z)$, $E_i=\pi_i E$,
 $B(H)=E\wedge BH_+$ and $Y(H)=\KH(\Z H)$.
 Here $K$ is nonconnective algebraic $K$-theory,
@@ -59,6 +81,17 @@ subgroups are infinite cyclic. The free assembly on each is an
 equivalence by regularity and Bass--Heller--Swan. Transitivity
 therefore identifies the two sources, and the map into $Y$ factors
 through the ordinary group-ring target.
+
+\paragraph{Methodology (draft for author confirmation).}
+Generative AI was used extensively in developing the nilpotent
+lifting, support and phantom map arguments, in drafting, checking
+references and reviewing proofs. Project records identify OpenAI
+Codex (\texttt{gpt-6.3-astra}) for part of the earlier work and Codex
+(GPT-6) for this revision. Python checks of finite examples of
+the matrix and incidence formulas are retained with the working
+files. No proof relies on them. AI reviews shared context.
+No formal verification was performed. Human contributions,
+independent human checks and the full tool history await confirmation.
 
 \section*{2. Tree comparison}
 For $U=B,Y$ use $d^U:U_{\rm e}\to U_{\rm v}$ for the difference
@@ -719,6 +752,53 @@ Both functors commute with these filtered colimits by continuity
 of $\KH$ and the simplicial bar construction. Subgroups inherit
 the dimension bound by restriction of resolutions. This proves
 the assertion in full generality. $\square$
+
+\paragraph{A torsion coordinate created by the incidence map.}
+Take a graph with one vertex and one loop edge, both groups
+infinite cyclic, and the two injections given by $1$ and $m+1$
+for $m\ge 2$. The incidence map on abelianizations is $-m$.
+No nonzero integral character of the vertex agrees at the two
+ends. Reduction modulo $m$ does agree, and (4) on the normalized
+input reads precisely the class of the vertex coefficient in
+$E_{n-1}/mE_{n-1}$. The example illustrates the need for
+compatibility even with free vertex homology. The group itself
+is solvable, so its assembly is already covered by \cite{W}.
+
+\paragraph{Finite spectrum tests for Theorem 1.}
+For every finite spectrum $L$, both injections in Theorem 1 remain
+injections on homotopy groups after smashing the assembly map
+with $L$. Here are details about the change of coefficients.
+Form the original localization diagrams and their homotopies over
+$K(\Z)$, then smash them with $L$. In Sections 2--12 replace
+$E_i$ by $\pi_i(E\wedge L)$ and $Y$ by $Y\wedge L$.
+The tree sequences and filtered colimits persist. The argument in
+Section 3 needs only a uniform lower bound in the fixed degrees,
+which holds for this coefficient spectrum.
+
+The evaluation in Section 4 is determined on the original sphere,
+circle and Moore blocks \emph{before} smashing, by the original
+connective target $\Sigma^2 E$. In particular, on a suspended
+Moore block with attaching integer $m$ it is a multiple of the
+collapse to the top cell. After smashing, the cofiber sequence of
+$m$ still gives the bottom quotient and the top kernel of $m$
+on the new groups. This proves the same kernel and surjectivity
+statements, even if $E\wedge L$ has negative homotopy groups.
+The Smith calculation for arbitrary inputs uses only the values
+of the resulting additive functional.
+
+For Sections 5--11, a chosen input is now a point representing
+a homotopy class in the smashed target. Its boundary and path
+differences use the two degrees of the smashed tower. The finite
+relation stage still exists by filtered continuity. The scalar
+automorphism in Section 7 acts on the boundary through the
+original Laurent ring spectrum, so the action on a zero class
+is zero. For a loop with coefficient in $\pi_{n-1}(E\wedge L)$,
+smash the two word lifts and their comparison from Section 11
+with $L$ before evaluating on that coefficient. Their difference
+is the same integer times the identity of $E\wedge L$, by the
+finite-corner calculation. The descent and cancellation on the
+tree now apply verbatim. This argument requires no multiplication
+on $L$.
 
 \section*{13. Invariant representatives}
 Let $G=N\rtimes_\phi\Z$ with $\operatorname{cd}_{\Z}N\le2$.
@@ -1827,7 +1907,9 @@ $b a (1\wedge j)$ is a triangular matrix of $E$-module maps.
 Indeed entries from lower degrees to higher degrees vanish by
 connectivity, and entries in equal degrees are integers computed
 by the cellular evaluations above. The diagonal blocks are identities.
-Thus this matrix is invertible. Postcompose $b$ with its inverse.
+In fact, writing the matrix as $1+N$, each off-diagonal entry
+strictly lowers the sphere dimension, so $N^4=0$. The inverse
+is $1-N+N^2-N^3$. Postcompose $b$ with its inverse.
 The projection $ba$ now splits $1\wedge j$. The complementary summand
 is $Z=E\wedge\operatorname{cofib}(j)$. All $\pi_i Z$ are finite
 by the homological spectral sequence, universal coefficients and
@@ -1868,5 +1950,34 @@ sequence gives an injection
 All restrictions vanish. Thus $i=0$. Applying maps into $E\wedge B$
 to the fiber triangle gives the desired left inverse.
 \end{proof}
+\begin{cor}
+Let $H$ be finitely generated with $\cdz H\le 2$ and
+$H_2(H;\Z)$ finitely generated. Then integral $K$-assembly
+for $H$ from the virtually cyclic family admits a left inverse
+in the stable homotopy category.
+\end{cor}
+\begin{proof}
+Use the action on a point. The finite spectrum tests in Section 12
+apply to ordinary assembly because the composite to $\KH$ is
+injective on all those tests. Let $B=\Sigma^\infty BH_+$.
+Choose a finite wedge $W$ of spheres in dimensions zero to two
+lifting the free homology bases, as above. In degree two all of
+$H_2(H;\Z)$ is free by the projective resolution in Section 4.
+Choose integral cohomology classes dual to its basis. Each lifts
+to $H^2(H;\Z H)$ by right exactness in degree two. Applying the
+individual maps $D_X(w)$ of Section 4 on the regular orbit
+after the comparison to $\KH$ thus supplies actual maps to
+$\Sigma^2 E$. Here we take
+$X=H$, before descent on homotopy groups. We need no additive
+choice of these spectrum maps.
+Combine them with the augmentation and the integral characters.
+The triangular calculation gives the projection to $E\wedge W$.
+The cofiber of $W\to B$ has only the finite torsion of $H_1$
+as reduced integral homology. Consequently the complementary
+summand has finite homotopy groups in each degree. Since $H$ is
+countable, the same telescope argument kills the remaining
+phantom map. Transitivity gives the assertion for the stated family.
+\end{proof}
+
 \input{references}
 \end{document}
