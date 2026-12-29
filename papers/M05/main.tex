@@ -1,0 +1,1155 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\addtolength{\textheight}{12pt}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
+\newcommand{\LL}{\mathbf L^{\langle-\infty\rangle}}
+\newcommand{\cof}{\operatorname{cofib}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\mathrm{id}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title[Quadratic assembly in dimension two]{Integral injectivity of quadratic assembly in cohomological dimension two}
+\subjclass[2020]{Primary 19G24, Secondary 57R67, 18F25}
+\keywords{Quadratic $L$-theory, assembly map, cohomological dimension, stable rigidity}
+\date{}
+\begin{document}
+\begin{abstract}
+For every discrete group of integral cohomological dimension at
+most two we prove that virtually cyclic assembly in ultimate lower
+quadratic $L$-theory is injective in every degree for all additive
+coefficients with compatible involution. No finiteness assumption on
+a classifying space is required. The cycle module of a
+generating graph may be infinitely generated. We use one simultaneous
+choice of a nullhomotopy for this module and construct a linear
+section on rows. With ordinary integral coefficients a separate
+Laurent variable detects the Arf component and gives a splitting
+of assembly in degree four.
+\end{abstract}
+\maketitle
+\section{Introduction}
+The virtually cyclic assembly map in quadratic $L$-theory is known
+to be an equivalence for many geometric groups
+\cite[Theorem B]{BL} and for virtually solvable groups
+\cite[Theorem 1.1]{W}. Here the hypothesis concerns the length of
+a projective resolution. Even a finite generating graph may require
+an infinite family of tests. We use controlled algebra to read the
+boundary of a lifted word and keep track of how the lift changes
+at the vertex.
+
+\begin{theorem}\label{main}
+Let $G$ be a discrete group with $\operatorname{cd}_{\Z}G\le 2$.
+Let $\A$ be a small additive $G$-category with compatible involution.
+Write $\LL$ for ultimate lower quadratic theory. For every $n\in\Z$
+and $\mathcal F=\{1\}$ or $\mathrm{VCyc}$ the map
+\[
+ H_n^G(E_{\mathcal F}G;\LL_{\A})\longrightarrow
+ \pi_n\LL(\A\rtimes G)
+\]
+is injective.
+\end{theorem}
+
+Theorem~\ref{main} concerns integral coefficients in the sense
+that we do not localize the assembly map. In particular it retains
+the $2$-primary part even for the ordinary group ring. For comparison,
+Gu studies rational projective assembly with complex coefficients
+\cite[Theorem 1.2]{Gu}, and Goel's preprint \cite{Go} treats
+surgery assembly for arbitrary groups after inverting two.
+Neither comparison is an input here. In Section~\ref{arf} we give
+a second construction for the ordinary integral group ring. It splits
+the degree-four Arf component even before changing the homotopy
+decoration. We then apply the stable rigidity criteria of Davis
+\cite{D} and Kasprowski, Nicholson and Vesel\'a \cite{KNV}.
+
+The main difficulty occurs after passing from a graph to its vertex.
+A relative calculation makes every test on a corrected class vanish.
+The choices of paths witnessing this vanishing form an extension.
+A section on rows of a free module lets us evaluate the difference
+of two such paths in the original coefficient group. This step
+is needed even if a relative calculation has recovered all the
+two-dimensional cycles. The problem is then to recover the relations
+on the zero-dimensional part of the source.
+
+\subsection*{Methodology (draft for author confirmation)}
+Generative AI contributed extensively to the arguments on graphs,
+finite corners, simultaneous paths and Arf detection, as well as
+to drafting, reference checks and proof revision.
+Project records identify OpenAI Codex (\texttt{gpt-6.3-astra}) for
+some earlier work and Codex (GPT-6) for this revision.
+An archived Python script tests factor order in the row and triangle
+formulas. No proof relies on it.
+AI reviews shared context. There was no formal verification.
+Human contributions, independent human checks and the full tool
+history await confirmation.
+
+\subsection{Conventions and reductions}
+Use the equivalences on both sides of the assembly square in
+\cite[proof of Theorem 0.12]{Inv} to work with strict action and duality.
+We use left coefficient action, right spatial action and crossed
+entries $\phi:gA\to A'$ with adjoint $g^{-1}\phi^*$ of label
+$g^{-1}$. Thus a subsequent entry $\psi$ of label $h$ composes
+to $\psi\,h(\phi)$ of label $hg$. Auxiliary groups act trivially
+and have inverse involution. Put $E=\LL(\A)$.
+We reduce to finitely generated $G$. Restrict the coefficient
+action to its finitely generated subgroups. Both the bar
+construction for homotopy orbits and the crossed category
+are their filtered unions (finite tuples and finite label
+sets). Ultimate theory commutes with this colimit by \cite[Theorem 5.1]{BL}.
+Each subgroup has the same dimension bound. The group is
+torsion free by restriction to cyclic groups of prime order.
+All its infinite virtually cyclic subgroups are infinite cyclic, so
+\cite[Theorem 7.14]{BFL} therefore compares the free and virtually cyclic
+families by an equivalence. In particular we do not suppress
+a type II term in the presence of torsion.
+
+Fix a finite generating set $S$, omitting the identity.
+There is no finite presentation assumption. Keep $R=\Z G$,
+$M=\ker(R^{(S)}\to R)$ for the row $(s-1)$.
+For the augmentation ideal $J_0$ the sequences with middle terms
+$R^{(S)}$ and $R$ give
+$\operatorname{Ext}^1_R(M,-)=\operatorname{Ext}^2_R(J_0,-)
+=\operatorname{Ext}^3_R(\Z,-)=0$, using inversion to pass to right
+modules. Thus $M$ is projective.
+Fix $u:M\to R^{(I)}$, $v:R^{(I)}\to M$, $vu=1$.
+We may take $I$ countable, since $M$ is countable. We do
+not require $M$ to be finitely generated.
+We will use a simultaneous null path on $I$ but never
+a section natural for all column-finite matrices on paths.
+\section{Hopf multiples on the free stages}\label{sec2}
+Let $\eta\in\pi_1\mathbb S$ be the stable Hopf class. We prove $\eta\pi_k E=0$ integrally. In \cite[Definition 4.16]{CP}
+take the cofinal stages $\Omega^s\mathbf L^h(C_s\A)$
+for $s\ge1$. Write $\B=C_s\A$ for bounded control
+on $\mathbb R^s$, before completing idempotents.
+Every object $Z$ satisfies $Z\oplus U\cong U$
+for some $U$ in $\B$. Cut at the last coordinate
+zero and repeat each part at all nonnegative integer
+translates toward its own end. Each bounded region
+meets only finitely many repetitions of locally
+finite objects. Translation by one identifies each
+sum with its tail by a bounded isomorphism. This is
+an object calculation, giving $K_0^\oplus(\B)=0$.
+
+For a finite quadratic Poincar\'e complex choose
+the direct sum $U$ of the witnesses for its finitely
+many chain objects. Put $P=U\oplus U^*$ with switch
+symmetry $b$. Each chain object $Z$ satisfies
+$Z\oplus P\cong P$. Add one contractible identity
+disk on $P$ in degrees $i,i-1$ for each occupied
+degree $i$. Each resulting term is a finite power
+of $P$ up to isomorphism. Push forward the quadratic
+structure by inclusion. The resulting complex is
+Poincar\'e since the inclusion is a chain equivalence,
+and represents the same class by its mapping cylinder.
+Finite complexes may have terms outside the formal
+dimension interval (\cite[p.~750]{CP}). Transport by termwise
+isomorphisms puts the class in the image of the
+free spectrum on powers of $P$. Neither a common
+choice across stages nor a comparison of bordisms
+for different choices is needed.
+
+This full subcategory with duality is equivalent
+to finite free right modules over $D=\operatorname{End}(P)$
+with $r^\#=b^{-1}r^*b$. Indeed $\Hom(P,-)$ is the
+free coordinate functor, and for $f:P\to Z$ and
+$g:P\to Z^*$ the pairing is $b^{-1}g^* f$.
+It is right linear in $f$, conjugate linear in
+$g$, and symmetric under biduality by symmetry of
+$b$. On powers this gives conjugate transpose.
+\section{The unit computation and conventions}\label{sec3}
+In the finite ad model use \cite[Appendix B, B3--B5]{Ra}:
+\[
+ \mathbb S \xrightarrow{\sigma^*}\mathbf L^{\rm sym}(\Z),
+ \qquad
+ \mathbf L^{\rm sym}(\Z)\wedge\mathbf L^h(D)
+                  \longrightarrow\mathbf L^h(D).
+\]
+The first arrow is framed bordism of a point followed
+by symmetric signature. The positively framed point
+gives the integral rank-one form. Its Hopf multiple
+is zero. To see this, represent the stable one-stem by a framed
+closed one-manifold. The signature complex uses
+the orientation and diagonal, independent of the
+framing beyond orientation. Each oriented circle
+bounds an oriented disk, whose symmetric Poincar\'e
+pair bounds the circle signature. This argument does
+not assert that the framing extends. 
+
+Here the pairing is made directly on the finite quadratic
+ads defining the free $h$ stage (\cite[pp.~749--750]{CP}).
+In the ring convention of \cite[p.~29]{Ra},
+$\A(D)=\A^h(D)$ uses free modules. B3 takes the
+tensor product on faces and glues along common
+subads, hence applies before completion because integral
+cellular chains tensor with finite free $D$-modules
+to finite free modules, and the ad unions use split
+cell decompositions. Its value on the rank-one form
+is identity on groups by ordinary tensor evaluation.
+For a class $a$ the Hopf multiple of that value is
+the product with $\sigma^*\eta$, by precomposing
+the first sphere factor. Hence it is zero.
+By the stabilization above and functoriality of $\eta$
+this proves the assertion on every positive control
+stage and then on the telescope. No negative
+$K$-vanishing, control transition formula, projective
+ring product or equivariant Hopf null path enters.
+In particular, we have shown
+\[
+              \eta\,\pi_kE=0\qquad(k\in\Z).
+\]
+\section{Graph and finite discrepancies}\label{sec4}
+Write $T=E_{hG}$, $B=\LL(\A\rtimes G)$, $T_1$ for
+the balanced suspension spectrum of the Cayley graph with edges $x\to sx$.
+Use the graph map to the nerve of the pair groupoid on $G$,
+replaced by its mapping cylinder if necessary.
+Primes now remove the vertex $E$ by homotopy cofiber.
+Set $F=\cof(T_1\to T)$, $C=\cof(T_1\to B)$,
+$L=\bigvee_S\Sigma E$. There are triangles
+\[
+ L\to T'\to F\xrightarrow{b}\Sigma L,\qquad
+ L\to B'\to C\xrightarrow{e}\Sigma L
+\]
+with comparison $j:F\to C$. One has
+$\pi_n F=M\otimes_R\pi_{n-2}E$ and $b$ is induced
+by $M\hookrightarrow R^{(S)}$ by tensoring with
+$\pi_{n-2}E$. This induced map can have kernel.
+Indeed prior to balancing
+the graph cofiber is 2-connective with homology $M$
+in degree two alone. Split the free idempotent $uv$
+over the sphere group ring in the homotopy category.
+Indeed maps out of a free module form a product on generators,
+and each generator can hit only finitely many summands in
+degree zero. A splitting of the idempotent is obtained by
+its telescope. Map the twice suspended retract
+to the cofiber by Hurewicz on the free generators.
+This is a homology equivalence between bounded-below
+spectra and hence an equivalence. The boundary is
+determined on degree two by the same retract calculation.
+
+Here and below a lattice means a free abelian group with a specified
+basis, possibly infinite. A restricted label takes its value in the
+direct sum on this basis at each edge.
+
+For a row or family $w:M\to R^{(J)}$ extend the
+identity coefficient to an edge function $a$ valued in
+$\Z^{(J)}$ since the boundary image is free abelian.
+Then $w(p)=\sum_x a(px)x^{-1}$ on cycles $p$.
+Alternatively allow separate scalar functions provided
+each translated cycle has finite total support in
+$(j,x)$. Differences for equal $w$ are gradients
+coordinatewise, by path integration. Use chosen words
+to label each arrow $g$ by the integral from $x$ to
+$gx$. On a generator use its own edge. Composition
+and reversal defects have finite total support by
+the cycle rule. On a crossed entry $\phi:gA\to A'$
+use the matrix from $x$ to $gx$ with coefficient
+$(gx)^{-1}\phi$ and this label on the family $x^{-1}A$.
+Indeed $(gx)^{-1}gA=x^{-1}A$. A following arrow of label $h$
+applies $(hgx)^{-1}\psi$ and the composite has the required
+coefficient $(hgx)^{-1}(\psi\,h\phi)$.
+Reversal gives the adjoint with inverse label
+modulo finite errors. Use the actual adjoint for the
+reverse traversal of each lifted generator.
+Explicitly $N$-labels in one block mean finite sums
+on each entry with trivial action on $\A$; a
+relation defect in this rule has zero augmentation
+since the underlying permutations compose exactly.
+
+\section{Simultaneous boundaries}\label{sec5}
+Use row- and column-finite ambient matrices in each
+label block, with the family product taken at category
+level. Divide by the ideal of matrices of finite total
+support having zero label augmentation in each entry. More
+explicitly a block object is a countable indexed family of
+objects of $\A$, and an entry in block $j$ is a finite formal
+sum of arrows with labels in $N_j$. Multiplication uses
+composition and label multiplication. The adjoint transposes
+the matrix, takes the coefficient adjoint and inverts labels.
+We use small models allowing disjoint unions with their
+indices retained. The two-sided ideal condition follows
+since each of finitely many exceptional columns or rows
+interacts with only finitely many entries at its indices.
+Denote the projection by $q$. The
+unlabelled crossed rule is exact, so the previous
+labelled matrices define a functor into this quotient.
+The vertex and each generator transformation lift
+upstairs. A string of unitary transformations gives
+coherent comparison simplices by using copies of the source indexed by the string,
+retaining all original Hom groups. Projection is an
+equivalence and an arrow between copies is evaluated
+by conjugating with the two transformations. Unitarity
+preserves adjoints. Restriction and repetition of copies
+give the simplices by inverting projection as a diagram
+equivalence. Orthogonal sums give sums via the product
+category. In particular transport on the free
+orbit sends $v\to v'$ to $v'v^{-1}$, unchanged by
+simultaneous right translation with the balancing action.
+Thus the graph square is a square for assembly.
+
+Take the cofiber of the map on spectra from the ambient
+category to this quotient. It is naturally
+$\Sigma\bigvee_j\widetilde{\LL}(\A[N_j])$ for the
+block label groups $N_j$, with tilde the augmentation
+fiber. Indeed quotienting instead by all finite-total
+matrices gives a common quotient. The two finite
+categories compare by augmentation. Both are Karoubi
+filtrations since any arrows incident to finite objects
+use finitely many rows and columns, and corners split
+by taking the corresponding subfamilies. In the intermediate
+quotient take representatives of the finitely many incident
+maps before choosing the common finite cut. On finite objects
+all entries have been reduced by augmentation. The second
+quotient now kills the images of all finite matrices:
+a finite matrix factors through the cut consisting of its
+source indices, and a factorization through a finite object
+uses only finitely many entries. Thus we have the diagram of
+fiber sequences, writing $K_j=\LL(\A[N_j])$, and denoting
+the ambient and intermediate spectra by $X,Y$ and the common
+quotient spectrum by $Q$,
+\[
+\begin{array}{ccccc}
+\bigvee_j K_j&\longrightarrow&X&\longrightarrow&Q\\
+\downarrow{\rm aug}&&\downarrow{\LL(q)}&&\Vert\\
+\bigvee_j E&\longrightarrow&Y&\longrightarrow&Q .
+\end{array}
+\]
+The chosen nullhomotopies on the finite objects in $Q$
+are the unique isomorphisms to zero.
+Apply \cite[Theorem 5.1]{BL},
+filtered union of finite block sets and the cofiber
+comparison of the two fiber sequences. The ambient
+swindle repeats in every block at once. No product
+formula for spectra is involved. The projection to
+the ordinary finite-matrix quotient induces the split
+inclusion of the reduced output into the suspended
+full finite spectrum. Only in this ordinary quotient
+do all finite objects become zero.
+
+In particular the assembly square maps the arrow
+$T_1\to B$ into $\LL(q)$ by the actual vertex
+and generator lifts and the quotient rule on $B$.
+It gives a map from $C$ to this cofiber.
+Using only the vertex gives its restriction from $B'$.
+A gradient $\nabla b(s,x)=b(sx)-b(x)$ conjugates the graph square by the diagonal
+of its primitive, including graph lifts.
+For separate blocks the primitive is taken separately in each
+block. The diagonal belongs to the ambient product even when
+the family of primitives at one vertex has infinite support. Hence the
+class on $C$ depends only on $w$. At the vertex keep
+the actual points and paths, without making such an
+identification. A global lift gives a path to zero
+by factoring the square through the identity arrow.
+
+\section{Operations on these cofibers}\label{sec6}
+The following copies are admissible. Assign each output
+to one input with a label homomorphism, requiring each
+group element to have nontrivial images at just finitely
+many assigned outputs. Actual matrix copying preserves
+the augmentation-zero finite-total ideal by this
+condition on the finitely many labels of each error.
+It need not preserve the full finite ideal. The
+operations descend strictly, including their composites.
+In a block we can also move $xg$ to $x$ applying $g$
+to all entries, restoring $x^{-1}A$. This sends the
+edge function to $a(s,xg)$ and implements $gw$.
+The comparison with the vertex uses the same
+permutation in the ambient category.
+
+For free abelian label blocks assembly identifies the
+reduced target before suspension with the reduced
+torus smashed with $E$, by \cite[Theorem 1.1]{W} and \cite[Theorem 7.14]{BFL}. Infinite
+rank is handled by filtered union. On homotopy groups
+this is a direct sum over nonempty finite subsets
+of circle coordinates by the stable product splitting.
+All torus calculations below are on homotopy groups.
+A test element therefore uses finitely many blocks
+and finite coordinate sets. For copying, restrict to
+such an input via inclusion. On the finitely many
+active outputs use the finite comparison by localization.
+On all other outputs the rule factors through the
+ambient unlabelled matrices by augmentation, with
+the corresponding identity-arrow contraction.
+The binary decomposition into active and remaining
+blocks preserves the total ideal. This proves the
+claimed coordinate computation without using individual
+projections to detect maps from noncompact spectra.
+
+For any integer matrix with finite columns, projection
+to output singles is the ordinary matrix on input
+singles. Indeed each output on a finite input torus
+is multiplication of circle powers. Its higher smash
+terms factor through the Hopf construction of circle
+multiplication, hence act trivially on groups by
+Sections~\ref{sec2}--\ref{sec3}. A map into several outputs can be checked
+one coordinate at a time on groups.
+
+\section{Joint path existence}\label{sec7}
+For a restricted label $a$ the higher torus components
+of the boundary on $\pi_*C$ vanish. In particular, the lift used in this argument need never have
+infinitely many central coordinates. It suffices to take one pair of coordinates at a time. Lift the
+pair to integral Heisenberg labels modulo finite errors.
+For clarity, if $a_g,b_g$ are the two exponent functions indexed
+at the output, then $a_{gh}=a_g+g a_h$ modulo finite functions,
+where $(g f)(x)=f(g^{-1}x)$, and likewise for $b$. Use the
+multiplication $(a,b,c)(d,e,f)=(a+d,b+e,c+f+ae)$.
+The central defect $a_g(g b_h)$ is a two-cocycle in the
+quotient ring of functions by the finite functions.
+Set $W=\Z^G/\Z^{(G)}$. Pointwise multiplication descends to
+$W$, since finite functions form an ideal. The two crossed
+homomorphism identities in $W$ identify the defect with a cup
+product. The exact sequence of the quotient places $H^2(G;W)$
+between $H^2(G;\Z^G)=0$ by coinduction and
+$H^3(G;\Z^{(G)})=0$ by the dimension hypothesis. In particular
+we can choose $c_g$ with
+$c_{gh}-c_g-gc_h=a_g(g b_h)$ in $W$. Explicitly index the crossed rule at its
+output, lift the two entries and solve the central
+defect cocycle by a one-cochain. The resulting lifts
+can be chosen with exactly the prescribed abelian
+entries, including on graph generators. Keep the
+other finitely many tested coordinates independent.
+The relative square thus lifts. Apply free assembly
+for these torsion-free nilpotent labels, whose action
+on coefficients is trivial.
+
+For detail, model the Heisenberg group by the mapping
+torus of $A$ on the two-torus with
+$A^*y_1=y_1$, $A^*y_2=y_2+y_1+\eta y_2y_1$
+in stable cohomotopy. The acting circle class $x$
+smashed with $y_1$ factors as the connecting map
+of the mapping torus followed by $\Sigma y_1$:
+the cylinder ends collapse and $y_1$ is constant
+in its cylinder coordinate. Substitution of
+$(A^*-1)y_2-\eta y_2y_1$ kills the first term by
+the cofiber triangle and leaves a multiple of $\eta$.
+Products containing the pair still factor through
+$\eta$ by the stable diagonal. More explicitly, for each
+finite subset of size at least two, first project to just
+those circles and use the lift for two of them times all the
+others. Multiply the resulting stable cohomotopy identity
+by the remaining coordinate classes. Up to the order of
+suspensions the resulting map to the smash of these circles
+has last factor $\eta$ on its output sphere. After smashing
+with $E$ it acts as zero on homotopy groups. This checks
+each higher projection, not just those of size two.
+The argument also handles arbitrary simultaneous finite tuples of unrestricted
+families. On $C$ one may choose globally pointwise finite
+representatives by subtracting gradients, then apply
+the result on restricted labels and copy to blocks.
+The restriction to $B'$ therefore has zero class whenever its
+singles vanish. To be precise, the group calculation supplies a
+path for the whole table. It makes no assertion about the values of
+its projections as paths. Section~\ref{sec10} describes exactly
+which prescriptions can subsequently be imposed.
+
+\section{Graph calculation and correction}\label{sec8}
+We call a projection to a one-circle summand a single component.
+For the class of the lifted disk used below, take its
+characteristic map before balancing and then smash over
+the sphere group ring with the given coefficient spectrum.
+This gives a map from $\Sigma^2 E$ for each based loop,
+with the inverse translate acting on the coefficient at
+every starting position.
+Write $D_J(w)$ for the homomorphism on $\pi_n C$
+to $(\pi_{n-2}E)^{(J)}$ given by singles. It respects
+integer matrices by Sections~\ref{sec5}--\ref{sec6} using restricted
+representatives, and diagonal translations by using
+separate blocks. Integer replication, translation
+and addition give all column-finite group ring maps
+on these groups.
+For any test degree $k$ write $P=\pi_{k-2}E$
+as a left $R$-module and $d_P=d\otimes_R1_P$
+for a right module homomorphism $d$. We suppress $k$ on $D$ and $r$ in the following table.
+\[
+ \begin{array}{rcl}
+ D_I(u)&:&\pi_k C\longrightarrow P^{(I)},\\
+ v_P&:&P^{(I)}\longrightarrow M\otimes_R P,\\
+ r&=&v_P D_I(u):\pi_k C\longrightarrow\pi_k F,\\
+ w_P&:&M\otimes_R P\longrightarrow P^{(J)},\\
+ (wv)_P&:&P^{(I)}\longrightarrow P^{(J)} .
+ \end{array}
+\]
+In what follows we occasionally suppress
+the subscript $P$. For any column-finite
+$A:R^{(I)}\to R^{(J)}$ one has
+$D_J(Au)=A_P D_I(u)$. To see this, write
+$A_{ji}=\sum_g n_{jgi}g$. Use the integer matrix
+$(n_{jgi})$ with outputs $(j,g)$, translate block
+$(j,g)$ by $g$, then use the integer matrix sending
+$(j,g)$ to $j$. Both matrices have finite columns.
+After translation the cycle support is still finite
+by the bijection on position pairs. Before applying
+the last matrix choose a pointwise finite representative
+by subtracting gradients on $C$. Sections~\ref{sec5}--\ref{sec6} show
+that this does not change the group calculation.
+No section on paths for arbitrary $A$ occurs here.
+
+A finite integral cycle is a sum of oriented closed paths,
+each of which may be based at $1$ by inserting a path and
+its inverse. Concatenate these paths, using the reverse
+traversal for negative multiplicities. After projecting to
+the ordinary quotient as in Section~\ref{sec5}, fill this
+word loop for $p$ in the nerve of the indiscrete groupoid on $G$
+(one arrow per ordered pair). Its image in the graph cofiber
+represents $p$ by the boundary Hurewicz calculation.
+Following the $x$ entry on that loop keeps $x^{-1}A$
+fixed. The product is diagonal with label $a(px)$.
+The filling downstairs is the composition simplex
+to the identity. Indeed all comparisons are in the
+groupoid of coefficient functors and duality-compatible
+unitary natural isomorphisms before applying the
+spectrum functor, where fillings agree relative to
+the boundary since $\pi_2=0$. Thus the localization
+fiber reads the lifted product loop with the specified
+filling. Only the product needs to have finite
+discrepancy. Its complementary block is constant.
+The finite block is contracted downstairs by the
+zero object. A label $k$ on a circle gives degree
+$k$ by the free label cocone since transport of the free
+orbit becomes multiplication by the unitary label,
+and the power map has degree $k$. The coefficient
+at $x$ acts by $x^{-1}$. This yields
+$D_J(w)j=\sigma w_P$ on coefficients. For the coordinate
+$w_s$ take $\epsilon_s$ at $(s,1)$. Relative to the
+unlabelled lift the only changed generator gives the
+positive label loop at that entry. Indeed both bottom functors
+agree in the augmentation-zero quotient, and their vertex
+lifts are identical. The unlabelled square extends to an
+actual lift on $B$ and has zero cofiber map. Gluing the
+two graph comparisons in opposite orders therefore gives
+the map out of $\Sigma T_1$ measuring their difference.
+It is constant on the vertex. Relative to that vertex
+there is just the loop on the $s$-edge, with coefficient
+$1^{-1}A=A$ at its source. Projecting to the ordinary
+quotient computes it in the same finite corner as above.
+Consequently $D_1(w_s)=\tau e_s$.
+Use lifted boundary followed by inverse extending
+lift for a positive loop. We allow independent signs
+$\sigma,\tau\in\{1,-1\}$ from identifying the two
+connecting maps. Each is uniform by the same oriented
+circle calculation on every generator and summand.
+
+With $r=v_P D_I(u)$ as above, $w=(wv)u$ gives $D_J(w)=(wv)_P D_I(u)=w_P r$.
+For a coordinate $w_s$ of the boundary this gives
+$(br)_s=\tau e_s$, and $rj=\sigma v_Pu_P=\sigma\,1$.
+
+A kernel element of
+$\pi_n T'\to\pi_n B'$ maps to zero on $F$ by
+injectivity of $j$, so lifts from $\ell\in\pi_n L$.
+Then $\ell=e c=b(\tau r c)$ for $c\in\pi_{n+1}C$,
+proving relative injectivity. An absolute kernel class
+comes from $x\in\pi_n E$ lifting to $z\in\pi_{n+1}B'$.
+For its image $y$ in $C$, $bry=\tau ey=0$. Subtract
+assembly of a lift of $\sigma ry$ in $T'$ from $z$.
+This changes $x$ only by a class zero in $T$.
+Now $r(y-j\sigma ry)=0$. Rename the corrected
+classes $z,y,x$. Take $k=n+1$ and $P=\pi_{n-1}E$. Then $D_J(w)y=(wv)_P D_I(u)y=w_P r y=0$.
+Fix a representative of $z$ throughout.
+\section{Path calculus on the actual arrows}\label{sec9}
+Write $D(\mathcal N)=\cof(\LL(q_{\mathcal N}))$
+for the actual arrow of Section~\ref{sec5} with block label
+groups $\mathcal N=(N_j)$. Fix a map representing
+$z:S^{n+1}\to B'$. For edge data $a$ let $d(a)$
+be its composite into $D(\mathcal N)$, using the
+vertex square directly. This is the restriction
+from $C$ with the canonical comparison homotopy.
+A path means a homotopy class relative to endpoints
+from this point to the zero map in
+$\operatorname{Map}(S^{n+1},D(\mathcal N))$.
+It exists whenever the class vanishes. Its choices
+then form a torsor under $\pi_{n+2}D(\mathcal N)$.
+For separate circle blocks this is
+$(\pi_n E)^{(J)}$. We transport the points and
+their paths together. Replacing the points by zero
+using unrelated choices could change the answer.
+
+Use fixed word choices for every label rule. A
+coordinate homomorphism or admissible copy sends
+both vertex and lower functor to the prescribed
+ones. Composites agree by substitution, using the
+canonical reindexing isomorphisms. For translations
+the vertex identification is the actual permutation
+of positions with the coefficient action. Two such
+identifications compose to that for the product.
+These are diagrams of functors with unitary comparison
+maps. The copies construction in Section~\ref{sec5} supplies
+their composition triangles, so pushing a path around
+a commuting triangle has the same relative class.
+In particular if intermediate labels become trivial,
+the path of the unlabelled lift is transported too.
+
+\paragraph{Finite joint prescription.}
+A table means the entire block family with its
+actual cofiber, or one full restricted lattice
+with its actual cofiber. Prescribe paths on only
+finitely many tables, each already a single path
+class there. Given a null joint point and compatible
+projections onto these tables, start with one
+joint path. For each table subtract its projected
+path from the prescribed one at the same point.
+This gives one loop class per table, including
+when the table has infinitely many blocks.
+If the joint projection on loop groups is onto
+the finite product, add a preimage of the tuple
+to the joint path. This realizes exactly the
+prescribed classes. The surjections needed below
+are verified next. This lemma says nothing about
+arbitrary independent paths on infinitely many
+coordinate projections.
+
+\section{Which joint projections are used}\label{sec10}
+Fix a set $J$. Write $U_J$ for the cofiber for
+one restricted lattice $\Z^{(J)}$ and $V_J$ for
+the cofiber for separate circle blocks indexed by
+$J$. All loop groups below mean $\pi_{n+2}$ of
+the specified cofiber. All points are computed
+by the vertex arrow, with comparison paths of
+Section~\ref{sec9} retained.
+
+\paragraph{A. Finite tuples of block families.}
+Take $m=2$ or $3$ and labels $\Z^m$ in each
+block. Projection to $m$ copies of $V_J$ is split
+onto on loops. Insert each coordinate in all
+blocks simultaneously. The other composites use
+zero labels and induce zero on reduced groups.
+Add the $m$ resulting homomorphisms on loop
+groups. This uses a finite sum of operations,
+irrespective of the cardinality of $J$.
+
+\paragraph{B. Two full lattices.}
+One lattice on $J\amalg J$ projects to two
+copies of $U_J$. Inserting the two sublattices
+splits this pair on loops by the identical reduced
+calculation. No prescriptions on their mixed
+torus terms are made.
+
+\paragraph{C. One simultaneous copy.}
+The map $U_J\to V_J$ copies a label to its
+coordinates. It is admissible since the label
+has finite support. The difference of two actual
+paths in $V_J$ is one element of
+$\bigoplus_J\pi_n E$. Insert its finitely many
+nonzero coordinates into $U_J$ by circle inclusions
+and add. This gives the required preimage. Here
+the finite support comes from the two whole paths,
+not from testing the individual coordinates.
+A loop in the kernel contributes zero after a
+sum of labels by the Hopf calculation of Section~\ref{sec6}.
+
+In all three cases the maps used to prescribe paths are
+induced by actual maps of the arrows defining the cofibers.
+For instance a projection after a coordinate insertion
+in a different coordinate is the zero homomorphism of label
+groups. It factors on the arrows through the identity arrow
+for trivial labels. Its path class is consequently the
+canonical class from that arrow, even if its endpoint has
+other null paths.
+
+For comparison, take $G=1$, $z=0$, $n=0$, and
+ordinary integral free coefficients. Over a countably
+infinite index set choose the generator of
+$\pi_0 E=\Z$ independently at every zero point.
+No single loop of $V_J$ projects to this tuple.
+This excludes the unrestricted prescription.
+\section{Passage to an extension}\label{sec11}
+Take one circle per block. Use all scalar families
+with finite total cycle support as in Section~\ref{sec4}.
+For any finite tuple of such families combine their
+labels blockwise in a finite-rank lattice. The point
+is null. Indeed, on $C$ we can subtract gradients to use a single
+restricted lattice, apply Section~\ref{sec7} and copy back.
+Its singles on the corrected class vanish by Section~\ref{sec8}.
+Nullity of the restricted point follows on $B'$ by
+restriction, and on returning to the original data
+only existence of paths is used. No arbitrary path
+is transported across a change of gradient.
+
+For two families choose a joint path by A in Section~\ref{sec10}
+and add the two coordinates within each block.
+Two joint choices differ by a loop whose projections
+vanish. On each block the map on loops to one
+circle kills the remaining cross terms by Section~\ref{sec6}.
+The output loop is zero by the direct sum formula.
+Hence addition is independent of the joint choice.
+A triple lift by A computes both bracketings, since
+pushing it to a pair gives an admissible joint choice.
+Interchange computes commutativity. Inclusion into
+the first coordinate gives the identity law because projection
+to the second factors through the trivial-label
+arrow, with contractible cofiber. The resulting
+path there is the class of the unlabelled lift,
+also obtained by pushing forward that lift from
+trivial labels. Adding a loop shifts a sum by the
+same loop by coordinate inclusion. Consequently
+translation between opposite fibers is bijective
+and every element has an inverse.
+
+For a gradient the conjugated unlabelled rule is
+an actual lift. Constants in the primitive cancel
+on each matrix entry. Using joint primitives proves
+additivity of this section, and translating positions
+translates the primitive. Quotient by the section
+of gradients gives an abelian extension
+\[
+  0\to(\pi_n E)^{(J)}\to P_J\to
+  \Hom_R(M,R^{(J)})\to0 .
+\]
+Its kernel is unchanged because the section projects
+identically to the gradients. For $J=1$ this is
+a left $R$-extension. For functions of finite total
+support per generator the unlabelled rule itself
+lifts the vertex square, since every word is finite.
+Write $c(a)$ for this second path. Joint unlabelled
+lifts make it additive and equivariant.
+
+\section{Folding after translations}\label{sec12}
+There is an additive fold $P_G\to P_1$. Represent
+the family by a globally pointwise finite one, and
+lift the given singles path to a full restricted torus
+path by C in Section~\ref{sec10}. Apply the sum homomorphism to
+the labels. Independence from the full path follows
+from the Hopf calculation on loops.
+
+Changing the representative by a pointwise finite
+gradient changes the answer by a scalar gradient:
+integrate the difference from the identity to get
+a pointwise finite primitive and use its actual full
+lift. For this assertion and additivity, pair the
+two full paths by choosing a joint full path with
+these projections by B in Section~\ref{sec10}. The joint point
+is null by Sections~\ref{sec7}--\ref{sec8} on the combined lattice.
+Copying to two-coordinate blocks computes addition
+on the specified singles. Adding inside the full
+lattice then folding is the same label map as
+folding then adding. This proves additivity and
+independence. The fold commutes with permutations
+and with applying one common translation to every
+block, since these preserve global pointwise finiteness.
+No interchange of a general fold with a varying
+output translation is needed.
+
+\section{An additive section just on rows}\label{sec13}
+Fix a pointwise finite representative of $u$ and
+one full torus path over $z$, which exists by Sections~\ref{sec7}--\ref{sec8}. For a row $A:R^{(I)}\to R$ write
+$A_i=\sum_g a_{gi}g$. Apply the integer matrix
+$(a_{gi})$ to the full path and copy to singles
+indexed by $G$. Translate the $g$ block by $g$
+and apply the fold just proved. Call the result
+$\Phi(A)\in P_1$. The translated family need not
+be pointwise finite globally. This is precisely
+why the fold was defined on the quotient extension.
+Its projection is $Au$. Indeed reindexing each block
+bijects the support in the pairs $(g,x)$ on a fixed cycle,
+even though it can destroy pointwise finiteness on
+individual edges.
+
+For two rows use the paired matrix on the same
+full path. Before translation, addition is the
+joint path definition by the actual copy formulas.
+The diagonal translations respect addition blockwise
+and the fold is additive. Hence $\Phi$ is additive.
+For $hA$ the coefficient matrix is reindexed by
+$g\mapsto hg$. Translation then differs by the
+common left action of $h$. Permutation invariance
+and common equivariance of the fold give
+$\Phi(hA)=h\Phi(A)$. Here is a direct check of this last compatibility. On a fixed
+cycle $p$, before folding the $(g,x)$ entry has value
+\[
+        \sum_i a_{gi}\,[1]u_i(p x g).
+\]
+The sum is finite for each $(g,x)$, and only finitely many pairs
+contribute. Indeed $u(p)$ has finite support in $(i,y)$, each
+$i$ has only finitely many $g$, and $x=y^{-1}g^{-1}$ for a term
+with coefficient at $y$. This is the coefficient of $x^{-1}$ in
+the $g$-part of $Au(p)$. The reindexing $g\mapsto hg$ changes
+$xg$ into $xhg$. On the path itself the position functors satisfy
+$T_hT_g=T_{hg}$, since an input at $xhg$ is first moved to $xh$
+and then to $x$ and its coefficient is acted on by $hg$.
+Using this identification on the vertex as well gives the same
+comparison triangle as in Section~\ref{sec9}. The reindexing
+therefore introduces no additional loop in the kernel.
+Thus $w\mapsto\Phi(wv)$ splits the scalar extension
+$R$-linearly, since $vu=1$. This avoids any assertion
+about composition of two arbitrary group ring
+matrices acting on extensions.
+
+
+\section{The total fiber and the sign of a discrepancy}\label{sec14}
+Use mapping spectra $[U,V]_{\rm sp}$, denoted below
+by $M(U,V)$. Write $i:E\to B$, $q:X\to Y$ for the
+vertex and the matrix spectrum map, and $K=\mathrm{fib}(q)$.
+Form the homotopy pullback
+\[
+ D=M(E,X)\times^h_{M(E,Y)}M(B,Y).
+\]
+There is a fiber sequence
+\[
+ M(B',K)\to M(B,X)\xrightarrow{r} D
+       \xrightarrow{\delta} M(B',\Sigma K).
+\]
+Indeed take vertical fibers of the restriction square
+for $q$ and then the fiber of $M(B,K)\to M(E,K)$.
+Equivalently express $D$ as the fiber of the
+difference of the two maps to $M(E,Y)$. The last
+map sends a square to its cofiber map. To compute it, compose
+$B\to Y$ with $Y\to\Sigma K$ and use the given
+commutativity path followed by the cone on the
+top arrow to contract its restriction to $E$.
+This is also the connecting map by forming the
+cofiber of the restriction square in the other
+order, up to one uniform suspension sign. Thus
+a lift, including its comparisons, gives a null
+path of precisely the point used in Section~\ref{sec9}.
+
+Suppose two lifts over the same square agree up to
+a path over $M(B,Y)$. Transport the first along
+that path. On $E$ compare the transported
+identification with the second prescribed one.
+The discrepancy is a loop in the fiber over the
+specified map to $Y$, hence after translation a
+map $\lambda:\Sigma E\to K$. Explicitly the fiber
+of lifts over $M(B,Y)$, based at the second lift,
+is $M(B,K)$, with restrictions to $M(E,K)$.
+In its homotopy fiber a point consists of a map
+and a path contracting its restriction. Sliding
+the map to zero along the given comparison leaves
+exactly the loop just described. The inclusion
+$\Omega M(E,K)\to M(B',K)$ precomposes its adjoint
+by $\partial:B'\to\Sigma E$ by the defining
+cofiber triangle. Thus the two null paths differ
+by $\pm\lambda\partial$. More precisely orient
+the loop for second minus first by sliding the first lift to the
+second, then returning by the prescribed vertex
+identification. The resulting fiber point has map
+zero and this loop as contraction because the difference
+second minus moving first goes to zero, and its
+reversed restriction gives the positive loop. This gives
+$+\lambda\partial$ for the cone with this direction
+of the contraction. Reversing the order negates it. This calculation retains
+the chosen homotopy in the bottom quotient.
+\section{The finite vertex discrepancy}\label{sec15}
+Write $p:P_1\to\Hom_R(M,R)$ for the projection. Then
+\[
+       \rho(\xi)=\xi-\Phi\big(p(\xi)v\big)\ \in\ \pi_n E
+\]
+defines a left $R$-linear retraction onto the kernel. The formula
+makes sense before passing to coinvariants. In particular it
+determines the effect of the differential on the \emph{chosen}
+finite-error lifts, even though neither individual lift need be
+in the kernel. In the scalar extension use
+\[
+      \sum_{s\in S}(s-1)\epsilon_s=\nabla\delta_1.
+\]
+Indeed at $(r,x)$ this is
+$\delta_{xr,1}-\delta_{x,1}=\delta_{rx,1}-\delta_{x,1}$.
+All sums are finite. For this gradient the two
+global lifts are conjugate by the diagonal
+$t^{\delta_1(x)}$, the identity in the augmented
+quotient. The conjugation gives a comparison on
+$B$ but its restriction to the vertex differs
+from the prescribed constant path. To compute the
+difference, apply Section~\ref{sec14}. In the pullback of Section~\ref{sec14} fix the quotient functor on $B$, the same
+vertex lift for both extensions, and the constant
+path between their equal quotient restrictions.
+The two lifts use identity identifications there.
+The diagonal takes the trivial lift to the gradient
+lift. Its image has identity entries in the quotient,
+so the comparison lies over that constant bottom
+path with the degenerate filling. The vertex loop after
+projection to the ordinary finite-matrix quotient
+has a single nonidentity position at $1$. In detail
+the vertex functor is the orthogonal sum of that
+position and its complement. On the complement
+the transformation is identity. On the position
+it is multiplication by $t$ on the inclusion of
+$\A$ into $\A[\Z]$. In the augmentation-zero
+quotient this transformation is identity but the
+object need not vanish. Only in the ordinary
+quotient does the position itself become zero.
+There the unique isomorphism to zero contracts
+the entire finite corner, compatibly with the
+identity comparison because its naturality square gives
+the filling in the unitary groupoid. Thus the
+ordinary fiber reads the finite loop with its
+specified contraction. Its augmentation is constant.
+The split inclusion of Section~\ref{sec5} identifies its
+reduced class with the label loop of Section~\ref{sec8}.
+Since the coefficient at $1$ is unchanged this
+is the suspended identity on groups. Evaluating
+$\lambda\partial$ on $z$ uses $\partial z=\Sigma x$.
+Thus the difference of the trivial and gradient
+paths is $\pm x$. The gradient section was divided
+out, and the row section is zero over zero. Hence
+\[
+           \pm x=\sum_{s\in S}(s-1)\rho c(\epsilon_s).
+\]
+This is in the graph differential image and dies in
+$T$. The original kernel class is zero.
+
+\section{Scope}\label{sec16}
+This completes the proof of Theorem~\ref{main}.
+The graph differential has entries $s-1$ by
+balancing endpoints. Thus the final displayed sum
+uses the given action. No natural
+retraction, integral null path for $\eta_E$, GEM
+closure or map detected by infinite product projections
+is used. For a spectrum retraction the sphere tests
+and subgroup colimit argument alone do not suffice.
+An arbitrary test spectrum would require a
+map-level Hopf argument and joint control of maps
+into infinite wedges. Natural choices would further
+require compatibility of the projective sections
+and path choices. 
+\section{Checks on the two restrictions}\label{sec17}
+For $G=\Z^2$ with generators $s,t$, the lifted
+square in the universal covering plane has boundary
+$(1-t,s-1)^{\rm tr}$ in the right cellular complex.
+Contractibility and absence of three-cells identify
+$M$ with $R$ by that column. For trivial action
+on ordinary integral coefficients, $\pi_0 E=\Z$.
+At $n=2$ the balanced boundary is therefore the
+zero map from $\Z$ to $\Z^2$. Section~\ref{sec8} uses only
+its image, the equality $br=\tau e$, and the
+lifting criterion $\ker b=\im(\pi_* T'\to\pi_*F)$.
+The split injection used there is obtained for
+$j$ after testing on groups. It is not an assertion
+of flatness of the coefficient groups.
+
+For paths the complete list of choices is as follows.
+The initial path over $u$ uses nullity of the entire
+point. Addition and associativity use A for two
+and three tables. The joint paths for gradients
+and finite errors are obtained directly by the joint
+lifts. The two-row matrix on the same initial path
+is itself a joint path. After copying, the operation
+on the $g$ block acts on all its coordinates together.
+Applied to the actual joint path this gives two
+translated tables and their joint path, without
+independent choices. Only the cycle condition
+survives because the coefficient of a translated block on
+$p x$ is evaluated on $p x g$, a bijection of
+the pairs $(g,x)$.
+
+For an element represented by $(a,\gamma)$ in
+the extension over $G$ blocks, replace $a$ by a
+pointwise finite $a'$ giving the same cycle map.
+Add the actual gradient path for $a'-a$ to
+$\gamma$ by A. This gives one path on the whole
+table for $a'$. Use C to obtain a full lattice
+path and then sum the labels. For two such choices
+the gradient between their pointwise finite edge
+functions has a pointwise finite primitive by
+integration from $1$. Pair its full lift with
+the first full path by B. Their sum projects to
+the prescribed second table path by A and may
+replace the second full path by the kernel
+calculation in C. Its folded difference is a
+gradient. These operations exhaust all uses of
+joint choices. In particular the zero-point
+counterexample in Section~\ref{sec10} cannot enter the fold.
+
+\section{The Arf component and stable rigidity}\label{arf}
+We now specialize to free integral coefficients and give a
+separate proof of a stronger group-theoretic conclusion in degree
+four. All symbols in this section are local.
+Throughout, $k=\mathbb F_2$, orientation characters are trivial and
+the group ring involution is inversion. Write $E=\LL(\Z)$ and
+$B(G)=\LL(\Z G)$ for ultimate lower quadratic spectra. Let
+$u:L_4^h(\Z G)\to\pi_4 B(G)$ be change of decoration.
+\begin{theorem}
+If $\operatorname{cd}_{\Z}G\le2$, then both
+$\kappa_2^h:H_2(G;k)\to L_4^h(\Z G)$ and $u\kappa_2^h$ are
+split injections of abelian groups. In degree four ultimate
+assembly from either the trivial or virtually cyclic family
+is split injective. No finite presentation assumption is needed.
+\end{theorem}
+Here $\kappa_2^h$ denotes the Arf component of surgery assembly in the sense of \cite[p.~4]{D}. The proof is independent of any general coefficient splitting.
+In particular it uses no product of quadratic and symmetric
+spectra, no computation at a finite label group and no change of
+decoration isomorphism at $\Z G$.
+
+\subsection{Lifting the tests}\label{sec18}
+Let $\alpha\in H^2(G;k)$. Take the left regular module
+$F=\Z^{(G)}$, mapping onto $k$ by finite sum modulo two.
+The kernel has zero third cohomology. Choose a normalized
+two-cocycle $c$ over $F$ lifting the class $\alpha$.
+In $A=\Z^G$, with $(ga)(y)=a(g^{-1}y)$, coinduction yields a
+normalized primitive $a$, so
+\[
+                  c(g,h)=a_g+g a_h-a_{gh}.
+\]
+Only this difference needs finite support.
+
+Put $\Lambda=\Z[t,t^{-1}]$ with $\overline t=t^{-1}$.
+Use the additive category $\mathcal M$ of free based families
+over $\Lambda$ indexed by sets of cardinal at most
+$\max(\aleph_0,|G|)$, with row- and column-finite matrices and
+conjugate transpose. Work with small representatives. Let
+$\mathcal Q$ be its quotient by matrices with finitely many
+nonzero entries in total. This ideal consists exactly of maps
+factoring through finite families. The finite subfamilies give
+a Karoubi filtration by row and column finiteness. Countable
+orthogonal repetition swindles $\mathcal M$, so localization
+\cite[Theorem 5.1]{BL} gives $\LL(\mathcal Q)\simeq\Sigma B(\Z)$.
+\subsection{Computing the boundary on a two-simplex}\label{sec19}
+On the family indexed by $G$ put
+\[
+                 U_g e_x=t^{a_g(gx)} e_{gx}.
+\]
+These are unitary. The diagonal $U_g U_h U_{gh}^{-1}$ has
+entries $t^{c(g,h)(y)}$ at $y$. Thus $g\mapsto[U_g]$ is a
+representation in the quotient, respecting inversion, and
+extension to finite matrices gives a functor with involution
+from based finite free right $\Z G$-modules. Here columns represent
+vectors, so multiplication by a group element on the left is a
+right-linear operation. Compose
+\[
+ B(G)\to\LL(\mathcal Q)\simeq\Sigma B(\Z)
+                     \longrightarrow\Sigma^2 E .
+\]
+The last arrow is suspended projection to the reduced circle
+by free assembly for $\Z$ \cite[Theorem 7.14]{BFL}. Call the composite $D$.
+
+Compose $D$ with free assembly for $G$. On the bar vertex the
+functor lifts to the whole family in $\mathcal M$, and on the
+edge $g$ it lifts by the actual unitary $U_g$. These lifts
+contract the composite on the graph. To see the resulting
+relative class on the simplex $(g,h)$, recall that the
+assembly cocone uses the coefficient inclusion with label
+automorphisms $g$ and their composition simplices. Indeed the
+transport groupoid of the free orbit has a unique arrow from
+the identity to each translate. The collapse to a point sends it
+to this label \cite[Section 9]{Inv}. The same description works with
+duality, since the arrows are unitary. A string of such arrows
+gives the homotopy simplex by taking copies of the source at
+its indices with the original Hom groups, transporting by
+the arrows to evaluate in the target. Projection of the copies
+to the source is an equivalence. Explicitly the morphism $f$ from
+copy $i$ to copy $j$ evaluates as $u_j F(f)u_i^{-1}$, where $u_i$
+are the comparisons from the first functor $F$. Take the dual
+of an indexed object at the same index. The compatibility
+$u_i(A^*)=(u_i(A)^*)^{-1}$ makes evaluation preserve duality.
+Finite lists give a strictly additive model if needed. Restriction
+to substrings commutes with evaluation by naturality. In spectra
+the projections to the constant diagram are objectwise equivalences,
+so their coherent inverses have contractible choice.
+
+\subsection{The fiber identification, with the filling retained}\label{sec20}
+Here are details of the relative calculation. Let $M,Q$ be the
+spectra of the two matrix categories and $K=\operatorname{fib}(M\to Q)$.
+There is an equivalence $\cof(M\to Q)\simeq\Sigma K$ in spectra.
+A square from the boundary inclusion of a disk to $M\to Q$ gives
+a map on cofibers. Its desuspension is represented by the lifted
+boundary together with the disk downstairs. More precisely,
+apply $\operatorname{Map}(E,-)$, based at the lifted vertex by
+translation. A based boundary loop upstairs and its filling downstairs
+are a point of the loop of the homotopy fiber. This is the connecting
+identification by the path model, up to orientation. Tensoring the
+disk with $E$ gives exactly the two-cell comparison here. The disk
+can have three edges identified in the graph, since all lifts are
+pulled back from that graph.
+
+In the groupoid of vertex functors and unitary transformations,
+contract the three-step path $U_h,U_g,U_{gh}^{-1}$ to its product by
+composition triangles. Its image in the quotient fills the original
+triangle because expanding the last inverse and cancelling uses a composition
+tetrahedron. Equivalently both fillings in the quotient come from
+the nerve of the group of vertex automorphisms, where disks with
+the same prescribed boundary are homotopic relative to it since
+$\pi_2$ vanishes. This comparison precedes the passage to spectra.
+After contraction the loop downstairs is constant. Now, and only
+now, split the family into the support of the diagonal discrepancy
+and its complement. Individual $U_g$ need not preserve this partition.
+
+At this point the order of traversal matters. The lifted
+boundary based at the initial vertex has product
+\[
+ U_{gh}^{-1} U_g U_h =
+ U_{gh}^{-1}(U_g U_h U_{gh}^{-1})U_{gh},
+ \qquad e_x\longmapsto t^{c(g,h)(ghx)} e_x .
+\]
+The conjugation has permuted the finite support by change
+of indices and has left the sum of its exponents unchanged.
+The product loop has the induced trivial filling downstairs.
+On the complement of the finite support it composes to the
+identity already upstairs. On the finite block its object
+downstairs is zero and has the canonical contraction through
+the full category of zero objects. Uniqueness is meant in that
+category, not among arbitrary nullhomotopies of spectrum maps. This computes
+the localization fiber class since the fiber identification is
+induced by inclusion of the finite category with precisely this
+zero contraction. Orthogonal sum adds maps by factoring through
+the product of the two block categories. A label $t^j$ on one
+finite entry is the assembled circle loop of degree $j$ by the
+same cocone description. Thus after projection the relative
+two-cell map $\Sigma^2 E\to\Sigma^2 E$ is multiplication by
+$\pm\sum_y c(g,h)(y)$, the sign depending on boundary order.
+\subsection{Assembly and the four-manifold conclusion}\label{sec21}
+In degree four the reduced $E$-homology of $BG$ is naturally
+$H_2(G;k)$. Indeed one can use a model of dimension at most
+three by Eilenberg--Ganea. In the reduced cellular sequence
+only $(2,2)$ contributes, since $\pi_1 E=\pi_3 E=0$ and
+$\pi_2 E=k$. No differential can enter or leave this term.
+This finite filtration also works for the homotopy decoration.
+The point summand splits off by augmentation, and naturality
+sends the reduced part into the kernel of augmentation. The comparison at $\Z$ is an equivalence by the decoration
+sequence and vanishing of reduced projective and negative
+$K$-groups there. The Arf inclusion of \cite[p.~4]{D}
+is the identity on this term after localization at two, which
+detects the entire reduced source. Change of decoration commutes
+with assembly by naturality of the orbit diagram. More explicitly,
+use the category of free modules over the transport groupoid
+before applying either decoration. Over a simplex of the free
+bar construction the identifications between the vertex frames
+are the unique transports there. Collapsing gives their group
+labels and the corresponding composition simplices for both
+decorations. The canonical map from the free stage to the
+controlled telescope respects precisely this diagram. For
+the comparison with geometric assembly at the ultimate decoration
+see \cite[Section 10]{HP}.
+
+To pass from a bar cycle to this computation, use cellular
+approximation for the map from the bar two-skeleton to the
+three-dimensional model of $BG$. It is surjective on
+ordinary $H_2(-;k)$ by cellular homology. On the two-skeleton
+the same edge identification in reduced degree four applies,
+and the map to the two-cells relative to the graph records
+its cycle with coefficients in $\pi_2E$. The chosen graph
+contraction therefore evaluates this cycle by the computed
+two-cell maps. Their mod-two degrees are a cocycle representing
+$\alpha$, so adding the boundary of a three-cell does not
+change the result. Thus
+\[
+            D_* u\kappa_2^h(z)=\langle\alpha,z\rangle
+                \quad\text{in }\pi_2 E=k .
+\]
+Field duality separates all $z$. Take the product of the
+homomorphisms $D_*$ over a basis of $H^2(G;k)$. For clarity, choose the cocycle and the construction of $D$ once
+for each basis element. Linearity of those choices in $\alpha$
+is unnecessary. The resulting evaluation inclusion of $H_2(G;k)$ into a product of copies of
+$k$ has a vector space left inverse, also in infinite dimension.
+Composing gives both asserted retractions. The coefficient
+summand splits by augmentation on both sides, and $D$ vanishes
+on it. Finally finite integral dimension implies torsion
+freeness by restriction to prime order subgroups. Thus every
+nontrivial virtually cyclic subgroup is infinite cyclic and
+\cite[Theorem 7.14]{BFL} applies. This proves the degree-four theorem.
+
+\subsection{Consequences}
+For homotopy equivalent closed orientable smooth four-manifolds
+with such fundamental group, \cite[Theorem 1.4]{D} gives stable
+diffeomorphism after connected sums with $S^2\times S^2$.
+For closed oriented almost spin topological four-manifolds this
+is strong stable rigidity in the sense of \cite[Definition 4.1 and Proposition 4.3]{KNV}, with stable homeomorphism as conclusion.
+In the topological case equality of Kirby--Siebenmann invariants
+also suffices without a spin hypothesis by \cite{D}. No prescribed
+homotopy equivalence is claimed to be realized.
+
+\input{references.tex}
+\end{document}
