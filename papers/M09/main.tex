@@ -37,12 +37,20 @@
 \newtheorem{cor}[thm]{Corollary}
 
 \title[Finite covers and quadratic assembly]{Finite covers and relations in integral quadratic assembly}
+\subjclass[2020]{Primary 19G24, Secondary 19G12, 18F25, 20F65}
+\keywords{Quadratic $L$-theory, Farrell--Jones assembly, finite covers, Arf invariant, infinite dihedral group}
 \date{}
 \begin{document}
 \begin{abstract}
-We study finite-set transfers on the source, target and cofiber of quadratic assembly.
-For a product of the infinite dihedral group with a torsion-free group we characterize families of finite sets detecting all source classes at two.
-A coefficient built from two infinite tails has no equivariant additive section in our example, yet its assembly cofiber is determined by the kernel of a dihedral quotient. We give a criterion for retaining a prescribed character under localization. We also show that local nilpotence after transport suffices for quotient invariance and give an order-two obstruction to testing this before transport.
+For products of the infinite dihedral group with a torsion-free group,
+and more generally with certain groups admitting torsion, we characterize
+collections of finite covers detecting the source of quadratic assembly
+at two for all coefficients. When a finite collection fails, its common
+restriction kernel contains a countable direct sum of groups of order two
+as a direct summand, already in degree two over the integers. Assembly
+carries this summand isomorphically onto a summand at the point.
+We also compare coefficient quotients and show why local nilpotence
+must be checked after transport in our criterion.
 \end{abstract}
 \maketitle
 Let $G$ be any discrete group and $\A$ a small additive category with
@@ -56,27 +64,59 @@ quadratic theory. Write
 Subscripts $n$ on spectra denote homotopy in any integer degree. All
 spectrum constructions are derived.
 
-\textbf{Results.} For a homomorphism $p:G\to D_\infty$ let $P$ be
-the integral operation in (1), and write $e=P/15$ at the prime two.
-\begin{itemize}
-\item Sections 1--3 develop the character and transfer arguments.
-Section 4 gives a criterion for arbitrary relations within component
-stabilizers. Section 5 passes a point character through a Karoubi
-quotient. It specifies which boundary must be controlled for an
-extension to agree with a prescribed character on the ideal.
-\item Sections 6--7 give a nonsplit coefficient with bidirectional
-crossings. For $p$ onto, the entire defect spectrum for this coefficient
-is the defect of the kernel with its actual restricted coefficient.
-On the defect, the two transfers followed by return act by 3 and 5.
-Both $e\ker\mu_n$ and $e\cok\mu_n$ vanish without any conjecture for
-the kernel, and local extendibility implies global extendibility. The surviving source summand can be nonzero.
-\item Sections 8--10 give a second criterion by solving an isometry
-equation without halving. A path category shows that before transport
-even nilpotence on every finite block can lose a genuine order-two
-class after transport. The component stabilizers still determine assembly.
-\end{itemize}
+Given finite $G$-sets $S_i$, pull a class back to each $S_i$ by
+copying over the labels (Section 2). Call the collection detecting
+if these maps are jointly injective on $X_n$ localized at two,
+for every $\A$ and $n$. We localize each group before taking products.
+Write $D=D_\infty$ and write $\Z$ as coefficient for finite based
+free modules with transpose duality and trivial action.
 
-Sections 11 and 12 prove the detection criterion and describe a missed character on the whole overlap diagram. A missed class can have nonzero assembly image.
+\newtheorem*{prodthm}{Theorem A}
+\begin{prodthm}
+Let $G=D\times K$. Suppose every finite subgroup of $K$ is a
+$2$-group and no subgroup of $K$ is virtually cyclic of type II.
+For any set of finite $G$-sets, detection is equivalent to the
+existence of a transitive component of odd cardinality fixed
+pointwise by $D$. It suffices to test the single degree-two class
+over $\Z$ in (A6) for this factor $D$.
+
+If detection fails for a finite collection, there is a direct summand
+$\bigoplus_{j\ge0}\Z/2$ in $X_2(\Z)$ killed by every pull. Assembly
+maps it isomorphically onto a direct summand in $Y_2(\Z)$ also killed
+by every pull. For arbitrary collections failing detection the same
+summand assertion holds over $\Z[t]$ with $t^*=t$.
+\end{prodthm}
+
+The hypotheses include torsion-free $K$ and locally finite $2$-groups.
+For the proof see Section 11. Induction for twisted finite group actions
+is treated in [W, Thm.~4.1]. We use marks on the stabilizers of the
+assembly source. For infinite dihedral surgery groups and odd
+polynomial classes see [CR, Thm.~B] and [CD]. In particular
+[KT, Thm.~6.3.2 and proof] already studies the kernel on
+$\mathrm{UNil}_2(\Z)$ for a self-similar cover of $D$, with a
+divisibility formula for odd indices. Below we compute joint
+kernels on explicit summands for general finite $D\times K$-sets,
+including actions that mix the factors, and relate detection of one
+class to detection with arbitrary coefficients. Section 12 also constructs characters invisible
+on an entire diagram of overlaps, including its higher homotopies.
+
+Sections 1--3 establish the character and transfer formulas.
+Sections 4--7 compare relations in coefficients using component
+stabilizers and Karoubi filtrations. A nonsplit example distinguishes
+detection on assembly defects from detection on the source.
+Sections 8--10 give a criterion using local nilpotence and an example
+where transport creates infinitely many independent obstructions.
+
+\paragraph{Methodology (draft for author confirmation).}
+Generative AI contributed substantially to the constructions, proofs,
+writing and checking. Earlier project records identify OpenAI Codex
+(\texttt{gpt-6.3-astra}) for part of the work. OpenAI Codex (GPT-6)
+reviewed arguments and references and developed the product criterion, the common
+kernel calculation, families of forms and character calculations. Python checks
+of finite cases are supplementary. No formal verification was performed.
+Individual human contributions, independent human verification and the
+full tool history await confirmation.
+
 \section{Character extension with a specified comparison}
 Put $I=\Q/\Z$. It is injective: to extend over one generator choose
 a root of the value of its least positive multiple in the subgroup,
@@ -427,9 +467,9 @@ two local injections leave an explicit intersection to check.
 Let $p:G\twoheadrightarrow D$ have kernel $N$. Fix a small additive
 $G$-category $\C$ with compatible duality and a second such category
 $\R$. For this construction take a $G$-equivariant additive functor
-$F:\R\to\C$ preserving zero and the duality data strictly. We can
-use finite lists with empty zero and concatenation for the explicit
-examples. Assume $\mu_G(\R)$ is an equivalence. This condition will
+$F:\R\to\C$ preserving zero and the duality data strictly. Take chosen zero objects fixed strictly by action and duality.
+One can pass to finite lists with empty zero in both categories and
+apply $F$ entrywise. Assume $\mu_G(\R)$ is an equivalence. This condition will
 be verified directly for the examples.
 
 Let $L\subset D$ consist of the reduced words ending in $a$.
@@ -542,14 +582,26 @@ Over $\F_2D$ use a representative of a degree-two quadratic form
 \]
 Its skew symmetrization is invertible. The class has order dividing
 two by the sign relation, and after augmentation its symplectic pair
-has both quadratic values one. The sum of $(-1)^{q(v)}$ on a
-symplectic plane has sign $(-1)^{q(e)q(f)}$, by enumerating the
-four vectors. The sums multiply on orthogonal sums. A Lagrangian
-gives positive sign by cancellation on its other cosets. This gives
-the Arf homomorphism used here. At the field, reduced $K_0$ vanishes
-and negative $K$ vanishes by [KST, Thm.~B(i)] for dimension zero.
-[R, Thm.~17.2, Def.~17.7] show that this detection survives in
-ultimate decoration. No such assertion about $\F_2D$ is used.
+has both quadratic values one. We recall the field test for later use. For $k=\F_2$ or $\F_2(t)$,
+let $\wp(u)=u^2+u$. On a symplectic basis the additive invariant
+\[
+ \Arf(q)=\sum_i q(e_i)q(f_i)\quad\text{in } k/\wp(k)
+\]
+is well defined on the Witt group [CD, p.~1061]. Reduced $K_0(k)$
+and negative $K$ vanish by freeness and [KST, Thm.~B(i)] in dimension
+zero. Thus the ordinary-to-ultimate map over the field is an
+isomorphism by [R, Thm.~17.2, Def.~17.7]. In particular the augmented
+value $1$ over $\F_2$ detects our form. No decoration comparison
+over the source ring is needed.
+
+Two observations apply to all subsequent tests. A pole of $\wp(u)$
+has even order. A list of values with distinct positive odd pole
+orders at infinity is therefore independent modulo $\wp(k)$, by
+taking the largest pole in any finite sum. If classes killed by two
+map to such values under a homomorphism, they span a direct summand.
+Extend their images to an $\F_2$-basis and send those images back
+to the original classes, all additional basis elements to zero.
+This retraction also restricts to any subgroup containing the classes.
 
 Pull to $S_m$ replaces $a,b$ by labeled permutation matrices. A
 two-cycle in a diagonal block is $w+w^*$ and hence disappears
@@ -740,39 +792,33 @@ In general multiplication concatenates translated paths in order
 of application, giving every alternating word exactly once. Reversal followed by transport
 fixes the letters. The quotient ring is $\F_2$.
 
-Use (ordinary) skew quadratic degree two with representative
+For $j=0,30,60,\ldots$ take the degree-two refinements
 \[
- \psi=\begin{pmatrix}x&1\\0&y\end{pmatrix}.
+ \psi_j=\begin{pmatrix}x&1\\0&y_j\end{pmatrix},
+ \qquad y_j=(yx)^jy .
 \]
-The skew symmetrization is invertible. Its reduction is hyperbolic
-and it has order dividing two by characteristic two. We verify
-nonvanishing in the ultimate group by transporting the form to a
-field, without any comparison assumption on $R$.
-
-Put $J=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$.
-The representation
+The diagonal words are self-adjoint palindromes. The skew
+symmetrization is invertible, reduction is hyperbolic and the
+classes are killed by two. In $k=\F_2(t)$ put
 \[
- x\mapsto X=E_{12},\qquad y\mapsto Y=E_{21}
+ J=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ x\mapsto X=E_{12},\quad y\mapsto Y=tE_{21}.
 \]
-has $X^2=Y^2=0$ and both images self-adjoint for the involution
-$A\mapsto J A^t J$. Sending a free object to the plane with
-duality comparison $J$ gives an additive functor with duality:
-the adjoint identity intertwines the reversed arrows, and $J^t=J$
-is the bidual compatibility. The transported quadratic representative
-has diagonal blocks $JX=\operatorname{diag}(0,1)$ and
-$JY=\operatorname{diag}(1,0)$, upper right $J$, lower left zero.
-The symplectic pairs $(e_1,f_2),(e_2,f_1)$ have products of quadratic
-values $0$ and $1$. Thus the Arf invariant is $1$ and the class is
-nonzero in ultimate theory by the field argument in Section 7.
+Both images square to zero and are self-adjoint for $A\mapsto JA^tJ$.
+The plane with duality comparison $J$ gives a functor with duality
+by the adjoint identity and $J^t=J$. The diagonal blocks of the
+transported representative are $JX=\operatorname{diag}(0,1)$ and
+$J(YX)^jY=\operatorname{diag}(t^{j+1},0)$, with upper right block $J$.
+Pairing $(e_1,f_2),(e_2,f_1)$ gives Arf value $t^{j+1}$.
+Section 7 therefore gives a countable direct summand of order-two
+classes in the kernel of the quotient map at the point.
 
-Pull to $S_3$ or $S_5$. Each labeled generator in a diagonal block
-again splits into fixed entries and reversed pairs. Such a pair
-vanishes modulo $w+w^*$ regardless of invertibility of its entries.
-The off-diagonal identity still pairs matching letters, so the
-coordinate Lagrangians of Section 7 apply. Hence the class is fixed
-by $P$ and lies in the $e$-part. In the coefficient quotient all
-vertices are separated with trivial stabilizer, so both quotient
-$e$-groups are zero.
+The label of $y_j$ is $(ba)^jb=b r^j$, acting as $b$ on both $S_3$
+and $S_5$. As in Section 7, reversed pairs cancel by $w+w^*$
+even for noninvertible entries. The two diagonal words have no
+common fixed letter, so both pulls vanish and $P$ fixes each class.
+In the quotient all vertices are separated with trivial stabilizer,
+so both quotient $e$-groups are zero.
 
 \begin{cor}
 Checking even the finite-word condition on every finite block before
@@ -784,9 +830,11 @@ itself for $\PP_G$ and for its quotient is an equivalence.
 The components of $\PP_G$ are the right-multiplication paths in
 the left cosets $gD$. Their stabilizers are conjugate to $D$.
 The quotient components have trivial stabilizer. Apply Lemma
-\ref{components} and the defining family. Thus the nonzero point
-class comes from a unique nonzero source class, and both die in
-the respective quotients. This also pinpoints the error in
+\ref{components} and the defining family. Thus the summand just found lifts isomorphically
+to a direct summand in the kernel of the source comparison.
+Assembly with auxiliary labels is likewise an equivalence by
+restriction to the label stabilizers, since component stabilizers
+there are still virtually cyclic. Hence both pulls vanish at the source. This also pinpoints the error in
 discarding all positive paths at the outset.
 \end{proof}
 The first infinite repetition is already $(xy)^j$ for all $j$.
@@ -838,17 +886,11 @@ $e\cok\mu$ for arbitrary coefficients nor settle the complementary
 summand in general. The integral obstruction on a given pair of
 layers is the boundary in Section 5.
 \section{A sharp test at 2}
-A quick classification detail will be useful. An infinite virtually cyclic
-$V$ has normal infinite cyclic $C=\langle z\rangle$ of finite index by
-taking a core. Let $\epsilon$ be the conjugation sign. For representatives $t_j$ of $V/C$ write $g t_j=z^{b(g,j)}t_{g j}$.
-Averaging $b(g,j)$ over the finite set of $j$ gives $c(g)$ with
-$c(gh)=c(g)+\epsilon(g)c(h)$ and $c(z)=1$. Hence
-$x\mapsto\epsilon(g)x+c(g)$ has discrete image and finite kernel
-(the kernel meets $C$ trivially). The image is cyclic or infinite
-dihedral by its translation subgroup. In the dihedral case preimages
-of reflection subgroups have order twice that of the kernel. Thus if
-finite subgroups have size at most two, type II groups are copies of
-$D_\infty$.
+Recall from Section 2 that an infinite virtually cyclic group acts
+on a line with finite kernel and cyclic or dihedral image (types I
+and II respectively). In type II a reflection preimage has twice
+the kernel order. Hence if finite subgroups have order at most two,
+a type II subgroup is itself infinite dihedral.
 
 \begin{thm}\label{sharp}
 Suppose every finite subgroup of $G$ has order at most two. Decompose
@@ -863,10 +905,6 @@ an odd size and, for each such $D$, some nonempty $S_i^D$. The parity
 condition at $D$ is necessary if $C_G(D)$ acts transitively on each
 nonempty $S_i^D$.
 
-In particular for $G=D_\infty\times K$ with arbitrary torsion-free
-$K$, joint detection holds iff some transitive component has odd size
-and trivial $D_\infty$-action. Failure in this last equivalence is
-witnessed in degree two by an integral class of order two.
 \end{thm}
 \begin{proof}
 An involution has fixed count congruent to the size modulo two.
@@ -891,17 +929,7 @@ $w+w^*$ for $w=\operatorname{diag}(a,b)$ up to sign. Thus $2x=0$.
 
 Collapse, augment all group labels to $1$, and reduce to the field
 $\F_2$. Over this field the quadratic Arf value is $1$, since both
-refinements on the displayed symplectic pair are $1$. To check it in
-ultimate decoration, the field has reduced $K_0=0$ by choice of bases
-and negative $K$-groups zero by [KST, Thm.~B(i)] in dimension zero.
-[R, Thm.~17.2 and Def.~17.7] therefore identify this field's
-ordinary-to-ultimate map as an isomorphism. The Arf invariant itself
-can be read from the sign of
-$\sum_v(-1)^{q(v)}$: on one symplectic pair the sum is
-$2(-1)^{q(e)q(f)}$, products multiply and a metabolic space has
-positive sign by summing along a Lagrangian. This proves Witt
-invariance. No comparison of decorations for $\Z G$ is needed.
-In particular $\mu_2x\ne 0$.
+refinements on the displayed symplectic pair are $1$. By Section 7 this detects $\mu_2x$ in ultimate theory.
 
 For pull to $S$ work first over $G/D\times S$. Lifting the two
 reflections replaces each by its labeled permutation matrix on $S$.
@@ -930,12 +958,73 @@ and the integral coefficients are trivial. Thus even counts kill the
 pull in the stated transitive case, and empty fixed sets always do.
 For $D=1$ each transitive component satisfies the centralizer condition.
 
-For the product, the normal first factor fixes all or none of a
-transitive set. In the former case $K$ acts transitively. This proves
-necessity. Every finite or type II subgroup maps trivially to $K$,
-since an infinite virtually cyclic image in $K$ would be cyclic.
-Thus a single odd component fixed by the first factor supplies all
-required marks, proving sufficiency.
+\end{proof}
+
+\begin{proof}[Proof of Theorem A]
+We first compute on specific summands for \emph{any} $K$.
+In (A6) replace $b$ by the involution $b_m=a r^m$ for every
+positive odd $m$. The sign argument kills the resulting $x_m$ by
+two. Write $y_m=\mu_2 x_m$. These constructions and (A7) use no
+bound on finite subgroup orders.
+
+Kill the $K$-labels at the point and use the plane of Section 9 over
+$\F_2(t)$, reducing integers modulo two, with
+\[
+ a\longmapsto J,\qquad r\longmapsto\operatorname{diag}(t^{-1},t).
+\]
+The matrices preserve $J$ and conjugation by the first inverts the
+second, so this respects inversion duality. After the comparison
+by $J$ the diagonal blocks are $I_2,\operatorname{diag}(t^{-m},t^m)$
+and the pairing block is $J$. The Arf values on $\mu_2 x_m$ are
+$t^m+t^{-m}$. Apply Section 7 at the point and precompose the
+coordinate projection with assembly for the source.
+
+Thus the $x_m$ and $y_m$ form $\F_2$-bases of direct summands
+in the respective integral groups.
+
+For a transitive component $S$ let $h(S)$ be the order of $r$ on $S$.
+We claim the common kernel on the displayed source summand is
+\[
+ \bigoplus_{\substack{m>0\ \mathrm{odd}\\
+ h(S)\nmid m\ \mathrm{for\ every\ odd\ }S}}\F_2 x_m ,
+\]
+with the identical formula for $y_m$ at the point. Here odd refers
+to cardinality. All $r$-cycles in $S$ have length $h(S)$ by normality
+of $\langle r\rangle$ and transitivity. By (A7) only common fixed
+points of $a,b_m$ survive. They require $h(S)\mid m$, and are then
+exactly the $a$-fixed points. If one exists, say $s$, every other
+one is $r^ik s$ with $k\in K$, since $as=s$. Fixedness forces
+$h(S)\mid 2i$, hence $h(S)\mid i$ by oddness of $m$. Thus $K$ is
+transitive on these fixed points. It centralizes the entries, so
+their classes in $X_2(S)$ coincide by the translation argument above.
+Their number is congruent to $|S|$ modulo two. Even counts kill
+the pull itself. For an odd $S$ with $h(S)\mid m$, pushing the pull
+back gives $x_m$, since forgetting each surviving label recovers the
+original pair. The same holds after assembly. These diagonal operations
+detect each surviving coordinate in any finite linear combination,
+proving the claim.
+
+For $m=1$ a detecting component must be odd with $r$ trivial.
+Then $a$ has a fixed point, hence fixes all of $S$ since its action
+commutes with the transitive image of $G$. Conversely, under the
+hypotheses on $K$, any finite or type II virtually cyclic subgroup
+projects to a finite $2$-group in $K$. An infinite image would be
+virtually cyclic of type I, yielding an infinite cyclic quotient of
+a type II group. This is impossible since the finite kernel maps
+trivially and $D$ has finite abelianization. Thus on an odd component
+fixed by $D$ these subgroups have odd fixed counts by orbit counting.
+Apply Section 3 to this one component. This proves the equivalence
+since $x_1$ survives localization.
+
+For a finite failing collection take the common period $h$ of $r$
+on its disjoint union (use $1$ for the empty set). All $m=1+2hj$,
+$j\ge0$, occur in the common kernel. In contrast, taking the dihedral actions on $\Z/i$ of (1) for all odd $i>1$ leaves just $x_1$ on this summand.
+For an arbitrary failing collection use $\Z[t]$ and replace $a$ in
+(A6) by $t^m a$ for all positive odd $m$, leaving $b$ unchanged.
+Self-adjointness, the sign argument, cancellation on reversed pairs
+and the fixed labels for $x_1$ are unchanged. Augmenting all group
+labels and reducing into $\F_2(t)$ gives Arf values $t^m$, proving
+the last assertion.
 \end{proof}
 
 \section{A missed character on every overlap}
@@ -977,19 +1066,10 @@ character detection. Here and below coefficients are the indicated
 ultimate ones.
 \end{thm}
 \begin{proof}
-On every $G$-space use the integral operator
-\[
- P=(1-\tau_{S_3})(3-\tau_{S_3})(1-\tau_{S_5})(5-\tau_{S_5}).
- \tag{A9}
-\]
-It factors as a virtual-set operation through the dihedral quotient
-of order 30. For each $m$ every subgroup mark is $0,1$ or $m$:
-a nonidentity translation has no fixed points and in its absence
-the image is trivial or a reflection. Thus $P^2=15P$ by injectivity
-of marks. By (A8), $Py=15y=y$.
+Use (1) on every $G$-space. By (A8), $Py=15y=y$.
 
 If a subgroup fixes an $S_m$-letter, every subgroup of its finite
-image does too, and the $m$-factor in (A9) restricts to zero as a
+image does too, and the $m$-factor in (1) restricts to zero as a
 virtual set. This covers all of $\mathcal P$, in particular every
 finite subgroup. On a type I orbit $P^2$ acts by zero on homotopy
 groups by the two-step line argument of Section 3. Therefore for
@@ -1012,6 +1092,18 @@ the restricted character is zero as a component of the
 homotopy limit, admitting a coherent nullhomotopy. This last statement
 specifies existence, not a preferred choice of nullhomotopy.
 \end{proof}
+
+\textbf{Independent characters.}
+In the first tag use all $b_m$ of Theorem A with $m=1+30j$.
+The action of $r$ on the two covers has common period $15$,
+so (A8) holds throughout. Forget tags by direct sum with the swap
+isometries and discard the external $\Z$ label, retaining the $D$
+label. This respects composition and duality since the permutations
+compose and have inverse transpose equal to themselves. The plane
+test of Theorem A gives values $t^m+t^{-m}$. Choose their coordinate
+maps $\alpha_m$ as in Section 7. Then $\tfrac12\alpha_m(Pz)$
+vanishes on the same two family images and evaluates on the
+corresponding point classes as $\tfrac12\delta_{m,m'}$.
 
 \textbf{Precise consequence.} The character $\chi=\mu_2\ch\theta$
 has $\chi(x)=1/2$. Even though its local restrictions all vanish,
