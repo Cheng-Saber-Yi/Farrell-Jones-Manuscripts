@@ -1,0 +1,1085 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,booktabs,enumitem,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\refarx}[2]{\emph{#2}, \href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\addtolength{\textheight}{12pt}
+\setlist{leftmargin=2em}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{lem}{Lemma}[section]
+\newtheorem{prop}[lem]{Proposition}
+\newtheorem{cor}[lem]{Corollary}
+\theoremstyle{definition}\newtheorem{rem}[lem]{Remark}
+\newtheorem{defn}[lem]{Definition}
+\numberwithin{equation}{section}
+\widowpenalty=8500\clubpenalty=8500\displaywidowpenalty=7000
+\emergencystretch=1.65em
+\raggedbottom\allowdisplaybreaks[1]
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\C}{\mathcal C}
+\newcommand{\K}{\mathbf K}
+\newcommand{\LL}{\mathbf L}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\Iso}{\xrightarrow{\simeq}}
+\newcommand{\VC}{\mathrm{VCyc}}
+\newcommand{\Fin}{\mathrm{Fin}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\st}{\mathrm{st}}
+\newcommand{\ev}{\mathrm{ev}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\res}{\mathrm{res}}
+\newcommand{\aug}{\mathrm{aug}}
+\newcommand{\pr}{\mathrm{pr}}
+\newcommand{\rt}{\rtimes}
+\newcommand{\ra}{\longrightarrow}
+\newcommand{\del}{\partial}
+\newcommand{\cof}{\operatorname{cofib}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\hocol}{\operatorname{hocolim}}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\cd}{\operatorname{cd}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Wh}{\operatorname{Wh}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ot}{\otimes}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\NK}{\mathbf{NK}}
+\newcommand{\dash}{\textendash}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Hh}{\mathbf H}
+\newcommand{\Oc}{\mathbf O}
+\newcommand{\Sc}{\mathbf S}
+\newcommand{\Bc}{\mathbf B}
+\newcommand{\Nil}{\mathbf N}
+\newcommand{\Comm}{\operatorname{Comm}}
+\newcommand{\syl}{\operatorname{syll}}
+\newcommand{\mx}{\operatorname{max}}
+\newcommand{\trunc}{\operatorname{pref}}
+\newcommand{\expa}{\operatorname{exp}_a}
+\newcommand{\expc}{\operatorname{exp}_c}
+\newcommand{\Tc}{\mathcal T}
+\newcommand{\Supp}{\operatorname{supp}}
+\newcommand{\tw}{\mathrm{tw}}
+\newcommand{\wone}{\mathbf{1}}
+\newcommand{\vcyc}{\mathrm{VCyc}}
+\title[Assembly for signed Higman groups]{Algebraic $K$-theory of signed Higman groups and groups acting on trees}
+\subjclass[2020]{Primary 19B28, Secondary 19A31, 18F25}
+\keywords{Algebraic $K$-theory, Farrell--Jones conjecture, Higman group, Nil groups, groups acting on trees}
+\date{}
+\begin{document}
+\begin{abstract}
+We prove the \(K\)-theoretic Farrell--Jones isomorphism with additive coefficients for Higman's group and its variants with four signed exponents of absolute value at least two. Even for Higman's original group, arbitrarily long segments in the tree of the outer amalgam have stabilizers containing nonabelian free groups. The main construction replaces a homogeneous nilpotent matrix over an amalgam by a stably equivalent matrix on finite words. A relation of a given length survives the replacement because words with the same product yield the same restricted row condition. A boundedness argument in the free edge group gives a change of basis after which the new nilpotent matrix lifts to a free group. A separate compression detects each oriented cyclic Nil group integrally. For an arbitrary group, surjectivity in one prescribed degree for all rings with group action implies the full coefficient isomorphism. We also treat tree actions with locally virtually polycyclic stabilizers of long segments, assuming the conjecture at the vertices.
+\end{abstract}
+\maketitle
+\section{Results and strategy}
+For an amalgamated product the vertex and edge groups describe
+the equivariant homology of a tree. The additional terms in
+algebraic $K$-theory measure what happens along paths through
+the tree. A closed path in the quotient can describe a periodic
+translation. In a matrix over the group ring, however, different
+paths may cancel even when neither follows a periodic axis. Our aim is to retain
+these cancellations while reducing assembly to smaller groups.
+
+Write \(J(\mathbf m)\) for the group
+\begin{equation}\label{higdef}
+ \langle a_0,a_1,a_2,a_3\mid a_i^{-1}a_{i+1}a_i=a_{i+1}^{m_i},
+ \ i\in\Z/4\rangle,\qquad m_i\in\Z,\quad |m_i|\ge 2.
+\end{equation}
+Higman's group \(J\) is the case \(m_i=2\) for every \(i\). We write
+\(\K\) for nonconnective algebraic \(K\)-theory, using idempotent completion, and \(\VC\) for the family of virtually cyclic subgroups. A group satisfies \(\mathrm{FJ}_K\) if the map
+\begin{equation}\label{asm}
+ \Sc_G(\A):=\Hh^G(E_{\VC}G;\K_\A)
+       \ \xrightarrow{\ a\ }\ \Bc_G(\A):=\K(\A\rt G)
+\end{equation}
+is an equivalence for every small additive category \(\A\) with \(G\)-action. The cofiber of \eqref{asm} is denoted by \(\Oc_G(\A)\). All (co)limits of spectra are derived. The assertions here concern algebraic \(K\)-theory only.
+
+\begin{thm}\label{mainh}
+The groups \(J(\mathbf m)\) satisfy \(\mathrm{FJ}_K\). So do subgroups of finite products of these groups, with the four exponents allowed to vary from factor to factor.
+\end{thm}
+In particular, for \(G\) as in Theorem~\ref{mainh}, the map
+\[
+ H_n(BG;\K(\Z))\ \longrightarrow\ K_n(\Z G)
+\]
+is an isomorphism for every \(n\in\Z\). Indeed these groups are torsion-free, and untwisted Nil groups of \(\Z\) vanish. This also gives \(\Wh(G)=0\), \(\widetilde K_0(\Z G)=0\) and \(K_n(\Z G)=0\) for \(n<0\).
+
+For a single four-cycle, constant regular coefficients can
+already be treated using the regular tree property
+\cite[Theorem 0.11]{Tree}: the inner edge groups in
+\eqref{inn} are cyclic and the outer edge group is free of
+rank two, hence regular coherent \cite{Wald}. This reduction
+does not dispose of the twisted Nil terms for arbitrary
+coefficient actions. Nor can one simply apply the acylindrical
+tree theorem of Knopf \cite[Corollary 4.2]{Knopf} to the outer
+amalgam. We check this in Section~\ref{half} for the original group.
+\lead{Where the issue lies}
+Write \(G=U*_E V\), with \(E\) free of rank two. For background on the square of groups see \cite{Martin}. The vertex groups satisfy \(\mathrm{FJ}_K\). For a unital ring \(R\) with \(G\)-action we have two descriptions of the part of \eqref{asm} outside the Bass--Serre tree. At the source it is a sum of twisted Nil spectra of cyclic groups. At the target it is the reduced \(K\)-theory of a tensor algebra. Identifying the arrow between these descriptions is essential. In degree one its injectivity follows by compressing a finite set of positive labels to each periodic axis. Surjectivity calls for a different construction, given in Sections~\ref{words} and~\ref{nilwin}. It uses long finite paths with variable labels on \emph{both} sides, with no periodicity hypothesis.
+
+\begin{thm}\label{lowth}
+Fix any discrete group \(G\) and any one integer \(q\). The following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \(G\) satisfies \(\mathrm{FJ}_K\).
+\item For every unital ring \(R\) with \(G\)-action, \eqref{asm} is surjective in degree \(q\).
+\end{enumerate}
+Also, injectivity in degree \(q\) for all such rings is equivalent to all-degree injectivity for all additive coefficients.
+\end{thm}
+We prove Theorem~\ref{lowth} in Sections~\ref{rings}--\ref{shiftt}. The dimension shift changes the coefficients. Taking \(q=1\) suffices for Theorem~\ref{mainh}. The test cannot be run from an isomorphism in \(K_1(\Z G)\) alone. Its proof separates excision for one specific \(K\)-theory square from excision of the obstruction for general graded Milnor squares.
+
+\subsection*{Methodology (draft for author confirmation)}
+Generative AI was used extensively to develop candidate arguments,
+write the manuscript, locate and check references, and review and
+revise proofs. This includes the estimates in the free edge group, the comparison
+of the two localization diagrams, the finite-word argument, and
+the reduction to one degree. Short programs tested examples of
+cancellation and changes of labels. The general arguments do not
+depend on those tests.
+Project records identify OpenAI Codex (\texttt{gpt-6.3-astra})
+for part of the earlier work on the Higman group.
+This revision used OpenAI Codex (GPT-6). The Python checks are
+retained with the working files. No formal verification was performed.
+The full tool history and the contributions of the human authors
+remain to be confirmed. Successive AI reviews shared a conversational
+context. Independent human verification remains to be confirmed.
+
+\lead{Conventions}
+Use left actions and \( (r g)(s h)=r\,{}^g s\,(gh)\). For a left \(G\)-set \(X\), the transport category for \(\A\) is additively generated by \((A,x)\), with morphisms
+\[
+ \bigoplus_{g x=y}\Hom_\A(gA,B)
+ \quad\text{from }(A,x)\text{ to }(B,y).
+\]
+Composition applies the second label to the first morphism before composing. We may strictify the action. At \(X=G/H\) the crossed category for \(H\) is obtained by choosing the point \(H\). Using the full transport diagram avoids nonfunctorial choices. For a ring take the category of based finite free right modules. For a subgroup, homomorphism or change of coefficients we use the induced maps of transport diagrams. In particular a homomorphism \(p:L\to G\), with the \(L\)-action on \(R\) pulled back from \(G\), gives a commutative assembly square with right arrow \(\K(R\rt L)\to\K(R\rt G)\). This follows already on orbits from the functor sending a label \(\ell\) to \(p(\ell)\) and from \(p(\VC(L))\subset\VC(G)\). No injectivity of \(p\) is needed.
+
+\lead{Comparison of conventions}
+Here are details of the comparison between the nonconnective
+theory of additive categories and the localizing theory of
+perfect modules used below. Write $K^c$ for connective split
+theory. There are natural transformations from $K^c$ to both
+theories which are isomorphisms in degrees $i>0$. For the
+first see \cite[Theorem 3.4 and Remark 4.5]{DL}. For the
+second, apply \cite[Theorem 1.8]{SW} to the split exact
+category and use cofinality \cite[Theorem 1.3]{LS}.
+Indeed after completion bounded complexes of projectives
+give the stable envelope and generate perfect modules.
+
+To compare all degrees, for an additive category $\B$ let
+$C\B$ be the category of countable families with row- and
+column-finite matrices, and let $S\B$ be the quotient by
+matrices of finite total support. The finite families
+identify with $\B$ up to equivalence. They form a Karoubi
+filtration since finitely many arrows incident to finite
+families factor through a common finite cut. For the first
+theory use \cite[Theorem 5.1]{Stability}. For the second,
+in right modules over $C\B$ the kernel of
+\[
+ (C\B)(-,Y)\longrightarrow(S\B)(-,Y)
+\]
+is the filtered union of the representables of finite
+subfamilies of $Y$: a matrix with finite target support has
+finite total support by row finiteness. Derived extension
+kills those representables. It therefore sends the restricted
+quotient representable to the corresponding quotient
+representable. The counit is an equivalence by generation,
+since restriction and extension preserve colimits.
+The same triangle on the generators shows that the cone of
+the unit always belongs to the localizing subcategory
+generated by finite families. This identifies the kernel.
+Passing to compact objects up to retracts and applying
+\cite[Theorem 9.8 and Section 9.3]{BGT} gives localization.
+
+For each of the three theories $E$, countable repetition
+contracts $E(C\B)$ by additivity. The canonical zero
+composite through the quotient thus supplies a natural map
+$\Sigma E(\B)\to E(S\B)$, an equivalence for the two
+nonconnective theories. Use formal lists, finite cuts and
+the unique map to zero on the killed objects in all three
+diagrams. Both comparison maps preserve these data.
+It follows that
+\[
+  \hocol_{s\ge0}\Omega^s K^c(S^s\B)
+\]
+maps by equivalences to both nonconnective theories:
+in fixed degree $i$ the stagewise comparisons are
+isomorphisms once $i+s>0$. This argument applies on
+transport diagrams, including the homotopies given by
+natural isomorphisms. In particular it preserves the arrow
+given by the Laurent variable.
+
+\section{Two criteria on the edge group}\label{two}
+For this section let \(G=U*_E V\) be torsion-free and set
+\[
+ S_U=U\setminus E,\quad S_V=V\setminus E,\quad
+ P=S_U S_V,\qquad P^+=\bigcup_{j\ge1}P^j .
+\]
+Products in \(P^j\) have reduced syllable length \(2j\) and translate by \(2j\) on the Bass--Serre tree \(T\) of \(G\). We use the normal form and tree conventions of \cite[Chapter I]{Serre}. In particular these sets are disjoint, and their positive lengths add. Every hyperbolic element is conjugate to an element \(t=q_0\cdots q_{\ell-1}\) with \(q_i\in P\). Throughout, words in an alphabet \(F\) form the set \(F^{\times k}\), while \(F^k\) denotes their products in \(G\). We write \(\bar w\) for the product of a word \(w\), with the empty product equal to \(1\).
+
+\begin{defn}\label{criterion}
+We will use two explicit conditions.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item\label{cycles} For every \(t=q_0\cdots q_{\ell-1}\) as above and finite \(F\subset P\), only finitely many vertices of the following directed graph occur on a closed path of positive length:
+\begin{equation}\label{graph}
+ (i,x)\ \xrightarrow{\,f\,}\ (i+1,y)
+ \quad\Longleftrightarrow\quad x f=q_i y,
+ \qquad i\in\Z/\ell,\quad x,y\in E,\quad f\in F.
+\end{equation}
+\item\label{component} For every finite \(F\subset P\) and finite symmetric \(B\subset E\) containing \(1\), there is an \(N\ge1\) with the following property. Put a graph on
+\(G\times F^{\times N}\). The path corresponding to \((g,w)\) has successive positions
+\[
+ g_j=g\,\overline{\trunc_j(w)},\qquad 0\le j\le N,
+\]
+where \(\trunc_j\) denotes the prefix of length \(j\). Two such paths are adjacent if
+\begin{equation}\label{adj}
+              g_j^{-1}g'_j\in B \qquad(0\le j\le N).
+\end{equation}
+The action by left translation of \(G\) on the set of \emph{connected components} of this graph is free.
+\end{enumerate}
+\end{defn}
+The first condition bounds the union of all cyclic states, even when the number of circuits grows. The second concerns equivalence generated by bounded changes of a lifted path. A stabilizer of a single path is always trivial. A stabilizer of a component can be infinite.
+
+\begin{thm}\label{abstract}
+Assume \(U,V\) satisfy \(\mathrm{FJ}_K\). Condition~\ref{component} of Definition~\ref{criterion} implies \(\mathrm{FJ}_K\) for \(G\). Independently, condition~\ref{cycles} gives all-degree injectivity and explicit individual detectors in degree one.
+\end{thm}
+The path to the isomorphism uses Proposition~\ref{target}, Sections~\ref{words}--\ref{nilwin}, and the surjectivity argument in Section~\ref{acyc}. The source decomposition and Section~\ref{detect} provide the independent injectivity test. The next two sections verify the hypotheses for \eqref{higdef}. They do not assume acylindricity of the outer tree.
+
+\begin{thm}[Long segments]\label{longsegments}
+Let a discrete group \(G\) act without inversions on a simplicial tree. Assume \(\mathrm{FJ}_K\) for every vertex stabilizer. Suppose that for some \(l\ge1\) the pointwise stabilizer of every segment of \(l\) edges is locally virtually polycyclic. Then \(G\) satisfies \(\mathrm{FJ}_K\).
+\end{thm}
+In particular this applies to fundamental groups of graphs with \(\mathrm{FJ}_K\) vertex groups and locally virtually polycyclic edge groups. Here a locally virtually polycyclic group is one whose finitely generated subgroups are virtually polycyclic. Theorem~\ref{longsegments} imposes no torsion-free hypothesis. Its proof in Sections~\ref{generaltr}--\ref{vp} replaces the free group lift by a lift to the fundamental group of a finite graph of groups. The Higman calculation uses the separate boundedness argument in Section~\ref{unbased}.
+
+\section{Half-steps in the free edge group}\label{half}
+Use \(a,b,c,d\) for \(a_0,a_1,a_2,a_3\). Put \(B(x,y)=\langle x,y\mid x^{-1}yx=y^{m_i}\rangle\) when \(x=a_i\) and \(y=a_{i+1}\). The relevant decompositions are
+\begin{equation}\label{inn}
+ \begin{aligned}
+ U&=B(a,b)*_{\langle b\rangle}B(b,c),&
+ V&=B(c,d)*_{\langle d\rangle}B(d,a),\\
+ E&=\langle a,c\rangle=\langle a\rangle*\langle c\rangle,&
+ J(\mathbf m)&=U*_E V .
+ \end{aligned}
+\end{equation}
+Indeed \(B(x,y)=\Z[1/m_i]\rt\Z\), with \(y\) the unit translation and \(x\) acting by \(1/m_i\). Nonzero powers of \(a\) and \(c\) are outside the edge group of \(U\), even up to conjugacy in their respective vertex groups, by the stable letter exponent. Hence the indicated free product embeds by normal forms, and likewise in \(V\). The last presentation follows by the universal property. A finite subgroup acting on any of these trees fixes a vertex, so all the groups are torsion-free.
+
+The subgroup \(\langle b\rangle\) is malnormal in \(B(b,c)\). Conjugation of \(b^j\), \(j\ne0\), by an element of translation coordinate \(z\) adds the translation \((1-m_1^{-j})z\), which vanishes only for \(z=0\). Thus every segment of three edges in the inner tree of \(U\) has trivial pointwise stabilizer. Since its vertex groups are solvable, Knopf's theorem \cite[Corollary 4.2]{Knopf} and the solvable case of \(\mathrm{FJ}_K\) give \(\mathrm{FJ}_K\) for \(U\). The same proof applies to \(V\).
+
+For \(x\in E\) use \(A(x),C(x)\) for the numbers of \(a^{\pm1},c^{\pm1}\) in its freely reduced word. Write \(|x|=A(x)+C(x)\) and \(\syl(x)\) for its number of maximal nonzero power blocks. Write \(\expa,\expc\) for the signed exponent sums. Each count \(A,C,\syl\) is subadditive and invariant under inversion. Hence multiplying on either side by fixed words changes each count by a bounded amount.
+
+\begin{lem}\label{step}
+For finitely many pairs \(s,f\in S_U\), there are nonnegative constants \(K,H,D\) such that every solution \(x,z\in E\) of \(xf=sz\) satisfies
+\begin{align}
+ \max(A(x),A(z))&\le K+\lambda\max(C(x),C(z)),\qquad \lambda=16/25,\label{dec}\\
+ \max(|\expa x|,|\expa z|)&\le H,\label{exp}\\
+ |\syl(x)-\syl(z)|&\le D.\label{sy}
+\end{align}
+For \(s,f\in S_V\) the same assertions hold with \(a,c\) and \(A,C\) interchanged.
+\end{lem}
+\begin{proof}
+Fix one pair with a solution \((x_0,z_0)\). Then
+\begin{equation}\label{hh}
+ h=x x_0^{-1}\in E\cap sEs^{-1},\qquad z z_0^{-1}=s^{-1}hs.
+\end{equation}
+The subtree \(Y\) of the inner tree of \(U\) consisting of all \(E\)-translates of the fundamental edge is the free product tree of \(E\). Its edge stabilizers in \(E\) are trivial. Each nonidentity element of \(E\) elliptic on the inner tree fixes just one vertex. In fact it fixes a vertex in \(Y\) by nearest point projection, so it is conjugate in \(E\) to a nonzero power of \(a\) or \(c\). Neither power fixes an incident edge, by the calculation above.
+
+First suppose \(s\notin E\langle b\rangle E\). The subtrees \(Y,sY\) have no common edge. An element of the intersection in \eqref{hh} cannot be hyperbolic since its axis would belong to both subtrees. A nontrivial elliptic element would force its unique fixed vertex to lie in both. A common vertex of type \(B(a,b)\) is impossible, since
+\[
+ B(a,b)=\langle a\rangle\langle b\rangle\langle a\rangle
+\]
+by the description of \(\Z[1/m_0]\). If a common vertex exists it is therefore unique and has the form \(eB(b,c)=se'B(b,c)\) for fixed \(e,e'\in E\). Then \(h\in e\langle c\rangle e^{-1}\), \(s^{-1}hs\in e'\langle c\rangle (e')^{-1}\). All three bounds follow, including a bound on each of the two syllable counts.
+
+Otherwise write \(s=e b^n e'\) with \(e,e'\in E\), \(n\ne0\). Up to the fixed multipliers in \eqref{hh}, we must compare
+\[
+ w=e^{-1}he,\qquad w'=b^{-n}w b^n,\qquad w,w'\in E.
+\]
+Killing \(c\) gives \(b^{-n}a^{\expa w}b^n\in\langle a\rangle\). The translation coordinate and \(|m_0|\ge2\) force \(\expa w=0\), and then \(\expa w'=0\). If \(w\) has no \(c\)-block, it is trivial. Otherwise write
+\[
+ w=a^{r_0}c^{p_1}a^{r_1}\cdots c^{p_k}a^{r_k}.
+\]
+Only \(r_0,r_k\) may be zero. Comparison of the inner amalgam normal forms gives
+\begin{equation}\label{nums}
+ \begin{gathered}
+ N_0=n,\qquad N_{i+1}=m_0^{r_i}N_i\ (0\le i\le k),\qquad N_{k+1}=n,\\
+ w'=a^{r_0}c^{p'_1}a^{r_1}\cdots c^{p'_k}a^{r_k},
+ \qquad p'_i=m_1^{N_i}p_i\quad(1\le i\le k).
+ \end{gathered}
+\end{equation}
+In particular all the \(N_i,p_i,p'_i\) are nonzero \emph{integers}. To see this, at each cut the normal form correction is an element of \(\langle b\rangle\). In \(B(a,b)\) compare \(b^{-N_i}a^{r_i}=a^{r'_i}b^{-N_{i+1}}\) using first the stable exponent and then the translation. In \(B(b,c)\) compare \(b^{-N_i}c^{p_i}=c^{p'_i}b^{-M_i}\). The stable exponent yields \(M_i=N_i\). The empty end blocks leave the correction unchanged. This proves \eqref{nums} and equality of the two syllable counts.
+
+For nonzero integers \(u,v\) with \(v=m^j u\), \(|m|\ge2\), we have
+\begin{equation}\label{numest}
+ |j|\le \tfrac25(|u|+|v|).
+\end{equation}
+Indeed \(5d\le 2(1+2^d)\) for \(d=|j|\), as is checked at \(0,1,2\) and then by increments. Apply \eqref{numest} first to \(N_i,N_{i+1}\), then to \(p_i,p'_i\). This gives
+\begin{align*}
+ A(w)=A(w')=\sum_{i=0}^{k}|r_i|
+ &\le \tfrac45\Bigl(|n|+\sum_{i=1}^k|N_i|\Bigr)\\
+ &\le \tfrac45 |n|+\tfrac8{25}\bigl(C(w)+C(w')\bigr).
+\end{align*}
+Restoring the fixed multipliers proves all three inequalities. Take maxima over the finitely many pairs and use cyclic relabelling for \(V\).
+\end{proof}
+\subsection{Long stabilizers in the original example}
+Suppose all four exponents are positive. In the tree of $U*_E V$
+there are segments of every finite length whose pointwise stabilizers
+contain a nonabelian free group.
+
+Indeed, let $K\le E$ be free of rank two. Choose noncommuting
+$w_1,w_2$ in $[K,K]$, which is free of infinite rank.
+Both have $a$-exponent zero.
+Choose a positive $n$ divisible by a sufficiently large power
+of $m_0$ so that $n m_0^r$ is integral for every partial
+$a$-exponent $r$ in either word. Pushing $b^{-n}$ through either
+word as in \eqref{nums} now works in the forward direction.
+Each intervening exponent $N_i$ is a positive integer, so
+$m_1^{N_i}p_i$ is integral, and the final exponent is $n$.
+Thus $b^{-n}\langle w_1,w_2\rangle b^n$ lies in $E$ and is
+again free of rank two. The same argument with $d$ in place
+of $b$ interchanges $a$ and $c$.
+
+Start with the edge $E$ and a rank-two subgroup of its stabilizer.
+At the last edge $gE$ of the segment, express the retained
+subgroup in coordinates at $g$ by conjugating by $g^{-1}$.
+The preceding calculation lets us retain a rank-two subgroup
+fixing the next edge $gb^n E$ or $gd^n E$, as appropriate.
+Alternate the two choices. The moves are nontrivial since no
+nonzero power of $b$ or $d$ belongs to $E$, and they use opposite
+ends of each intermediate edge. This gives the promised segments
+by induction. Even Theorem~\ref{longsegments} cannot be used
+directly on this action, since the free subgroup is finitely
+generated and not virtually polycyclic. We use positivity only
+in this example.
+
+\section{Closed paths and unbased finite paths}\label{unbased}
+Fix a finite alphabet in \(P\). Choose a factorization \(f=f_U f_V\) once for each letter, with \(f_U\in S_U\), \(f_V\in S_V\). Do the same for each \(q_i\) when a period is specified. If \(x f=q y\) with \(x,y\in E\), then there is a unique \(z\in E\) such that
+\[
+ x f_U=q_U z,\qquad z f_V=q_V y .
+\]
+Indeed \(q_U^{-1}x f_U=q_V y f_V^{-1}\) belongs to \(U\cap V=E\). Inserting these intermediate positions gives alternating half-steps. All constants in Lemma~\ref{step} can be chosen simultaneously for these finitely many syllables on either side.
+
+\begin{prop}\label{per}
+Condition~\ref{cycles} holds for \eqref{inn}.
+\end{prop}
+\begin{proof}
+On any refined closed path let \(M\) be the maximum of both counts over all positions. Each position is incident to one \(U\)-step and one \(V\)-step. Equation~\eqref{dec} gives \(M\le K+\lambda M\), including when the two counts reach their maxima at different positions. Thus each state has word length at most \(2K/(1-\lambda)\), independently of the winding number. The phases and the free group ball are finite.
+\end{proof}
+
+\begin{prop}\label{bounded}
+For fixed \(F,B\) as in condition~\ref{component}, all components in \eqref{adj} are finite for sufficiently large \(N\). In fact at each cut, all offsets from a reference path lie in a fixed finite ball, independently of \(N\).
+\end{prop}
+\begin{proof}
+Refine the paths into \(2N\) half-steps. Fix a reference path in a component, with positions \(p_0,\ldots,p_{2N}\) and letters \(s_i=p_i^{-1}p_{i+1}\). For any other path in that component write \(p'_i=p_i x_i\), \(f_i=(p'_i)^{-1}p'_{i+1}\), so
+\[
+ x_i f_i=s_i x_{i+1}.
+\]
+At even indices the offsets of adjacent paths belong to \(B\). At odd indices they belong to a finite set \(B'\subset E\), by the intermediate position formula. Products along a chain show that every \(x_i\in E\). Write \(b_*\) for an upper bound on the word lengths in \(B\cup B'\).
+
+\lead{From exponent sums to individual blocks}
+For every internal index \(0<i<2N\), both \(|\expa x_i|\) and \(|\expc x_i|\) are at most \(H\), by \eqref{exp} and its rotated version. This statement holds for \emph{every} path in the component. At a fixed such cut take any chain of adjacent paths from the reference path to the chosen path. Their offsets start at \(1\) and end at \(x_i\), and consecutive offsets differ by word distance at most \(b_*\). Join consecutive offsets by geodesics in the free Cayley tree of \(E\). The resulting connected union contains the geodesic from \(1\) to \(x_i\). Hence every prefix of the reduced word for \(x_i\) is within \(b_*\) of a chain offset. Both exponent sums of every prefix have absolute value at most \(H+b_*\). Taking differences at the two ends of each power block proves
+\begin{equation}\label{blocks}
+ |x_i|\le L\,\syl(x_i),\qquad L=\max\{1,2(H+b_*)\},\qquad 0<i<2N .
+\end{equation}
+The chain may have arbitrary length. Bounding the exponent sums only at its two endpoints would not suffice.
+
+\lead{A uniform bound}
+Set \(M_i=\max\{A(x_i),C(x_i)\}\). For internal cuts,
+\begin{equation}\label{iterate}
+ M_i\le K+\lambda\max_{|j-i|\le1} M_j .
+\end{equation}
+Choose \(r\ge1\) with \(2L\lambda^r\le 1/2\). If \(i\) is farther than \(r\) from either endpoint, iterate \eqref{iterate} \(r\) times. For \(|j-i|\le r\), equations \eqref{blocks} and \eqref{sy} give
+\[
+ M_j\le L(\syl(x_i)+rD)\le L(2M_i+rD).
+\]
+Consequently
+\begin{equation}\label{central}
+ M_i\le \frac{K}{1-\lambda}+\lambda^r L(2M_i+rD)
+ \quad\Longrightarrow\quad M_i\le \frac{2K}{1-\lambda}+2\lambda^r LrD .
+\end{equation}
+For \(N\ge r+1\) there is such an interior cut. Every remaining cut is within \(r+1\) steps of one. The formulas \(x_{j+1}=s_j^{-1}x_j f_j\) and their inverses carry finite sets to finite sets for the finitely many syllables. Thus even the two endpoint offsets range over a fixed finite set. The initial position and the finite word determine a path, proving finiteness.
+\end{proof}
+
+A stabilizer of a component acts freely on its paths, by the initial position. By Proposition~\ref{bounded} it is finite for \(N\) as above, hence trivial by torsion-freeness. This proves condition~\ref{component}. We will use the following precise consequence: there is a map
+\begin{equation}\label{selector}
+ c:G\times F^{\times N}\longrightarrow G
+\end{equation}
+which is constant on components and satisfies \(c(hg,w)=h c(g,w)\). Choose a component in each orbit and assign it \(1\), then extend equivariantly. No coherence between different alphabets or lengths is required.
+
+\section{Two models for the assembly map}\label{models}
+We return to the abstract amalgam of Section~\ref{two}. Suppose that \(U,V\) satisfy \(\mathrm{FJ}_K\). We first describe the target without either combinatorial condition. Put
+\[
+ \begin{gathered}
+ A=R\rt G,\quad A_1=R\rt U,\quad A_2=R\rt V,\quad C=R\rt E,\\
+ A_i=C\oplus\bar A_i,\qquad
+ M=\bar A_1\ot_C\bar A_2,\qquad D=T_C M,\qquad I=\ker(D\to C),
+ \end{gathered}
+\]
+where \(\bar A_i\) is spanned by labels outside \(E\). These bimodules are free on each side by coset representatives. Normal forms identify the multiplication map \(\mu:D\to A\) with the inclusion
+\begin{equation}\label{dpos}
+ D=C\oplus\bigoplus_{j\ge1}\ \bigoplus_{g\in P^j} Rg.
+\end{equation}
+One way to see this is to move intervening edge-group labels across the balanced tensor products, then to use coset representatives in the usual normal form. The ring \(A\) is also the ring pushout of \(A_1\leftarrow C\to A_2\), by its universal property.
+\begin{prop}\label{target}
+There is an equivalence
+\begin{equation}\label{treesplit}
+ \Hh^G(T;\K_R)\oplus\fib\bigl(\K(D)\xrightarrow{\aug}\K(C)\bigr)
+       \ \xrightarrow{\ \simeq\ }\ \K(A)
+\end{equation}
+whose first map is collapse of the tree and whose second map is induced by \(\mu\).
+\end{prop}
+\begin{proof}
+Generalized free product decompositions and their Nil terms
+have been studied by Waldhausen \cite{Wald} and Vogel \cite{Vog}.
+For a motivic description see \cite[Section 4.2]{Push}.
+Here we need the map into the pushout for a particular order
+of the two complementary bimodules. To identify the two arrows, we use an explicit localization. Write $Q=A_1$, $P'=A_2$, $X=\bar A_1$ and $Y=\bar A_2$.
+Consider the triangular category on two objects $u,v$ with endomorphisms $B,H$ respectively, morphisms $N:u\to v$ an $H$-$B$ bimodule and zero in reverse. Use the two rows
+\[
+ \begin{array}{c|cccc}
+ &B&H&N&L\\\hline
+ 0&C&C&C\oplus M&D\\
+ 1&P'&Q&Q\otimes_C P'&A.
+ \end{array}
+\]
+The distinguished $m:u\to v$ is $1$ or $1\otimes1$. The functor to the one-object target $L$ multiplies the entries and sends $m$ to the identity. Between rows use the corner inclusions and $C\oplus M\to Q\otimes_C P'$ including the constant and the mixed term. The square of functors commutes strictly, with $\mu$ on the targets.
+
+Here is the derived test for localization at $m$. A right module complex is described by $(X_0,Y_0,\lambda:Y_0\otimes_H N\to X_0)$. It is orthogonal to the cone of $m$ on representables precisely when $j:Y_0\to X_0$, $j(y)=\lambda(y\otimes m)$, is a quasi-isomorphism on the common $C$-complexes. Extension to $L$ is the cofiber of
+\begin{equation}\label{overlap}
+ (Y_0\otimes_H N)\otimes_B L
+   \xrightarrow{(\lambda,-{\rm mult})}
+        (X_0\otimes_B L)\oplus(Y_0\otimes_H L).
+\end{equation}
+Indeed resolve the triple by its two corner inductions with the overlap induced at $u$. At $u$ the overlap maps by $(\lambda,-1)$, with quotient $X_0$, and at $v$ the quotient is the identity on $Y_0$. These inductions are exact by left flatness of $N$ and the representable description. Derived extension of each induction composes to corner extension. The left modules $L$ over the two corners are flat by grouping normal forms according to tails starting in the opposite complement or empty. Thus the formula works for unbounded complexes as well.
+
+In row zero the constant term of $N$ eliminates the second summand in \eqref{overlap} by a negative identity. The residual source is $Y_0\otimes_C M\otimes_C D$. Filter it by total tensor length, including its first $M$, and filter the target by ordinary tensor length. The graded map at positive length is $-j$ tensored with that power of $M$, up to the sign convention in elimination. In row one the source is $Y_0\otimes_C A$. For a tail starting with $X$ its top-length image is $j$ in the $X_0$ summand. The other summand absorbs the first letter into $Y_0$. For a tail starting with $Y$ the top-length map is the negative identity in the second summand, while the first absorbs the first letter into $X_0$. The length-zero map is $(j,-1)$. All positive-length graded cones are acyclic on an orthogonal object, since alternating tensors are left flat. Exhaustion by finite lengths and exact filtered colimits show that the unit is an equivalence there. Restriction from $L$ is conservative and lands in orthogonal objects. The unit and counit identities therefore give full faithfulness of restriction and identify the kernel of extension with the localizing subcategory generated by the cone.
+
+The length-zero calculation tests both
+components of the unit. In row zero the map out of the
+constant $Y_0$ summand is $(j,-1)$ as in row one.
+Identifying its cofiber with $X_0$ by $(x,y)\mapsto x+j(y)$,
+the two unit components are $1$ and $j$, respectively.
+All finite filtration inclusions are split on the underlying
+graded modules. We use their colimit, with no convergence
+assumption on a spectral sequence of unbounded complexes.
+In either row the derived kernel is generated by the cone
+because localization at this compact cone has precisely
+the orthogonal objects as its local objects.
+The cones are compact. The mapping complex of a cone to itself is
+\[
+                   B\oplus H\longrightarrow N,\qquad
+                     (b,h)\longmapsto mb-hm .
+\]
+Here the two terms have cohomological degrees zero and one.
+The missing degree $-1$ term is zero since there are no arrows
+from $v$ to $u$. In the second row expand $N$ as
+$C\oplus X\oplus Y\oplus(X\otimes_C Y)$. The first row
+already includes the constant and mixed terms. The quotient of
+this complex under the row inclusion is $Y\oplus X\to Y\oplus X$ by $(1,-1)$, hence acyclic. The comparison is an equivalence on the thick closures by generation. Compact localization and nonconnective additivity \cite{BGT} give a bicartesian square on $K$-theory. The corner inclusions split the two triangular terms as the sums of their corner spectra. The top target splits by augmentation of $D$. Both corner copies of $\K(C)$ enter its constant part. Removing the fiber term leaves the homotopy colimit of
+\[
+           \K(P')\leftarrow\K(C)\xrightarrow{1}\K(C)
+                    \xleftarrow{1}\K(C)\to\K(Q).
+\]
+This is the cellular tree span with its interval subdivided. Its cocone to $\K(A)$ is given by inclusion at both ends with the identity homotopy on the common labels. Hence this term really gives collapse. In the incidence version retain the edge objects before taking the endomorphism ring of their sum. The same strict square then remembers the endpoint transports, including different transports at the ends of a quotient loop. 
+More explicitly the corner functors are induction of
+representables. The two maps from row zero to $D$ on
+these corners are both extension along $C\to D$.
+Their images in the reduced summand vanish with the
+splitting homotopy given by the augmentation. Retaining
+the constant summand in the pushout therefore glues the
+two endpoint maps by the interval above, while the
+induced map on the complementary summand is the restriction
+of $\K(\mu)$.
+\end{proof}
+
+\subsection{The cyclic summands of the source}
+Now assume condition~\ref{cycles}. For \(t=q_0\cdots q_{\ell-1}\) consider the subgroup
+\[
+ L(t)=\bigcup_{m\ge1}C_G(t^m).
+\]
+Common multiples show it is a subgroup. It acts by translations on the axis of \(t\). The fundamental edge is on the axis. A member of the translation kernel lies in \(E\), and \(x t^m=t^m x\) gives a closed path in \eqref{graph} through \((0,x)\), for the fixed alphabet of the \(q_i\). To see this, use the unique corrections in \(E\) at every cut in two equal reduced words. Thus the kernel is finite, and then trivial by torsion-freeness. The translation image is an infinite cyclic subgroup of \(\Z\). If \(g\) commensurates \(\langle t\rangle\), translation lengths force \(g t^m g^{-1}=t^{\pm m}\) for some \(m>0\). The minus sign would give a reflection with \(g^2\) in the translation kernel, which is impossible. As \(L(t)\) is abelian, we have
+\begin{equation}\label{commt}
+       \Comm_G\langle t\rangle=L(t)=C_G(t)=\langle t_0\rangle .
+\end{equation}
+Here \(t_0\) is the primitive generator oriented so that \(t\) is a positive power. Every hyperbolic cyclic group is therefore contained in a unique maximal one. Each such maximal group is self-normalizing and its two generators are not conjugate.
+
+Let \(\mathcal P\) be a set of representatives for the \emph{oriented} primitive hyperbolic conjugacy classes, choosing each in \(P^+\). Put
+\[
+ B_t=R\rt\langle t\rangle_{\ge0},\qquad
+ \Nil_t=\fib\bigl(\K(B_t)\xrightarrow{t=0}\K(R)\bigr).
+\]
+The notation for \(B_t\) means the skew polynomial subring spanned by the nonnegative powers.
+\begin{prop}\label{source}
+Under condition~\ref{cycles}, there is a decomposition
+\begin{equation}\label{srcdecomp}
+ \Sc_G(R)\simeq \Hh^G(T;\K_R)\ \oplus\
+                  \bigoplus_{t\in\mathcal P}\Nil_t .
+\end{equation}
+With \eqref{treesplit} the assembly is the identity on the tree summand and the map from each \(\Nil_t\) to the reduced term of \(D\) is induced by \(B_t\hookrightarrow D\).
+\end{prop}
+\begin{proof}
+Let \(\mathcal F\) consist of the elliptic subgroups and all hyperbolic cyclic subgroups. It contains \(\VC\) by torsion-freeness. Attach the cones on axes by the homotopy pushout
+\[
+ \begin{array}{ccc}
+ \coprod_H G\times_H EH &\longrightarrow&T\\
+ \downarrow&&\downarrow\\
+ \coprod_H G/H&\longrightarrow&X ,
+ \end{array}
+\]
+one \(H\) for each \emph{unoriented} conjugacy class of maximal hyperbolic cyclic groups. This is a model of \(E_{\mathcal F}G\). For the trivial subgroup the left arrow is a homotopy equivalence. For a nontrivial elliptic subgroup the fixed set is its fixed subtree. For a hyperbolic cyclic subgroup it is a single cone point by uniqueness and self-normalization. All other fixed sets are empty. All members of \(\mathcal F\) satisfy \(\mathrm{FJ}_K\), using the vertex hypothesis and inheritance by subgroups for the elliptic groups. The transitivity principle identifies the source with homology of \(X\).
+
+The homology map \(EH\to *\) is the mapping-torus summand in the twisted Bass--Heller--Swan equivalence \cite[Theorem 0.1]{LS}. On the fundamental interval its gluing homotopy is given by the generator, which is the mapping-torus map in that theorem. The other two summands enter by the two skew polynomial inclusions. This gives \eqref{srcdecomp}. Changing an oriented generator by conjugation also conjugates its coefficients, an inner automorphism on \(A\). Each positive inclusion into \(A\) factors through \(D\), with augmentation factoring through \(t=0\). This identifies the entire arrow under \eqref{treesplit}.
+\end{proof}
+\section{Detecting oriented cyclic Nil groups}\label{detect}
+Keep condition~\ref{cycles}. For \(t\in\mathcal P\) write \(t=q_0\cdots q_{\ell-1}\) and use the state representatives
+\[
+ r_i=q_0\cdots q_{i-1},\qquad v_{i,x}=r_i x,\qquad
+                 0\le i<\ell,\quad x\in E .
+\]
+For a finite alphabet \(F\subset P^+\), allow steps of length \(j\ge1\) for a label \(g\in F\cap P^j\). From \(v=v_{i,x}\) to \(w=v_{i',y}\) the condition is
+\begin{equation}\label{longstep}
+ vg=t^b w,\qquad i'=(i+j)\bmod\ell,\qquad b=\lfloor(i+j)/\ell\rfloor.
+\end{equation}
+This agrees with \eqref{graph} in length one. For any chosen factorization into positive labels a transition has unique intermediate states: expand \(r_i^{-1}t^b r_{i'}\) as the \(j\) successive period blocks beginning at phase \(i\), and use the edge corrections at the chosen cuts in the two normal forms. Replacing the finitely many long labels by their blocks in \(P\) shows that the vertices on closed paths are still finite.
+
+Let \(D_F\subset D\) be generated just by \(R\) and the positive labels \(F\). For a strongly connected component \(W\) containing a positive-length closed path define
+\begin{equation}\label{rhodef}
+ \rho_W:D_F\to M_W(B_t),\qquad
+ (\rho_W(a g))_{v,w}=
+ \begin{cases}v a g w^{-1}&\text{if \eqref{longstep} holds},\\
+ 0&\text{otherwise}.\end{cases}
+\end{equation}
+Here \(a\in R\), \(g\) is a product of letters of \(F\), and the empty product acts diagonally by \(v a v^{-1}\). Each nonzero entry lies in \(B_t\) since \(b\ge0\). The definition depends on the group element, not on a factorization. It is a unital ring map: for a product \(gg'\) with both endpoints in \(W\), the unique intermediate state belongs to \(W\) because the path can return. Multiplication of the two matrix entries inserts and cancels \(w^{-1}w\) at this state. The skew coefficient action is therefore included in the formula.
+
+Let \(L\in\GL_k(D)\) have constant part \(1\). Choose \(F\) containing the labels of \(L-1\). Its inverse lies over \(D_F\) by comparing homogeneous pieces of the geometric series with the actual finite inverse. Put
+\begin{equation}\label{thetadef}
+ \Theta_t(L)=\sum_{W}[\rho_W(L)]\ \in\ \pi_1\Nil_t,
+\end{equation}
+using the finite collection of cyclic strongly connected components and the usual matrix identifications. At \(t=0\) all surviving nonempty paths increase the phase strictly, so the class goes to zero. This indeed describes an element of the fiber because evaluation splits. Enlarging \(F\) preserves every old component inside a new one. On each new component, retaining only old edges and ordering its old strongly connected components makes the matrix block triangular. Its diagonal blocks are the old cyclic blocks and identity matrices. An old path with endpoints in the new component stays there. Thus \eqref{thetadef} is independent of enlargement, additive under multiplication by using a common \(F\), and stable under adding identity blocks.
+
+\begin{lem}\label{change}
+There is a homomorphism
+\[
+ \theta_t:\ker(K_1(D)\to K_1(C))\ \longrightarrow\ \pi_1\Nil_t
+\]
+given by \eqref{thetadef} on matrices with constant part \(1\).
+\end{lem}
+\begin{proof}
+It remains to control change of basis over \(C\). Let \(X\) be a rectangular matrix over \(I\) and \(Y\) a matrix of opposite size over \(C\). Whenever \(1-XY\) is invertible, so is \(1-YX\), and
+\begin{equation}\label{abtheta}
+ \Theta_t(1-XY)=\Theta_t(1-YX).
+\end{equation}
+To prove it, use two layers of the state graph. From the first to the second use the positive support \(F_X\). From the second to the first use only \(e\in F_Y\subset E\), taking \((i,x)\) to \((i,xe)\). Two steps on either layer correspond exactly to the product alphabets \(F_X F_Y\) and \(F_Y F_X\), respectively. Retain all these products even if a coefficient cancels. The intermediate state is unique for each given pair, by the zero-length edge rule. Thus cyclic components in the two-layer graph are finite, and each gives one cyclic component on each layer after grouping pairs. This correspondence is bijective since paths between vertices of one layer have even length.
+
+Compress \(X,Y\) on such a component by the formula of \eqref{rhodef}, using the zero-length rule for \(Y\), to rectangular matrices \(X',Y'\). Entries of \(Y'\) belong to \(R\). The old two-step compressions are \(1-X'Y'\) and \(1-Y'X'\) by uniqueness and the return path. Their \(K_1\) classes agree by eliminating either off-diagonal block of \(\left(\begin{smallmatrix}1&X'\\Y'&1\end{smallmatrix}\right)\) using elementary operations. Empty support gives zero on both sides. This proves \eqref{abtheta} without allowing arbitrary chains of zero-length letters.
+
+For \(B\in\GL_k(C)\) use \(X=(1-L)B^{-1}\), \(Y=B\) to get invariance under \(L\mapsto BLB^{-1}\). The split epimorphism \(\GL(D)\to\GL(C)\) now gives a homomorphism on the entire stable group by \(L\mapsto\Theta_t(L L_0^{-1})\), where \(L_0\) denotes the constant matrix. It factors through the abelianization \(K_1(D)\) and vanishes on constants, proving the lemma.
+\end{proof}
+
+\begin{prop}\label{inj1}
+Under condition~\ref{cycles}, \eqref{asm} is injective in degree one for all \(R\) with \(G\)-action.
+\end{prop}
+\begin{proof}
+Write \(\iota_s:\pi_1\Nil_s\to\ker(K_1(D)\to K_1(C))\) for the inclusion-induced map for \(s\in\mathcal P\). We claim
+\begin{equation}\label{delta}
+                   \theta_t\iota_s=\delta_{t,s}\,\id
+\end{equation}
+with zero understood between distinct groups. Represent a class by a matrix with constant part \(1\) over \(B_s\). A closed path on its nonconstant support implies \(v s^k v^{-1}=t^j\) with \(k,j>0\). Equation~\eqref{commt} and the choices of oriented representatives imply \(s=t\). Then \(k=j\) by translation length and \(v\in\langle t\rangle\) by \eqref{commt}. The only state of this form is \(v_{0,1}\): the edge \(r_i E\) is at distance \(2i\) along the axis from the fundamental edge, whereas \(t^a E\) is at signed distance \(2a\ell\). All positive powers return to \(v_{0,1}\), with coefficients unchanged. This proves \eqref{delta}. Use \eqref{srcdecomp} and \eqref{treesplit} to project a kernel element onto every cyclic summand, then onto the tree. This proves the assertion, without requiring the family of all detectors to take values in a direct sum.
+\end{proof}
+\section{Finite words and exact preservation of nilpotence}\label{words}
+We now work toward surjectivity. No periodic-axis hypothesis is used in Sections~\ref{words}--\ref{nilwin}. We first record the elementary linearization needed for the reduced term of \eqref{treesplit}.
+
+\begin{lem}\label{lin}
+Each class in \(\ker(K_1(D)\to K_1(C))\) is represented stably by \(1-Q\), where \(Q\) is homogeneous of length one and \(Q^d=0\) for some \(d\ge1\).
+\end{lem}
+\begin{proof}
+Divide the initial matrix by its invertible constant part, which represents zero in the given class after extension to \(D\). In a matrix \(L_0-XY\), where \(XY\) is a single entry monomial split into two positive factors, replace it by \(\left(\begin{smallmatrix} L_0 & X\\Y&1\end{smallmatrix}\right)\). This is stable elementary equivalence and preserves constant part \(1\). Using the products in \eqref{dpos}, the sum over all positive monomials of their lengths minus one decreases at each split. Thus the result is \(1-Q\) with \(Q\) of length one. Comparing lengths in the inverse shows that its degree \(k\) term must be \(Q^k\). The inverse is finite, so \(Q\) is nilpotent.
+\end{proof}
+
+Let \(Q=\sum_{f\in F}Q_f\), where \(F\subset P\) is finite and \(Q_f\) is an \(m\)-by-\(m\) matrix over \(Rf\). We may suppose \(F\ne\varnothing\). For \(w=f_1\cdots f_k\) as a word, put \(Q_w=Q_{f_1}\cdots Q_{f_k}\). Nilpotence is the family of equalities
+\begin{equation}\label{bylabel}
+       \sum_{\substack{w\in F^{\times d}\\ \bar w=h}}Q_w=0
+                         \qquad (h\in G).
+\end{equation}
+These are matrix identities in one group summand at a time. Distinct words with product \(h\) may be needed in the same sum.
+
+Choose a finite symmetric set \(B\subset E\) containing \(1\) and all
+\begin{equation}\label{Bset}
+ \overline{\trunc_j(w)}^{-1}\overline{\trunc_j(w')}\qquad
+ \bigl(w,w'\in F^{\times d},\quad \bar w=\bar w',\quad 0\le j\le d\bigr).
+\end{equation}
+All these offsets belong to \(E\) by uniqueness of the cut edges in two equal reduced words. For \(k\ge0\), define \(U_k\) to be the finite set of components of the graph on \(F^{\times k}\) using \eqref{adj} with both initial positions fixed to \(1\). Denote a component by \([w]_k\). Thus \(U_0\) is a singleton. There are maps
+\[\begin{aligned}
+ \pi&:U_k\to U_{k-1},\quad [w]_k\mapsto[\trunc_{k-1}(w)]_{k-1},\\
+ I_f&:U_{k-1}\to U_k,\quad [z]_{k-1}\mapsto[fz]_k .
+\end{aligned}\]
+Indeed deletion of the last letter restricts the offset tests, and prepending a common letter leaves the old offsets unchanged. Both operations preserve chains, and \(\pi I_f=I_f\pi\) when both sides are defined.
+
+For \(k\ge1\) form a block matrix over \(D\) indexed by \(U_k\), and set \(Q^{[0]}=Q\):
+\begin{equation}\label{wordmat}
+            Q^{[k]}_{u v}=\sum_{f:\,u=I_f\pi v} Q_f .
+\end{equation}
+We use row-to-column order for matrix products, so a path \(u\to v\) reads the first letter of \(u\) and continues along \(v\).
+
+\begin{prop}\label{nilpres}
+For every \(k\ge 0\),
+\begin{equation}\label{same}
+               (Q^{[k]})^d=0,\qquad
+           [1-Q^{[k]}]=[1-Q]\quad\text{in }K_1(D).
+\end{equation}
+In particular the nilpotence bound does not grow with \(k\).
+\end{prop}
+\begin{proof}
+For fixed final state \(v\) and specified sequence \(w\) of \(j\) letters there is a unique sequence of preceding states, obtained backwards by \(I_f\pi\). Thus, taking any representative \(z\) of \(v\), one has
+\begin{equation}\label{walks}
+    \bigl((Q^{[k]})^j\bigr)_{u v}=
+       \sum_{\substack{w\in F^{\times j}\\
+          [\trunc_k(wz)]_k=u}}Q_w .
+\end{equation}
+The expression is independent of \(z\) by the well-defined operations above. For \(j=d\), if \(\bar w=\bar w'\), the prefixes of \(wz,w'z\) up to length \(d\) differ by offsets in \eqref{Bset}. At all later lengths the products coincide. Hence their length \(k\) prefixes are adjacent or equal, for \emph{every} \(k\). The condition in \eqref{walks} therefore takes either the whole sum in \eqref{bylabel} for a given \(h\), or none of it. This proves the first equality in \eqref{same}.
+
+For the second equality define blocks with \(u,v\in U_k,\ z\in U_{k-1}\) by
+\[
+ X_{u z}=\sum_{f:\,u=I_f z}Q_f,\qquad
+ Y_{z v}=\begin{cases}1_m&z=\pi v,\\0&\text{otherwise}.\end{cases}
+\]
+Then \(XY=Q^{[k]}\) and \(YX=Q^{[k-1]}\). In the second identity each fixed \(f\) and \(z'\in U_{k-1}\) determines exactly one index \(v=I_f z'\) to be tested against \(\pi v=z\). For \(k=1\) every \(f\) contributes once. For \(k>1\) the test is \(I_f\pi z'=z\). Schur elimination gives \([1-XY]=[1-YX]\), so induction proves the result.
+\end{proof}
+\begin{rem}[Why taking all words separately fails]\label{failure}
+Take \(x,y\in P\), \(1\ne e\in E\), with \(x,xe,y,e^{-1}y\) distinct. Over \(\Z G\), put
+\[
+       Q=\begin{pmatrix}
+          0&x&xe\\
+          y&0&0\\
+          -e^{-1}y&0&0
+       \end{pmatrix}.
+\]
+The product of the upper right row with the lower left column is \(xy-(xe)(e^{-1}y)=0\), so \(Q^3=0\). Replacing the four labels immediately by independent free generators loses this cancellation, and all even powers have a nonzero top left entry. Likewise, if a length-three word is its own state, the two paths beginning with \(xy\) and \((xe)(e^{-1}y)\) can have different initial states. Formula~\eqref{Bset} puts these paths back in the same test when they are continued with the same last letter.
+\end{rem}
+
+\section{Lifting a nilpotent matrix to a free group}\label{nilwin}
+Assume condition~\ref{component}. Use the same \(F,B,d\) as in Section~\ref{words}. Take \(N\) and an equivariant component choice \(c\) as in \eqref{selector}. Such a choice exists for any amalgam satisfying the condition, whether or not its components are finite. Fix \(k\ge N+d\).
+
+\begin{lem}\label{profiles}
+There are elements \(c_j(u)\in G\), for \(u\in U_k\) and \(0\le j\le d\), such that for every transition \(u=I_f\pi v\),
+\begin{equation}\label{align}
+                         c_j(u)=f c_{j-1}(v) \qquad(1\le j\le d).
+\end{equation}
+\end{lem}
+\begin{proof}
+For a word \(z=(f_1,\ldots,f_k)\) representing \(u\), put
+\[
+ c_j(u)=c\bigl(f_1\cdots f_j,(f_{j+1},\ldots,f_{j+N})\bigr).
+\]
+Restricting adjacent based paths to the interval of cuts \([j,j+N]\) produces adjacent \emph{unbased} paths: all their absolute positions are the original ones. Hence the value is unchanged along a chain. For \(u=I_f\pi v\), take a representative of \(v\), prepend \(f\), and discard its last letter. For \(j\ge1\) the indicated interval is the left translate by \(f\) of the interval beginning at \(j-1\) for \(v\). Equivariance proves \eqref{align}.
+\end{proof}
+\begin{prop}\label{surj1}
+Under condition~\ref{component} every relative matrix class of Lemma~\ref{lin}, mapped to \(K_1(A)\), comes from \(K_1(R\rt\Gamma)\) under some homomorphism from a finitely generated free group \(\Gamma\to G\). Consequently \eqref{asm} is surjective in degree one for all \(G\)-rings \(R\).
+\end{prop}
+\begin{proof}
+Conjugate \(Q^{[k]}\) over \(A\) by the diagonal matrix \(S\) with blocks \(c_0(u)1_m\), writing \(Q'=S^{-1}Q^{[k]}S\). Define
+\[
+                a_j(u)=c_{j-1}(u)^{-1}c_j(u)\quad (1\le j\le d).
+\]
+For each transition \(u=I_f\pi v\), \eqref{align} gives
+\begin{equation}\label{profile}
+ c_0(u)^{-1} f c_0(v)=a_1(u),\qquad
+ a_j(v)=a_{j+1}(u)\quad(1\le j<d).
+\end{equation}
+Thus every nonzero entry of block row \(u\) of \(Q'\) has its label in the \emph{single} summand \(R a_1(u)\). Furthermore along every path of length \(d\) with initial state \(u\), its entire sequence of new labels is forced to be \(a_1(u),\ldots,a_d(u)\).
+
+Let \(\Gamma\) be free on symbols \(\widehat a\), one for each distinct value in the finite collection of all \(a_j(u)\). Use \(p:\Gamma\to G\) sending \(\widehat a\) to \(a\) and the \(R\)-action through \(p\). Replace each entry \(r a_1(u)\) in block row \(u\) by \(r\widehat{a_1(u)}\), obtaining \(\widehat Q\) over \(R\rt\Gamma\). By \eqref{profile}, for each \(u,v\) all entries of the block \((\widehat Q^d)_{uv}\) are supported in
+\[
+              R\,\widehat{a_1(u)}\cdots\widehat{a_d(u)} .
+\]
+The ring map induced by \(p\) is injective on this one additive summand. Its image on the block is zero since \((Q')^d=0\) by Proposition~\ref{nilpres}. Thus \(\widehat Q^d=0\). This argument never commutes a coefficient past a group element without applying the action.
+
+It follows that \(1-\widehat Q\) is invertible and
+\[
+ p_*[1-\widehat Q]=[1-Q']=[1-Q^{[k]}]=[1-Q]\quad\text{in }K_1(A).
+\]
+The group \(\Gamma\) satisfies \(\mathrm{FJ}_K\) by the hyperbolic case, so naturality of assembly puts this class in the image of \eqref{asm}. Finally the tree term of \eqref{treesplit} lies in the same image, as \(T\) is the classifying space of the elliptic family and the vertex groups satisfy \(\mathrm{FJ}_K\). More explicitly, \(E_{\VC}G\times T\to T\) induces an equivalence on equivariant homology by the stabilizer condition, and the other projection maps to \(E_{\VC}G\). This proves the proposition.
+\end{proof}
+
+\lead{The two uses of the finite graph}
+The based components \(U_k\) retain all cancellations in \eqref{bylabel} and make rectangular factorization possible. The unbased components of length \(N\) allow the choice in Lemma~\ref{profiles}. Choosing a representative separately for each based state would not give \eqref{align}. All constructions use actual finite matrices; no conclusion relies on passage from a completion or from a sequence of polynomial truncations.
+\section{From rings to categorical coefficients and back}\label{rings}
+We give the coefficient details for Theorem~\ref{lowth}. They are independent of the tree. We suppress \(G\) in \(\Sc,\Bc,\Oc\) when it is fixed.
+
+\begin{lem}\label{ringcat}
+In any specified degree, injectivity, surjectivity or bijectivity of \eqref{asm} for all unital \(G\)-rings implies the corresponding assertion for all small additive \(G\)-categories.
+\end{lem}
+\begin{proof}
+For such a category \(\A\) form the finite-support matrix ring and its unitalization
+\[
+ B_0=\bigoplus_{x,y\in\operatorname{ob}\A}\Hom_\A(x,y),\qquad
+ R=\Z\ltimes B_0 .
+\]
+Multiply by composition, use zero for incompatible pairs, and let \(G\) act on both objects and morphisms. The augmentation \(R\to\Z\) has an equivariant section. We claim that, naturally on the orbit diagram,
+\begin{equation}\label{corner}
+ \K(\A\rt H)\simeq\fib\bigl(\K(R\rt H)\to\K(\Z H)\bigr).
+\end{equation}
+For the map, take the object corners \(e_x\) at every point of the transport category. The \(g\)-labelled corner \(e_y Rg e_x\) is \(\Hom_\A(gx,y)g\). These corners are killed in the quotient and are preserved under relabelling the base \(G\)-set. Thus the map into the fiber is defined before choosing orbit representatives.
+
+For the equivalence fix \(H\), and put \(A=R\rt H\), \(I=B_0\rt H\). The finite sums \(e_F=\sum_{x\in F}e_x\) give local units in \(I\), since any finite list of labelled entries involves only finitely many source and target objects and their required translates. Thus \(I\) is a filtered union of the projectives \(e_F A\) on the right and \(A e_F\) on the left. It is flat on both sides, and \(I^2=I\). In particular \((A/I)\ot_A^{\mathbf L}(A/I)\simeq A/I\), so restriction of derived modules from \(A/I\) is fully faithful. The kernel of extension of scalars is generated as a localizing subcategory by the compact \(e_x A\). Indeed any object \(M\) of the kernel satisfies \(M\simeq M\ot_A^{\mathbf L}I\), and \(I\) belongs to the localizing subcategory generated by these projectives. Here one can resolve $M$ by free modules before tensoring with $I$. The converse is immediate. Localization on compact objects up to idempotent completion gives \eqref{corner}, since the indicated projectives have the stated corner morphisms. The split augmentation identifies \eqref{asm} for \(\A\) with a direct summand of the assembly for \(R\). This proves the claim for all three properties.
+\end{proof}
+
+For the other direction we will use arbitrary unital \(G\)-graded rings \(R=\bigoplus_{g\in G}R_g\), with \(1\in R_1\), no strong grading required. For a left \(G\)-set \(X\) write \(R\#X\) for the additive category generated by \(x\in X\), with \(R_g\) a summand of the morphisms from \(x\) to \(gx\). Composition is ring multiplication. Define \(\A_R=R\#G\), with \(G\) acting on objects by right multiplication by the inverse. Its transport category on \(X\) identifies up to equivalence with \(R\#X\): send \((y,x)\) to \(yx\). For a summand of degree \(g\) from \(yx\) to \(y'x'\), the required outer label is uniquely \((y')^{-1}gy\). In particular \(\Bc(\A_R)\simeq\K(R)\). Write \(\Sc(R),\Oc(R)\) hereafter for these graded-ring functors, distinguishing a grading from an action on a ring.
+
+\begin{lem}\label{enough}
+For fixed \(G\), it suffices to prove any of the three assembly properties in a given degree on all \(\A_R\).
+\end{lem}
+\begin{proof}
+For a finite list of objects of \(\A\) with sum \(W\), put
+\[
+ R_g=\Hom_\A(gW,W),\qquad r_h r_g=r_h\circ h(r_g).
+\]
+This is the graded endomorphism ring in the crossed category. Send \(y\in\A_R\) to \(y^{-1}W\) and \(r_g:y\to gy\) to \((gy)^{-1}(r_g)\). This functor is equivariant and fully faithful, and after sums and summands generates the full subcategory spanned by the translates of the list. The same assertion after idempotent completion holds on each transport category, since fullness is checked label by label and the retracts are already present after completion before taking transport. Take the filtered union over the finite lists. Nonconnective \(K\)-theory commutes with filtered colimits and is unchanged by idempotent completion \cite[Theorem 1.3]{LS}, and the assembly source commutes with filtered colimits as well. The asserted properties of abelian groups pass through these colimits.
+\end{proof}
+\section{An acyclic cover and excision for the obstruction}\label{acyc}
+In this section \(G\) is any discrete group and we work with graded rings. We first note a change-of-grading observation. If an \(L\)-grading is coarsened along \(p:L\to G\), the category on \(X\) for the coarse grading equals the category on the restricted \(L\)-set \(p^*X\) for the fine grading, by partitioning its morphisms by their fine labels. The same comparison holds on equivariant homology by cellular extension, since a restricted orbit is a disjoint union of orbits. Hence if \(L\) satisfies \(\mathrm{FJ}_K\), this coarsened ring has zero obstruction. Indeed \(p^*E_{\VC}G\) is a model for the family of subgroups with virtually cyclic image. This family contains \(\VC(L)\), and the transitivity principle applies since all subgroups of \(L\) satisfy \(\mathrm{FJ}_K\). In particular \(\Oc(\Z)=0\) for integers in degree \(1_G\).
+
+\begin{lem}\label{acyclem}
+There is an epimorphism \(\ell:L\to G\) with integrally acyclic kernel \(N\) such that \(L\) satisfies \(\mathrm{FJ}_K\). Every virtually cyclic subgroup of \(G\) admits a section into \(L\) over its inclusion in \(G\).
+\end{lem}
+\begin{proof}
+The family-split cover theorem in \cite{VCcover} states a stronger
+version with additional kernel and transporter properties. For our
+application we need neither compact generation for the kernel of
+extension of scalars along the cover nor compatible choices across
+orbits. We give the construction to make the hypotheses explicit.
+
+Use the equivariant construction of Leary \cite[Theorems A, 8.3 and the proof of 10.1]{Leary}. We give the details relevant to the group hypotheses. Take \(X\) to be the barycentric subdivision of the full simplex on the left \(G\)-set \(G\). Its simplex stabilizers are finite and fix their simplices pointwise. For a finite subgroup \(H\) the fixed poset of nonempty finite \(H\)-invariant sets is filtered under union, hence \(X^H\) is contractible. Thus \(X\) models \(E_{\Fin}G\).
+
+The cubical complex \(Y=T_X\) is aspherical and acyclic. The action on \(X\) induces one on \(Y\) by functoriality. Take \(L\) to be the group of pairs \((g,\widetilde g)\) with \(\widetilde g\) a lift of \(g\) to the universal cover of \(Y\). Projection onto \(G\) is onto, with deck group \(N=\pi_1Y\) as kernel. In particular \(N\) is integrally acyclic. The group \(L\) is a directed union of subgroups of finite-dimensional \(\mathrm{CAT}(0)\) groups, as in \cite[proof of Theorem 10.1]{Leary}.
+
+For possibly infinite dimension one can check asphericity
+directly. A sphere in the CW realization has compact image
+in a finite subcomplex. By the union assertion of Theorem A
+this subcomplex lies in some $T_{X_1}$ for $X_1$ finite,
+which may be enlarged to be connected. This finite locally
+$\mathrm{CAT}(0)$ complex is aspherical. This proves the
+claim for spheres of all dimensions at least two.
+Here is an explicit finiteness check. Fix a finite generating list of a subgroup \(L_0\subset L\) and let \(G_0\) be its image. Join a chosen lift of a base vertex to its translates by this list using finite paths. The projected paths lie in some \(T_{X_0}\) for finite \(X_0\subset X\), by the union property in Theorem A. Enlarge \(X_0\) to be connected and contain a vertex \(v\) for which the basepoint belongs to \(T_{\{v\}}\), together with its translates by the image generators. We choose the basepoint in such a \(T_{\{v\}}\) at the outset. Now \(X'=\bigcup_{g\in G_0}gX_0\) is connected, with finite simplex stabilizers and finitely many simplex orbits. The inclusion \(T_{X'}\to Y\) is injective on fundamental groups by Theorem A. The relevant component of its lifted subspace is its universal cover, preserved by \(L_0\) by construction of the paths. The full lift group over \(G_0\) acts properly and cocompactly on this finite-dimensional \(\mathrm{CAT}(0)\) cubical complex: \(T_{X'}\) is a union of translates of a finite subcomplex and the equivariant map to \(X'\) gives finite point stabilizers. Local finiteness follows from finitely many cube orbits and finite vertex stabilizers. This proves the finiteness check. The \(\mathrm{CAT}(0)\) theorem, inheritance by subgroups and directed unions now give \(\mathrm{FJ}_K\) for \(L\).
+
+Finally any \(V\in\VC(G)\) acts without inversions on a tree with finite stabilizers. Use a point for finite \(V\), and a subdivided line via the infinite cyclic or infinite dihedral quotient by the maximal finite normal subgroup otherwise. For finite \(H\), the subcomplex \(T_{X^H}\) is nonempty, path connected and fixed pointwise by \(H\), by functoriality and Theorem A. These subcomplexes are nested in the needed direction for inclusions of stabilizers. On vertex representatives choose points in these subcomplexes and on edge representatives join them in the corresponding edge subcomplexes. This gives a \(V\)-equivariant map of the tree to \(Y\). Lift the map of the simply connected tree to the universal cover. For \(v\in V\) there is a unique lift of its action which agrees on the image of one basepoint with the translated lifted map. Uniqueness of lifts gives agreement on the entire tree and then the group law. This is the required section.
+\end{proof}
+
+Fix this cover once. For a \(G\)-graded ring \(R\) define
+\[
+ R^\ell=\bigoplus_{h\in L}R_{\ell(h)}[h],\qquad
+ I(R)=\ker(R^\ell\to R),\qquad D_\ell(R)=\Z\ltimes I(R)
+\]
+using the product \(r[h]s[k]=rs[hk]\), and the map summing the copies. Use the coarsened \(G\)-grading. By change of grading, \(\Oc(R^\ell)=0\).
+
+\begin{lem}\label{oneex}
+For every \(G\)-set \(X\) the following square becomes cartesian after applying nonconnective \(K\)-theory:
+\begin{equation}\label{onepull}
+ \begin{array}{ccc}
+ D_\ell(R)\#X&\longrightarrow&R^\ell\#X\\
+ \downarrow&&\downarrow\\
+ \Z\#X&\longrightarrow&R\#X .
+ \end{array}
+\end{equation}
+\end{lem}
+\begin{proof}
+Restrict to a nonempty finite list of objects and take endomorphism rings of its sum in each corner. This gives a pullback of unital rings, with vertical surjections and the same kernel ideal \(I\). Write \(A\to B\) for the right vertical map. There is a ring homomorphism \(\Z N\to A\) by the diagonal unit labels. We have
+\begin{equation}\label{aq}
+                         B\ot_A^{\mathbf L}B\simeq B.
+\end{equation}
+Indeed take a free bar resolution \(P_\bullet\to\Z\) over the right group ring \(\Z N\). Then \(P_\bullet\ot_{\Z N} A\to B\) is a free right \(A\)-resolution. For each pair of objects and allowed label \(g\), \(N\) acts freely transitively on its lifts, so the corresponding left module is \(\Z N\ot_\Z R_g\). The augmented bar resolution is split over \(\Z\); no flatness of \(R_g\) is needed. Tensoring further over \(A\) with \(B\) computes group homology of \(N\) with constant coefficients \(B\). Integral acyclicity and the universal coefficient theorem give \eqref{aq}, with multiplication the degree-zero identification.
+
+In particular the asserted resolution uses freeness of the
+terms of $P_\bullet$ as right $\Z N$-modules. For exactness
+each label summand is tested by the complex
+$P_\bullet\otimes_\Z R_g$ with its augmentation.
+The splitting over $\Z$ is needed only on that complex.
+The summands are indexed by labels between the given
+source and target list entries, including their multiplicities.
+It follows that \(I/I^2=\Tor_1^A(B,B)=0\), whence \(I^r=I\) for \(r\ge1\). Apply Morrow's pro Tor criterion \cite[Theorem 0.2]{Morrow} to \(I\subset A\). By \eqref{aq} the systems of higher Tor groups for \(A/I^r\) vanish. Since the ideal systems are constant, the criterion gives the ordinary vanishing
+\[
+                         \Tor^{\Z\ltimes I}_j(\Z,\Z)=0\quad(j>0).
+\]
+Consequently \(I\) is excisive in \(K\)-theory by \cite[Theorem 2.13]{Pull}. This proves the assertion for every finite list. Taking the filtered colimit of the corresponding full additive subcategories and allowing the empty category proves \eqref{onepull}. Naturality in \(X\) belongs to the original square. Lists only test that it is cartesian.
+\end{proof}
+
+\begin{prop}\label{telescope}
+For \(R_0=R\), \(R_{j+1}=D_\ell(R_j)\) there is a natural equivalence
+\begin{equation}\label{telesc}
+             \Oc(R)\simeq\hocol_{j\ge0}\Sigma^j\K(R_j).
+\end{equation}
+The obstruction takes every graded Milnor square of unital rings to a cartesian square of spectra.
+\end{prop}
+\begin{proof}
+Applying \eqref{onepull} orbitwise and taking the colimit over virtually cyclic orbits, evaluating at a point, or taking the cofiber between these constructions preserves cartesian squares of spectra. For \(Z=\Sc,\Bc,\Oc\), we obtain
+\[
+ \fib\bigl(Z(D_\ell R)\to Z(\Z)\bigr)\to Z(R^\ell)\to Z(R).
+\]
+Use the connecting map followed by the suspended fiber inclusion as structure map \(Z(R)\to\Sigma Z(D_\ell R)\). For \(\Oc\) it is an equivalence, as \(\Oc(\Z)=\Oc(R^\ell)=0\).
+
+For every \(X=G/H\), \(H\in\VC\), the right vertical functor of \eqref{onepull} has a section. Choose representatives \(r_x\) and lifts \(\widetilde r_x\) and a section \(\sigma:H\to L\) as in Lemma~\ref{acyclem}. Lift the label \(g:x\to y\) to
+\[
+             \widetilde r_y\,\sigma(r_y^{-1}g r_x)\,\widetilde r_x^{-1}.
+\]
+The rule preserves composition and identities, hence the orbitwise connecting map is null. Sections need not be chosen compatibly across different orbits. Take the colimit in the iteration variable first, when each orbit gives zero, and then in the orbit variable. Thus the telescope on the source is zero. Taking the three telescopes proves \eqref{telesc} via the two natural maps from \(\Oc(R)\) and from the target telescope to the obstruction telescope.
+
+The functor \(D_\ell\) preserves graded pullbacks and graded surjections. Indeed choose a lift of each \(g\) as basepoint. In degree \(g\) the kernel \(I(R)\) is additively a direct sum of copies of \(R_g\) indexed by the other lifts, the base coordinate being minus the sum. These additive operations preserve finite pullbacks and surjections. Adjoining the same unit summand at all four corners also preserves pullbacks.
+
+Now for a discrete Milnor square, meaning a pullback with at least one map onto the common target surjective, the total fiber of its \(K\)-theory square is in \(\Sp_{\ge1}\) by \cite[Definition 2.1, Theorem 2.8 and Example 2.9(i)]{Pull}. Apply this bound to each iterated square. After the \(j\)-fold suspension in \eqref{telesc} the total fibers are in \(\Sp_{\ge j+1}\). Filtered colimits commute with total fibers and their homotopy groups, proving the assertion.
+
+Thus the two excision arguments have different outputs.
+The acyclic kernel gives excision already before iterating.
+For a general Milnor square it is the increasing connectivity
+of the suspended total fibers that is used. In particular the
+argument does not infer generation by perfect objects from a
+homological epimorphism. That implication would require additional
+hypotheses, as the example in \cite[Section 2]{VCcover} illustrates.
+The compact generator in Section~\ref{models} came from the explicit
+orthogonality computation there.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{lowth}, surjectivity]
+Write \(c_R:\K(R)\to\Oc(R)\) for the target-to-cofiber map. Lemma~\ref{ringcat} gives surjectivity in degree \(q\) for every small additive coefficient category. For a graded \(R\) and \(i<q\), adjoin \(q-i\) central Laurent variables of group degree \(1_G\). By natural Bass--Heller--Swan splitting on every transport category, compatible with the target, the degree \(i\) assembly is a direct summand of the degree \(q\) assembly for these new coefficients. In particular, for all graded \(R\),
+\[
+  (\pi_i c_R): K_i(R)\longrightarrow \pi_i\Oc(R)
+        \quad\text{vanishes for every }i\le q .
+\]
+Fix any \(n\). Under \eqref{telesc}, the contribution of the \(j\)-th term to \(\pi_n\Oc(R)\) is the composite
+\begin{equation}\label{tail}
+ K_{n-j}(R_j)\ \xrightarrow{\ \pi_{n-j}c_{R_j}\ }\ 
+ \pi_{n-j}\Oc(R_j)\ \xrightarrow{\ \cong\ }\ \pi_n\Oc(R).
+\end{equation}
+Indeed the equivalence in \eqref{telesc} was constructed from the map of telescopes induced by the cofiber maps \(c_{R_j}\); the last arrow in \eqref{tail} is the inverse of the iterated obstruction transition. For \(j\ge\max(0,n-q)\) the first arrow is zero. Every class can be represented arbitrarily far out in the telescope. Thus \(\pi_n\Oc(R)=0\) in every degree. Apply Lemma~\ref{enough}. The converse is immediate.
+\end{proof}
+
+\section{The shift and the conclusions}\label{shiftt}
+For a unital graded \(R\), write \(R^+=\Z\ltimes R\cong\Z\times R\), with augmentation the first projection. Choose an augmented graded surjection from a free associative ring
+\[
+             F=\Z\langle X\rangle\twoheadrightarrow R^+,\quad
+         I=\ker(F\to R^+),\quad P(R)=\Z\ltimes I=F\times_{R^+}\Z .
+\]
+Use enough homogeneous letters to cover \(R\), sending each into the augmentation ideal. We have
+\begin{equation}\label{free}
+               \Oc(F)=0,\qquad \K(F)\xrightarrow{\aug}\K(\Z)
+                   \text{ is an equivalence}.
+\end{equation}
+For the first assertion refine the grading to the free group on \(X\), assigning the corresponding free generator to each letter, and coarsen along the map determined by the original degrees. Free groups satisfy \(\mathrm{FJ}_K\), by continuity in the infinite rank case. For the second assertion use the tensor algebra computation in \cite[Theorem 3.16, Corollary 4.2 and Section 5.1]{KK} for finite \(X\). Here the tensor bimodule is finite free over \(\Z\). The associated finite direct sum functor and its dual are \(t\)-exact on \(\operatorname{Perf}(\Z)\) with its bounded standard \(t\)-structure and Noetherian heart. The Nil correction therefore vanishes. Then use filtered colimits.
+
+As above, let \(c_R:\K(R)\to\Oc(R)\) be the target-to-cofiber map. Proposition~\ref{telescope} and \eqref{free} give a commutative comparison
+\begin{equation}\label{compare}
+ \begin{array}{ccc}
+ \fib(\K(P(R))\to\K(\Z))&\longrightarrow&
+        \fib(\K(F)\to\K(R^+))\simeq\Omega\K(R)\\
+ \downarrow&&\downarrow\ \Omega c_R\\
+ \Oc(P(R))&\xrightarrow{\quad\simeq\quad}&
+       \fib(\Oc(F)\to\Oc(R^+))\simeq\Omega\Oc(R).
+ \end{array}
+\end{equation}
+For both identifications on the right, first pass to augmentation fibers over the new \(\Z\), then use \eqref{free}. On the left the augmentation splits and \(\Oc(\Z)=0\). The top horizontal arrow is not being asserted to be an equivalence.
+
+\begin{proof}[Completion of Theorem~\ref{lowth}, injectivity]
+Let \(\kappa_i(R)=\ker(\pi_i a)\). The long exact sequence identifies it with \(\coker(\pi_{i+1}c_R)\). Under \(\pi_i\Oc(P(R))\cong\pi_{i+1}\Oc(R)\), the image of \(\pi_i c_{P(R)}\) is contained in that of \(\pi_{i+1} c_R\) by \eqref{compare} and the split augmentation. Thus there is a surjection
+\[
+                     \kappa_{i-1}(P(R))\twoheadrightarrow\kappa_i(R).
+\]
+Iterate for \(i>q\), using the degree \(q\) hypothesis on all graded rings by Lemma~\ref{ringcat}. For \(i<q\) use the Laurent-variable argument in the proof of the surjectivity implication, and apply Lemma~\ref{enough}. The converse is immediate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{abstract}]
+Propositions~\ref{inj1} and~\ref{surj1} give the two degree-one assertions with actions on rings, using the two hypotheses separately. Lemma~\ref{ringcat} handles categorical coefficients and Theorem~\ref{lowth} yields the asserted all-degree conclusions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{mainh}]
+The decomposition \eqref{inn}, the vertex calculation in Section~\ref{half}, Proposition~\ref{per} and Proposition~\ref{bounded} verify all hypotheses of Theorem~\ref{abstract}.
+
+For completeness, the product assertion only uses the \(K\)-theoretic isomorphism with additive coefficients. For \(G_1\times G_2\), assembly for the family pulled back from \(\VC(G_1)\) is an equivalence by applying \(\mathrm{FJ}_K\) for \(G_1\) to the coefficients crossed with \(G_2\), as one sees on transport categories. It remains by transitivity to check \(H_1\times G_2\) with \(H_1\in\VC(G_1)\). Apply the same argument to the other projection. The remaining groups \(H_1\times H_2\) are virtually abelian and satisfy \(\mathrm{FJ}_K\). This proves the product step. Inheritance by subgroups follows by inducing coefficients, on both source and target. The background results on assembly and its inheritance used here are recorded in \cite{BL,Survey}.
+\end{proof}
+
+\section{A version for arbitrary trees}\label{generaltr}
+This section no longer assumes torsion-freeness. We use Theorem~\ref{lowth} in its surjectivity form, with \(q=1\). In particular there is no need to classify maximal virtually cyclic subgroups of the ambient group.
+
+\subsection{The incidence rings}
+Let \(G\) act without inversions on a tree \(T\), with \(\mathrm{FJ}_K\) vertex stabilizers. Suppose first that the quotient is finite, that there is at least one edge and that the tree is bipartite with the two colors preserved. This last condition can be imposed by subdivision. Write \(J_0\) for a finite set of chosen representatives of the edge orbits. For \(e\in J_0\) let \(v_i(e)\) be its endpoint of type \(i=1,2\), and let \(G_e\) be its stabilizer. For a unital \(G\)-ring \(R\) put
+\begin{align}
+ A &=M_{J_0}(R\rt G),\qquad C=\bigoplus_{e\in J_0} R\rt G_e \ \subset A
+                 \quad\text{on the diagonal},\label{incidence}\\
+ (A_i)_{e e'}&=\bigoplus_{g v_i(e')=v_i(e)} Rg .
+\end{align}
+Write \((e,g,e')\) for an arrow from row \(e\) to column \(e'\), so that products are read from left to right. An elementary group-labelled entry \(g\) has this source and target data as part of its label. The subrings \(A_i\) split as \(C\)-bimodules into \(C\) and the complement \(\bar A_i\) given by \(ge'\ne e\). Both sides are projective over \(C\), by coset representatives in each row or column.
+
+\begin{lem}\label{gallery}
+The ordinary ring pushout \(A_1*_C A_2\) is \(A\). The target equivalence \eqref{treesplit} holds with the rings \eqref{incidence} and \(D=T_C(\bar A_1\ot_C\bar A_2)\). Its length-one labels are the arrows for which the reduced sequence of adjacent edges from \(e\) to \(ge'\) has two steps, through endpoints first of type \(1\), then of type \(2\).
+\end{lem}
+\begin{proof}
+A complementary arrow is a move to a different incident edge at the specified endpoint. In a product, translate each move by the product of the preceding labels. Nonzero products have matching adjacent indices. Alternating complementary moves form a geodesic between edge midpoints, since consecutive changes take place at opposite ends of the common edge. Conversely, the unique geodesic from \(e\) to \(ge'\) determines just such a sequence. At each intermediate cut choose an element carrying the representative of that edge orbit to the actual edge. Consecutive quotients give the arrow labels, with initial choice \(1\) and final choice \(g\). Any other choices change the two adjacent labels by insertion of a stabilizer element and its inverse. For length zero one has \(e=e'\) and \(g\in G_e\).
+
+These observations give the normal forms also over \(R\). Coefficients move across a group label by its given action, and the different choices at a cut are exactly the balancing relations over \(C\). Equivalently, move all coefficients to the left and choose fixed orbit transports at all internal cuts. This provides an inverse on each additive summand to the multiplication from alternating tensors. Every word in the ring pushout expands as a sum of these tensors by multiplying consecutive factors in the same subring and splitting off \(C\). The direct sum of the tensors maps bijectively to \(A\) by the midpoint description, proving the pushout assertion. The even positive words beginning in color \(1\) give precisely the tensor algebra claimed.
+
+For the tree term, regard \(J_0\) as a finite list of objects. The span of groupoids has the stabilizers \(G_e\) on this list in the middle, and on side \(i\) it has all transports from \(v_i(e')\) to \(v_i(e)\). Each side is equivalent to the disjoint union of the vertex stabilizer groupoids of that color, since the list includes a representative of every vertex orbit, allowing repetitions. The two functors from the middle are precisely the edge incidence maps. Under additive linearization with the \(R\)-action the sums of the respective lists have endomorphism rings \(C,A_i\). The functors to the point keep all labels, with ring \(A\) for the full list. This span therefore computes the equivariant homology pushout of the tree, and its map to \(\K(A)\simeq\K(R\rt G)\) is collapse. In particular it retains the edge homotopies even for loops in the quotient graph. The proof of Proposition~\ref{target} now applies verbatim to the split bimodules and the indicated pushout.
+\end{proof}
+
+\subsection{Windows with endpoints of several types}
+Let \(F\) be a finite set of length-one arrows of Lemma~\ref{gallery}. Allow only composable words. For \(w=f_1\cdots f_k\), let \(e_0,\ldots,e_k\) be the successive indices and \(g_1,\ldots,g_k\) the group labels of the letters. A word of length zero is an index. The unbased window \((g,w)\) records the positions
+\[
+           (g_j',e_j)=(g\,g_1\cdots g_j,e_j),\quad 0\le j\le k.
+\]
+The actual edges at these cuts are \(g_j'e_j\). Consecutive cuts have one intermediate edge determined by the geodesic. For finite symmetric \(B_e\subseteq G_e\) containing \(1\), two such windows are adjacent if their index sequences agree and their relative offsets at all cuts lie in the corresponding \(B_{e_j}\). As before, take connected components. Restriction to any subinterval of cuts preserves adjacency. In particular this applies to unbased windows that start at different positions.
+
+Write \(U_k\) for the based components obtained by requiring initial position \(1\) throughout the chain, so \(U_0=J_0\). The prefix map \(\pi\) is defined as before and \(I_f\) is defined on those states starting at the terminal index of \(f\). For a homogeneous matrix \(Q\) of size \(m\) over \(D\), write \(Q_f\) for its \(m\)-by-\(m\) block in the single group label of \(f\) at its pair of indices. We take \(F\) to be its support. Then \(Q^{[0]}\) is \(Q\) expanded to size \(m|J_0|\) over \(R\rt G\) by \eqref{incidence}.
+
+Suppose \(Q^d=0\). In choosing the \(B_e\), include all offsets of prefixes of composable words of length \(d\) with the same initial and terminal index and the same total group label. They have the same sequence of cut edges by Lemma~\ref{gallery}, so these are finitely many elements of the required stabilizers. Formula~\eqref{wordmat} with the partially defined \(I_f\)'s yields
+\begin{equation}\label{typed}
+  (Q^{[k]})^d=0,\qquad
+       [1-Q^{[k]}]=[1-Q^{[0]}]\quad\text{in }K_1(R\rt G).
+\end{equation}
+Indeed in \eqref{walks} use words which can be prepended to the final state. Cancellations occur separately at each initial and terminal index and each product label. The factorization \(XY,YX\) of Proposition~\ref{nilpres} uses \(X_{u z}=0\) on undefined pairs. The second product for \(k=1\) groups the letters exactly by their two indices. For larger \(k\), each admissible \(f,z'\) gives the same unique \(I_f z'\) as before. This argument also covers paths which cannot be continued. If some \(U_k\) is empty, the corresponding matrix is empty and its class is zero.
+
+\subsection{Lifting through a graph with stabilizers}\label{graphlift}
+For \(N\ge1\), form a directed graph \(Y_N\). Its vertices are the components of the unbased windows of length \(N\) and its edges are the components for length \(N+1\). The initial and final vertices of an edge are obtained by retaining the first or last \(N\) letters, with their actual starting positions. Parallel edges and loops are allowed. Use the geometric graph with these distinguished orientations. Translation by \(G\) acts without inversions and there are finitely many orbits of vertices and edges.
+
+\begin{lem}\label{stabs}
+Each vertex stabilizer of \(Y_N\) is finitely generated. It fixes pointwise a segment of \(T\) consisting of \(2N+1\) edges.
+\end{lem}
+\begin{proof}
+All windows in a component give the same actual cut edges and hence the same geodesic between the first and last edges. Since \(G\) acts without inversions, the segment is fixed pointwise by the stabilizer.
+
+For finite generation use the finite graph whose vertices are composable words \(w\) of length \(N\) and whose arrows \(w\to w'\) are labelled by the \(h\) for which \((1,w)\) and \((h,w')\) are adjacent. There are finitely many since \(h\in B_{e_0}\). Reverse arrows carry inverse labels. A path starting at \(w\) lifts from \((1,w)\) by successive right multiplication of the initial position. Its endpoint is the pair consisting of the product and the final word. Thus the stabilizer of the component of \((1,w)\) is the image of the fundamental group of this finite graph at \(w\). All vertex stabilizers are conjugates of groups of this form.
+\end{proof}
+
+For each \(G\)-orbit of connected components of the \emph{graph} \(Y_N\), choose one component \(Y\) and a vertex \(b\) in it. This is a different use of connected components from the definition of an individual vertex. Define
+\begin{equation}\label{liftgroup}
+ H_Y=\{(g,[\gamma]):g\in G,\ \gamma\text{ an edge path in }Y
+                             \text{ from }b\text{ to }g b\}.
+\end{equation}
+Paths are taken up to homotopy relative endpoints. Multiplication is
+\((g,[\gamma])(h,[\delta])=(gh,[\gamma*(g\delta)])\).
+The projection \(p_Y:H_Y\to G\) has image the setwise stabilizer of \(Y\). On the universal covering tree of \(Y\), a vertex is a path class \([\rho]\) from \(b\) to some \(y\). Its image under \((g,[\gamma])\) is \([\gamma*(g\rho)]\). The stabilizer of \([\rho]\) projects isomorphically to \(G_y\), since for every \(g\in G_y\) the unique possible lift fixing \([\rho]\) uses \(\gamma=\rho*(g\rho)^{-1}\). The quotient graph is finite.
+
+\begin{prop}[Graph criterion]\label{graphcrit}
+Suppose that for every finite \(F\) and every choice of the \(B_e\) one can choose \(N\ge1\) so that the finitely many groups \(H_Y\) of \eqref{liftgroup} satisfy \(\mathrm{FJ}_K\). Then \(G\) satisfies \(\mathrm{FJ}_K\).
+\end{prop}
+\begin{proof}
+Use \(Q,d,F,B_e\) as in \eqref{typed} and take \(k\ge N+d\). For \(u\in U_k\), let \(p(u)\) and \(l(u)\) denote the vertex and directed edge of \(Y_N\) from the first \(N\) and \(N+1\) letters, respectively. For \(u=I_f\pi v\) with group label \(g_f\), the edge \(l(u)\) goes from \(p(u)\) to \(g_f p(v)\). More generally, for a \(d\)-step path beginning at \(u\), with labels \(g_1,\ldots,g_d\) and successive states \(u=u_0,\ldots,u_d=v\), the edge path
+\begin{equation}\label{edgeprod}
+ l(u_0)*g_1 l(u_1)*\cdots*(g_1\cdots g_{d-1})l(u_{d-1})
+\end{equation}
+is determined entirely by \(u\). Indeed it consists of the subwindows of length \(N+1\) starting at cuts \(0,\ldots,d-1\) in a representative of \(u\). Restricting a chain of based changes produces a chain of unbased changes over every such interval. This proves the assertion even when the path through the states is not unique.
+
+The matrix has no transitions between different \(G\)-orbits of connected components of \(Y_N\). For one such block, choose \(h_u\in G\) and a path \(\lambda_u:b\to h_u p(u)\) in the chosen \(Y\) for each state in this block. Conjugate \(Q^{[k]}\) by multiplying block row \(u\) on the left by \(h_u\) and block column \(v\) on the right by \(h_v^{-1}\). A transition with group label \(g_f\) now has group label \(a=h_u g_f h_v^{-1}\). Lift it to the following element of \(H_Y\):
+\begin{equation}\label{edgeelement}
+ \left(a,\ [\,\lambda_u*(h_u l(u))*(a\lambda_v)^{-1}\,]\right).
+\end{equation}
+The terminal vertex of \(h_u l(u)\) is \(a h_v p(v)\), so all paths are composable and \eqref{edgeelement} ends at \(a b\). Give \(R\) the action through \(p_Y\) and keep the conjugated coefficients. This defines a matrix \(\widehat Q_Y\) over \(R\rt H_Y\).
+
+In a product of \(d\) transitions the successive copies of each intermediate \(\lambda\) cancel with their inverses, with the identical translate applied to both. Thus if the original product of labels is \(g\), the lifted product has group component \(h_u g h_v^{-1}\) and path component
+\[
+       [\,\lambda_u*(h_u\cdot\text{path \eqref{edgeprod}})*
+                    ((h_u g h_v^{-1})\lambda_v)^{-1}\,].
+\]
+For fixed \(u,v\) this lift only depends on \(g\).
+For example the two factors with labels $a,a'$ meet along
+$(a\lambda_{u_1})^{-1}*(a\lambda_{u_1})$, after which the second
+window is translated by $a h_{u_1}=h_u g_1$.
+If the original entries were $r g_1$ and $s g_2$, the new
+coefficient is
+\[
+ {}^{h_u}r\,{}^{a h_{u_1}}s
+      ={}^{h_u}(r\,{}^{g_1}s).
+\]
+This also proves compatibility with cancellation when the action on
+$R$ is nontrivial, by induction on the number of factors. Distinct \(g\)'s have distinct projected labels. Therefore the projection on the support of each block of \(\widehat Q_Y^d\) is injective as a map of additive groups, and its image is zero by \eqref{typed}. This proves \(\widehat Q_Y^d=0\).
+
+The class of \(1-Q^{[0]}\) is now the sum of the images of \([1-\widehat Q_Y]\). By naturality and the hypothesis it assembles. Lemma~\ref{lin} still applies, splitting a single monomial at a cut with its intermediate index, and the tree term assembles as in Proposition~\ref{surj1}. Lemma~\ref{gallery} proves degree-one surjectivity for every ring action. Theorem~\ref{lowth} finishes the proof.
+\end{proof}
+
+\section{Virtually polycyclic stabilizers}\label{vp}
+A group is locally virtually polycyclic if each of its finitely generated subgroups is virtually polycyclic. We use \(h(P)\) for the Hirsch length of a virtually polycyclic group \(P\). Subgroups of \(P\) are finitely generated and virtually polycyclic. Hirsch length is additive on extensions in this class, and a subgroup has the same Hirsch length as \(P\) just when it has finite index. These facts follow by passing to a finite-index polycyclic subgroup and intersecting a cyclic series with the subgroup in question. In particular rank zero in this sense means finite.
+
+We will use inheritance by subgroups and directed unions, and the following consequence of the transitivity principle. Given a homomorphism \(\rho:L\to M\), if \(M\) satisfies \(\mathrm{FJ}_K\) and \(\rho^{-1}(V)\) does for all \(V\in\VC(M)\), then \(L\) does. This uses the pullback-family theorem with additive coefficients \cite{BL} before transitivity. These arguments do not require an inheritance assertion for general finite-index overgroups.
+
+\subsection{The case of finite-index edge maps}
+Suppose \(L\) is the fundamental group of a connected finite graph of virtually polycyclic groups with all edge injections of finite index. All vertex stabilizers inside \(L\) are then commensurable: use the two maps at every edge on the connecting path in the tree. They have a common Hirsch length \(h\). This includes graphs with loop edges.
+
+\begin{lem}\label{aff}
+If the vertex groups are virtually abelian, \(L\) satisfies \(\mathrm{FJ}_K\).
+\end{lem}
+\begin{proof}
+For a finitely generated virtually abelian group \(P\) of rank \(h\) choose a finite-index normal free abelian subgroup \(A_P\). Put \(V_P=\Q\ot A_P\), on which \(P\) acts by conjugation with finite image. A different choice gives the same rational vector space via the common finite-index intersection. There is a crossed homomorphism \(z_P:P\to V_P\) restricting to the standard inclusion on \(A_P\), unique up to adding a coboundary. Indeed restriction
+\[
+       H^1(P;V_P)\xrightarrow{\ \cong\ }
+       \Hom(A_P,V_P)^{P/A_P}
+\]
+is an isomorphism by inflation-restriction and averaging over the finite quotient. Coboundaries vanish on \(A_P\). This gives an affine action with finite kernel, since \(A_P\) acts by translations.
+
+For a finite-index injection \(P\to Q\) of such groups, pass on both sides to the common translation subgroup of finite index to identify \(V_P\) with \(V_Q\). This identifies the linear actions of \(P\). The restricted cocycle agrees with \(z_P\) on this common subgroup, so the difference is a coboundary. Consequently the two affine actions agree up to a rational affine change of coordinates. Use this at both ends of each edge. Choose coordinates successively along a spanning tree and send the remaining stable letters to the prescribed affine changes of coordinates, with the orientation dictated by the presentation. This produces
+\[
+             L\longrightarrow\operatorname{Aff}(\Q^h)
+                       \ \le\ \GL_{h+1}(\Q)
+\]
+with finite kernel on each vertex group. The target satisfies \(\mathrm{FJ}_K\) by \cite[Theorem 8.12(i)(f)]{Survey}. In the inverse image of any virtually cyclic subgroup the vertex stabilizers are virtually cyclic, being finite-by-virtually cyclic. The theorem of Wu \cite[Theorem A]{Wu} for graphs of virtually cyclic groups applies. The pullback-family criterion proves the result.
+For the rational linear group input one may use directly
+\cite[Theorem 8.13]{Rue}. For the comparison of affine
+actions take the core, in the smaller group, of the
+intersection of the two translation subgroups. On this
+common normal subgroup the two cocycles agree. Their
+difference descends to the finite quotient and becomes
+a coboundary by averaging.
+\end{proof}
+
+\begin{lem}\label{monodromy}
+Suppose the vertex groups are not virtually abelian. There is a homomorphism \(L\to\GL_m(\Q)\) for some \(m\) such that in the preimage of any virtually cyclic subgroup all vertex stabilizers are virtually polycyclic of Hirsch length at most \(h-1\).
+\end{lem}
+\begin{proof}
+Fix one vertex stabilizer \(P_0\). Since all its conjugates are commensurable with it, conjugation gives
+\[
+               L\longrightarrow\operatorname{Comm}(P_0)
+                            \lhook\joinrel\longrightarrow\GL_m(\Q).
+\]
+Here the abstract commensurator consists of isomorphisms between finite-index subgroups, up to agreement on a common finite-index subgroup. The embedding follows from Studenmund \cite[Theorem 1.1 and the subsequent remark, Section 2.1]{Stud}: the abstract commensurator of a virtually polycyclic group is the group of rational points of a linear algebraic group. We use the rational representation, not any assumption on the image of \(L\) being discrete in a Lie group.
+
+On each vertex group \(P\) the kernel is
+\[
+                 Z_v(P)=\{x\in P:[P:C_P(x)]<\infty\}.
+\]
+Indeed centralizing a finite-index subgroup of \(P_0\) is equivalent to centralizing a finite-index subgroup of \(P\), by commensurability. The subgroup \(Z_v(P)\) is finitely generated. Intersect the centralizers of its generators to obtain a finite-index subgroup \(P'\le P\) with \(P'\cap Z_v(P)\) central in \(P'\). If \(h(Z_v(P))\ge h-1\), the quotient of \(P'\) by this central subgroup is virtually cyclic. Lifting a cyclic subgroup of finite index gives an abelian subgroup of finite index, a contradiction. Hence \(h(Z_v(P))\le h-2\). In the inverse image of a virtually cyclic group, the intersection with \(P\) has Hirsch length at most \(h(Z_v(P))+1\), as required.
+\end{proof}
+
+\subsection{Rank induction and arbitrary vertex groups}
+For each \(h\ge0\) consider the two statements
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item\label{vh} every graph of virtually polycyclic vertex groups of Hirsch length at most \(h\) has fundamental group satisfying \(\mathrm{FJ}_K\);
+ \item\label{eh} the same holds with arbitrary \(\mathrm{FJ}_K\) vertex groups and virtually polycyclic edge groups of Hirsch length at most \(h\).
+\end{enumerate}
+We prove \ref{vh} at rank \(h\) from \ref{eh} at rank \(h-1\), then \ref{eh} at rank \(h\) from \ref{vh} at rank \(h\). In \ref{vh} or \ref{eh}, it suffices to treat finite quotient graphs. Indeed every finitely generated subgroup acts on the subtree generated by translates of the finitely many paths joining a basepoint to its generator translates. This subtree has finite quotient, and its stabilizers are subgroups of the original stabilizers. A tree with a global fixed vertex is immediate. Finally use directed unions of finitely generated subgroups. This reduction is also valid for graphs occurring in pullbacks, which can have infinite quotient.
+
+For \(h=0\), \ref{vh} follows from the theorem on graphs of virtually cyclic groups. Suppose now \(h>0\), with both statements available below rank \(h\). In a finite graph as in \ref{vh}, take the subgraph of edges of Hirsch length \(h\) together with their incident vertices. All their injections have finite index. Each connected component has fundamental group satisfying \(\mathrm{FJ}_K\). Indeed the virtually abelian case is Lemma~\ref{aff}. Otherwise use Lemma~\ref{monodromy}, the rational linear case of \cite{Survey}, and \ref{vh} at rank \(h-1\) on the preimages of virtually cyclic subgroups. Collapse each such connected component to its fundamental group, keeping any other vertex groups. This operation preserves the total fundamental group by the graph of groups presentation, and all remaining edge groups have Hirsch length at most \(h-1\). Statement~\ref{eh} at rank \(h-1\) now proves \ref{vh} at rank \(h\).
+
+To pass from \ref{vh} to \ref{eh} at the \emph{same} rank, subdivide the tree to make it bipartite. New vertex stabilizers are edge groups and satisfy \(\mathrm{FJ}_K\), by virtual solvability. Use \(N=1\) in Proposition~\ref{graphcrit}. By Lemma~\ref{stabs}, the vertex stabilizers in the trees for \(H_Y\) are subgroups of edge stabilizers of the original action. Thus \ref{vh} at the current rank applies to the \(H_Y\), and Proposition~\ref{graphcrit} proves \ref{eh}. This also supplies \ref{eh} at rank zero and completes the induction.
+
+\begin{proof}[Proof of Theorem~\ref{longsegments}]
+Reduce to a finite quotient and subdivide as above. New vertex groups are subgroups of original vertex groups and satisfy \(\mathrm{FJ}_K\). Take \(N\) large enough that every segment of \(2N+1\) subdivided edges contains a segment of the prescribed original length. For any particular \(F,(B_e)\), all vertex stabilizers of \(Y_N\) are finitely generated subgroups of locally virtually polycyclic groups by Lemma~\ref{stabs}. They are thus virtually polycyclic, and the finitely many orbits give a finite bound on their Hirsch lengths. Apply \ref{vh} at that bound to the \(H_Y\), and use Proposition~\ref{graphcrit}. The rank bound may vary with the finite matrix.
+\end{proof}
+
+This gives, for example, closure under amalgamation and HNN extension over any abelian group, given \(\mathrm{FJ}_K\) for the vertex groups. The edge group can have infinite rank. The input \cite{GMR} on graphs with abelian vertex groups is a useful point of comparison. In the proof above the independent graph theorem used to initiate the induction and in Lemma~\ref{aff} is \cite{Wu}. The result does not assert the \(L\)-theoretic or finite-wreath-product analogues.
+
+\section{Scope of the argument}
+Closed paths single out cyclic summands. Bounded components
+of unbased paths supply the finite free lift. Neither argument
+requires a finite Bass--Serre tree or a finite state graph.
+The component hypothesis matters in \eqref{selector}. For example,
+cross the amalgam and the edge group with an infinite cyclic group.
+If \(B\) contains its generator, every central translate of a path
+lies in the same component. Our product result instead uses a change
+of coefficients. For general groups Theorem~\ref{lowth} leaves
+the single-degree assertion open.
+
+\input{references}
+\end{document}
