@@ -23,22 +23,22 @@ Eleven research drafts on assembly maps in algebraic K-theory and quadratic L-th
 | M08 | [First returns and graph assembly for Karoubi L-theory](papers/M08/M08-First-Returns-and-Graph-Assembly.pdf) | 13 | [TeX](papers/M08/main.tex) · [References](papers/M08/references.tex) |
 | M09 | [Finite covers and relations in integral quadratic assembly](papers/M09/M09-Finite-Covers-and-Relations.pdf) | 19 | [TeX](papers/M09/main.tex) · [References](papers/M09/references.tex) |
 | M10 | [Tree retractions and finite-order classes in integral quadratic assembly](papers/M10/M10-Tree-Retractions-and-Finite-Order-Classes.pdf) | 29 | [TeX](papers/M10/main.tex) · [References](papers/M10/references.tex) |
-| M11 | [Integral split injectivity of quadratic L-theory assembly for Thompson’s group F](papers/M11/Thompson-F-Split-Injectivity.pdf) | 8 | PDF only |
+| M11 | [Integral split injectivity of quadratic L-theory assembly for Thompson’s group F](papers/M11/Thompson-F-Split-Injectivity.pdf) | 13 | [TeX](papers/M11/main.tex) · [References](papers/M11/references.tex) |
 
 ## Reading guide
 
 - **Tree actions.** M02 studies integral K-assembly for low-dimensional stabilizers and abstract Poincaré duality groups. M03 studies K-theory with additive coefficients. M07 treats quadratic L-theory with finite wreath products for locally nilpotent vertex groups. Its separate relative result for locally virtually cyclic edges concerns ordinary assembly. M10 examines relations between axes.
 - **Detection and reduction.** M01 distinguishes low-degree group retractions for torsion-free groups from detection modulo 16 for arbitrary groups. M04 uses Dennis traces. M05 studies integral injectivity in cohomological dimension at most two. M06 compares tests for assembly, and M09 studies transfers along finite covers.
-- **Thompson’s group F.** M11 states that integral quadratic L-theory assembly for F and its commutator subgroup F′ has a left inverse as a homomorphism of abelian groups in every degree. The claim is degreewise split injectivity. It does not assert surjectivity or a retraction of spectra.
+- **Thompson’s group F.** M11 states that integral quadratic L-theory assembly for F and its commutator subgroup F′ has a left inverse as a homomorphism of abelian groups in every degree. The proof uses the two one-sided slopes at each dyadic point to recover an inserted torus class. The claim uses the integral group ring with its standard involution and makes no assertion of surjectivity or a retraction of spectra.
 - **Graph assembly.** M08 concerns local systems of Poincaré ∞-categories on graphs. Its assembly map is indexed by a space. A comparison with assembly for a family of subgroups would require a separate argument.
 
 ## Research process
 
-Generative AI was used extensively in developing candidate arguments, drafting the manuscripts, checking references and reviewing proofs. This disclosure covers M01–M10. M11 is reproduced as supplied. Its embedded Content Credentials identify ChatGPT as the PDF creation tool. M01, M02, M03, M05, M07 and M08 include more detailed provisional methodology statements. The human contributions and complete tool history have yet to be confirmed. Neither repeated AI review nor finite computational checks establish mathematical correctness or priority.
+Generative AI was used extensively in developing candidate arguments, drafting the manuscripts, checking references and reviewing proofs. This disclosure covers all eleven manuscripts. The LaTeX source for M11 was reconstructed and revised from the original eight-page PDF. M01, M02, M03, M05, M07, M08 and M11 include more detailed provisional methodology statements. The human contributions and complete tool history have yet to be confirmed. Neither repeated AI review nor finite computational checks establish mathematical correctness or priority.
 
 ## Building a manuscript
 
-Each directory from M01 through M10 contains the PDF and its two LaTeX source files. M11 is available as a PDF only. With a recent TeX Live installation, run the following commands from the repository root, replacing M05 with the desired manuscript ID.
+Each manuscript directory contains the PDF and its two LaTeX source files. With a recent TeX Live installation, run the following commands from the repository root, replacing M05 with the desired manuscript ID.
 
 ```sh
 cd papers/M05
