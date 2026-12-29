@@ -1,0 +1,780 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\LL}{\mathbb L}
+\newcommand{\C}{\mathcal C}
+\newcommand{\U}{\mathcal U}
+\newcommand{\N}{\mathcal N}
+\newcommand{\R}{\mathcal R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\D}{\mathcal D}
+\newcommand{\map}{\operatorname{map}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Nil}{\operatorname{Nil}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\Cat}{\mathrm{Cat}^{\mathrm{p}}_\infty}
+\newcommand{\sgn}{\mathrm{sgn}}
+\title[Graph assembly for Karoubi L-theory]{First returns and graph assembly for Karoubi $L$-theory}
+\subjclass[2020]{Primary 18F25, Secondary 19G38}
+\keywords{Karoubi $L$-theory, Poincar\'e categories, graph assembly, Verdier quotient}
+\date{}
+\begin{document}
+\begin{abstract}
+For a local system of small idempotent-complete Poincar\'e
+$\infty$-categories on a graph, Karoubi $L$-theory commutes
+with its colimit. For a finite simplicial graph we identify
+the kernel of the projection from the hermitian oplax colimit
+with nilpotent representations of a directed graph with reversal.
+A Verdier quotient records a separate arrow for every first return.
+Successive returns shorten a bound on path composites and reduce
+the bordism problem to a one-way diagram. The proof is integral
+and allows arbitrary monodromy.
+\end{abstract}
+\maketitle
+
+\section{The assembly problem}
+Write $L$ for the bordism invariant of \cite{II} and $\LL$ for its
+Karoubi-localising approximation \cite{IV}. We take all colimits in
+the $\infty$-categorical sense. The category $\Cat$ of small
+Poincar\'e categories is as in \cite{I}. In particular a local system
+keeps the form functor as well as the underlying perfect duality.
+
+\begin{theorem}\label{main}
+Let $K$ be a graph and let $F:|K|\to\Cat$ have idempotent-complete
+values. Then the canonical map
+\[
+ \colim_{|K|}\LL F\longrightarrow \LL\left(\colim_{|K|} F\right)
+\]
+is an equivalence. This applies to the classifying space of a free
+group on any small set.
+\end{theorem}
+
+Levin, Nocera and Saunier model the fibre of this map by a
+categorical kernel and prove the twisted circle case
+\cite[Theorem 3.14 and Corollary 4.2]{LNS}. They also describe an
+obstacle on a wedge of two circles \cite[p.~30]{LNS}. The edge
+generators are individually isotropic. Choosing one end of each
+edge need not make the generators jointly isotropic. We retain all
+ends and allow paths through the old vertices whenever a subcategory
+is divided out. Our proof shows vanishing after applying the
+invariant. It requires neither a global Lagrangian in the original
+kernel nor a comparison with a classical group-ring model.
+We work throughout with the space-indexed assembly above.
+A comparison with assembly for a family of subgroups would
+require a separate identification of the coefficient systems.
+
+The first case with branching is the wedge of two circles.
+There the same transport can occur along infinitely many distinct
+returns. We calculate their mapping summands in
+Section~\ref{two-circles} and then use a different set of marks
+to show how the length estimate works on this example.
+The passage to the Karoubi invariant is a separate step.
+It requires the vanishing calculation after adjoining arbitrarily
+many independent Laurent variables.
+
+\subsection*{Methodology (draft for author confirmation)}
+Generative AI was used extensively to develop candidate arguments,
+write the manuscript, locate and check references, and review and
+revise proofs. This includes the sign in the pairing on the kernel, the construction
+of the return functors, the shortening argument and the comparison
+of decorations. Finite enumeration was used to check path indices
+and the example of two triangles. It does not verify equivalences
+of categories or spectra.
+Project records identify OpenAI Codex (\texttt{gpt-6.3-astra})
+for part of the earlier work on graph assembly.
+This revision used OpenAI Codex (GPT-6). The Python checks are
+retained with the working files. No formal verification was performed.
+The full tool history and the contributions of the human authors
+remain to be confirmed. Successive AI reviews shared a conversational
+context. Independent human verification remains to be confirmed.
+
+We use mapping spectra, denoted by $\map$. For a perfect duality
+$D$ write $b(x,y)=\map(x,Dy)$ with its transposition, and call
+$b(x,x)_{hC_2}$ the homogeneous quadratic structure. The difference
+between this structure and a given form functor with cross effect
+$b$ is measured by an exact linear part
+\cite[Proposition 1.1.13 and Definition 1.1.22]{I}.
+
+\section{Free diagrams with reversal}
+Let $Q$ be a finite directed multigraph. Write $a\mapsto\bar a$,
+$e:a\to b'\mapsto\bar e:\bar b'\to\bar a$ for involutions without
+fixed points on both sets. Give the vertices small idempotent-complete
+stable categories with perfect dualities. Opposite vertices have
+the same fibre. An arrow has a duality-preserving equivalence $U_e$
+of fibres, with $U_{\bar e}$ its inverse. We use the unit and counit
+in reversing a label. Repeated labels are allowed. We work with
+coherent dualities, or equivalently their symmetric perfect
+bilinear functors. Comparisons involving inverse equivalences
+use their adjoint equivalence data.
+
+A representation consists of $X_a$ and $f_e:U_eX_a\to X_{b'}$.
+Use the pullback of the arrow categories over the vertex data.
+No relations on paths are imposed. In particular for $Y=(Y_a,g_e)$,
+\begin{equation}\label{rep}
+ \map_{\Rep Q}(X,Y)=
+ \fib\left(\bigoplus_a\map(X_a,Y_a)
+ \xrightarrow{\delta}\bigoplus_{e:a\to b'}\map(U_eX_a,Y_{b'})\right),\end{equation}
+where $\delta(h)_e=h_{b'}f_e-g_e U_eh_a$.
+Indeed the extra datum of a morphism is a homotopy on each arrow
+square. This also explains why one homotopy suffices on a loop.
+Dualise the opposite vertices and arrows, using inverse transport.
+Evaluation of the double dual is pointwise and respects the squares
+by the triangle identities. Give the result its homogeneous quadratic
+structure. Let $\Nil Q$ be the thick subcategory generated by the
+representations $z_ax$ supported at one vertex with all arrows zero.
+It is preserved by duality.
+
+Every object in $\Nil Q$ has a bound $N\ge1$ such that composites on
+paths of length at least $N$ vanish in the homotopy category.
+For atoms take one. In a triangle with outer bounds $r,s$ a composite
+of length $s$ on the middle term factors through the first term at
+the last vertex, by projection to the third term. Another $r$ steps
+kill it. Shifts and retracts preserve the bound. We will only use this
+necessary condition. In particular, a bound on composites in
+the homotopy category will never be used to choose coherent
+nullhomotopies of composite paths.
+
+\begin{lemma}\label{erase}
+For a Poincar\'e object of any shift of the homogeneous quadratic
+structure, pairs of opposite arrows whose maps are nullhomotopic
+may simultaneously be replaced by zero maps with constant adjoint
+homotopies, up to equivalence.
+\end{lemma}
+\begin{proof}
+Apply \eqref{rep} with the second input dualised. Denote
+the summands of the vertex and arrow terms by
+\[
+ V_a=b(X_a,Y_{\bar a}),\qquad
+ A_e=b(U_eX_a,Y_{\bar b'}),\qquad e:a\longrightarrow b'.
+\]
+The two maps from the vertex sum to the arrow sum are given
+by pullback along $f_e$ in the first variable
+and along $g_{\bar e}$ in the second. Transposition interchanges
+the two maps, transposes the vertices, and reverses the arrows.
+
+For precision, let $J$ be the cofibre of the diagonal from the
+sphere to two copies of the sphere interchanged by $C_2$.
+Write $S^{\sgn}$ for the one-point compactification of the
+sign line. As spectra with involution,
+\begin{equation}\label{reflection}
+ J\wedge S^{\sgn}\simeq\Sigma\mathbb S .
+\end{equation}
+Indeed the fold from $\Sigma^\infty_+ C_2$ to the sphere
+has cofibre $S^{\sgn}$. Dualising and rotating this finite
+cofibre sequence gives the assertion. The homotopy equaliser
+is the pullback of the two maps together along the diagonal.
+For example, on one ordered coordinate the difference of the
+two parallel maps is $d_0-d_1$. Interchanging the inputs exchanges
+$d_0$ and $d_1$, so transporting the difference to the mate
+requires the reflection on $J$. Thus the bilinear functor on representations is the fibre
+of the map
+\[
+        \bigoplus_a V_a\longrightarrow J\wedge\bigoplus_e A_e .
+\]
+On underlying spectra this is the first map minus the second.
+This description keeps the involution on the whole path datum.
+
+On the diagonal both rows are induced from free orbits of
+indices, even after tensoring the arrow row with $J$.
+The norm from homotopy orbits to homotopy fixed points is
+an equivalence on both and hence on the fibre by exactness.
+This argument commutes with shifts.
+
+Taking homotopy fixed points therefore gives one pairing
+on each vertex pair and one compatibility path per arrow pair. The pairings must be
+perfect since the forgetful functor to vertices detects equivalences.
+Fix these pairings. Given the first map in an arrow pair, the other
+map together with the compatibility path varies in a contractible
+space, the fibre of the equivalence of mapping spaces given by
+taking adjoints. Move the first map to zero and use that description
+to end at the zero pair with constant path. The choices on different
+pairs are independent. The path of objects stays in the thick
+subcategory since it stays in one equivalence class.
+\end{proof}
+
+\section{The form on the graph kernel}
+Take a finite simplicial graph, subdividing if necessary. Write
+$\U$ for the hermitian oplax colimit over the opposite face poset
+and $\N$ for the kernel of the projection to $\colim F$. By
+\cite[Propositions 2.22, 2.24, 2.27 and Corollary 3.8]{LNS},
+$\U$ is the category of sections with maps from vertices to
+incident edges, using inverse transport. The form is computed by
+taking the colimit of the form spectra in the opposite direction.
+The projection is Poincar\'e--Verdier. Its kernel is idempotent
+complete and thickly generated by $Z_{e,v}x$ for both ends $v$ of
+each edge $e$. These sections are supported on $e,v$ with transport
+as structure map. Indeed they are the fibres from the right adjoint
+at the edge to that at the other endpoint
+\cite[Lemma 3.2 and Remark 3.7]{LNS}.
+
+Write $T_{ev}$ for transport from an edge to an end. Form a graph
+$Q$ on $a=(e,v)$ with $\bar a$ the opposite end of $e$. At $v$
+each ordered pair $e,f$ of distinct incident edges gives an arrow
+\[
+  \alpha:(e,v)\longrightarrow(f,u),\qquad
+  u\ne v,\qquad U_\alpha=T_{fv}^{-1}T_{ev}.
+\]
+Swapping the ordered pair gives the reverse arrow. Give the two
+ends of $e$ the fibre at $e$, using the pairing
+$S^{\sgn}\wedge B_e$, where $B_e$ is the cross effect of the
+original form. The underlying duality is the suspension of
+the original one, still perfect.
+
+\begin{prop}\label{kernel}
+There is a Poincar\'e equivalence $\Nil Q\simeq\N$.
+\end{prop}
+\begin{proof}
+Send $X$ to the section with value $\bigoplus_{e\ni v}T_{ev}X_{e,v}$
+at $v$ and $X_{e,v}\oplus X_{e,w}$ at $e=\{v,w\}$. The map from $v$
+to $e$ projects to $X_{e,v}$ and maps the other summands into
+$X_{e,w}$ by the prescribed arrows. In particular it has no block
+from $X_{e,v}$ into $X_{e,w}$.
+
+Atoms go to the stated generators. For the same atom index the
+two position maps have difference in one incidence slot, giving
+$\map(x,y)$. For opposite ends of the same edge or different edges
+retaining the same end, the only position map maps equivalently to
+the incidence slot. For distinct edges with the retained source end
+equal to the discarded target end, only that slot remains, giving
+$\Omega\map(U_\alpha x,y)$. Otherwise the spectrum is zero.
+The functor sends the homotopy on $\alpha$ to exactly this incidence
+homotopy. Thus \eqref{rep} gives full faithfulness on atoms, and
+exactness and thickness finish the underlying comparison.
+
+For one generator the diagram of forms has a single nonzero
+edge term mapping equivalently to the term at its retained end
+and mapping to zero at the other end. Its pushout is zero.
+The same argument applies to a sum with that fixed index.
+In particular both the form and its diagonal cross effect vanish
+on such a generator, so the cofibre defining the linear part
+vanishes there. Exactness and passage to retracts give its
+vanishing on the kernel. It remains to identify the symmetric bilinear pairing
+\cite[Corollary 1.3.3]{I}.
+
+Choose opposite incidence signs $\epsilon_a=-\epsilon_{\bar a}$.
+The pairing of sections is the cofibre of the signed incidence map
+from edge to vertex pairings. Indeed the cross effect commutes
+with the colimit in spectra. The colimit of this incidence
+diagram is the pushout along the fold from two copies of
+each edge term to one copy. Taking the fibre of that fold
+gives the signed difference. In the domain of the difference
+take the opposite-end summands $U$, and in its codomain the
+distinct-edge summands $W$. In fibre notation,
+\[
+ U=\bigoplus_a B_e(X_a,Y_{\bar a}),\qquad
+ W=\bigoplus_{\alpha:a\to b'} B_f(U_\alpha X_a,Y_{\bar b'}).
+\]
+These form a subarrow: on restriction to a same-edge vertex
+summand one of the two factors from $U$ must use the missing
+immediate reversal block. This is a zero natural transformation
+through the zero object, including on the homotopies of squares.
+The quotient arrow is an equivalence on pairs of atoms, a signed
+identity for equal indices and zero between zero terms otherwise.
+Both variables are exact, so it remains an equivalence throughout.
+This argument allows a nonzero component from the diagonal to $W$.
+
+Suppressing transport and writing $p_a=\epsilon_a u_a$, the remaining
+map has component
+\[
+ \epsilon_a(1,g_{\bar\alpha})^*u_a+
+ \epsilon_{\bar b'}(f_\alpha,1)^*u_{b'}
+ =(1,g_{\bar\alpha})^*p_a-(f_\alpha,1)^*p_{b'} .
+\]
+The cofibre of this map is the fibre of its ordinary
+suspension. Compare this suspended arrow with the arrow
+computing the bilinear functor of representations.
+On the vertex row the coordinate change $u_a\mapsto p_a$
+uses opposite orientations of the suspension circle on
+opposite ends. It changes ordinary suspension into suspension
+by $S^{\sgn}$ with its transposition. On the arrow row
+\eqref{reflection} identifies $J\wedge S^{\sgn}$ with ordinary
+suspension. Use the overall minus sign on that row, since
+the displayed formula has the opposite order of subtraction
+to \eqref{rep}.
+
+These comparisons can be made in the category of bilinear
+functors with transposition. For each free orbit the target
+pair of summands is coinduced from either representative.
+A map to this pair, and a homotopy between two such maps,
+are specified by their ordinary versions in the representative
+coordinate. Choose the above orientations there and transport
+to the mate by transposition. The displayed identity gives
+the required square of natural transformations in that
+coordinate, since the transports are paired by adjunction.
+This constructs the equivariant comparison on fibres, and
+the vanishing of the linear part finishes the proof.
+\end{proof}
+
+\section{The first-return quotient}
+Return to an arbitrary finite $Q$ as in Section 2. Partition its
+vertices into two invariant sets of marked and old vertices. Let
+$\OO$ be the category of nilpotent representations of the induced
+old graph, embedded by extension by zero. By \eqref{rep} this is
+fully faithful. Its image consists of the objects zero at the
+marks, as restriction preserves atoms or kills them. Write
+$q:\Nil Q\to\R=(\Nil Q)/\OO$. This is a Poincar\'e--Verdier
+quotient by \cite[Corollaries 1.1.5--6 and Example 1.1.8]{II}:
+the old image is thick, duality invariant and has the restricted
+form. The quotient form is the left Kan extension and so
+is homogeneous quadratic by \cite[Proposition 1.4.3]{I}.
+Thus a duality-preserving exact functor out of $\Nil Q$
+which annihilates $\OO$, with the induced comparison on
+homogeneous forms, descends to the quotient. Indeed the underlying
+functor descends by localisation and the comparison of forms
+descends by the Kan extension adjunction. Its duality comparison
+is invertible since it is so on every object in the image of $q$,
+which is essentially surjective.
+
+A first return is a nonempty path between marks with only old
+interior vertices. Make a graph on the marks with an arrow for
+each first return of length at most $l$, labelled by the ordered
+composite of transports. Reversal fixes no path, since its middle
+would be a fixed arrow or a fixed vertex. Denote the nilpotent
+category by $\D_l$. Extension by zero on new arrows gives
+$j_{lk}:\D_l\to\D_k$ for $1\le l\le k$. This functor need
+not be full: every new arrow can add a loop spectrum to
+\eqref{rep} between atoms. Composition along paths
+defines $G_l:\R\to\D_l$. Indeed before quotienting it takes atoms
+to atoms or zero, kills $\OO$, and respects duality since taking
+adjoints reverses composition.
+
+\begin{theorem}\label{return}
+There are Poincar\'e functors $S_l:\D_l\to\Nil Q$ inducing an
+equivalence
+\[
+ \colim_l\D_l\xrightarrow{\ \sim\ }\R,\qquad
+ G_kqS_l\simeq j_{lk}\quad(k\ge l).
+\]
+In particular the $G_l$ are jointly injective on each homotopy group of
+$L(\R)$ and $\LL(\R)$.
+\end{theorem}
+\begin{proof}
+\emph{Expansion.}
+Choose a representative of every reversal pair once and for all.
+Keep the marked values. Along a representative path copy the
+source by forward transport at each interior occurrence, putting
+the given arrow map at the last step. Along its reverse copy the
+target of the reverse path by inverse transport along suffixes
+and put the reverse path's own map at the first step.
+The two maps on a representation are independent. A length-one path
+needs no copies. At an old
+vertex take the direct sum over occurrences, separately for every
+path and depth. Use only blocks between consecutive occurrences
+of the same path. On a morphism put its arrow homotopy at the
+step carrying its map, using transport squares elsewhere. This
+construction takes place in the stable categories of exact
+functors out of $\D_l$. The vertex evaluations are objects
+of those categories and the given arrows are natural
+transformations between transported evaluations. Taking
+the indicated biproducts and block maps there supplies the
+higher homotopies as well. The occurrence at depth $i$ on
+a path of length $r$ pairs with depth $r-i$ on its reverse.
+Dualising a transported prefix gives precisely the transported
+suffix in that pairing. The double comparison is the one
+for the vertex dualities and the triangle identities for
+transport, so expansion preserves the homogeneous quadratic
+structures. On an atom there are only
+finite incoming and outgoing branches with a missing end block.
+The directed graph of nonzero blocks on occurrences has no cycle.
+Successively removing sinks proves membership in $\Nil Q$, which
+then follows on the thick closure.
+
+In multiplying along a first return the interior blocks cannot
+switch paths. Thus only its own copy contributes, including the
+homotopy of the morphism square. A mismatch at any step
+factors through a zero block. Even a repeated vertex of a
+path has a distinct summand at each visit. This gives
+$G_kqS_l\simeq j_{lk}$ with its duality comparison.
+
+\emph{Compatibility in the quotient.}
+Let $E'=S_{l+1}j_{l,l+1}$ and $E=S_l$. Each new zero arrow contributes
+a branch stopping short of the target or a branch starting after the
+source. Call the two collections $O_+$ and $O_-$. In order
+$O_+,E,O_-$ the arrow maps are upper triangular and the duality
+comparisons pair the two outside blocks with each other.
+The two matrices, with transports suppressed
+and dual inputs understood in the second, have the shapes
+\[
+ \begin{pmatrix} A&B&0\\0&C&B'\\0&0&F\end{pmatrix},
+ \qquad
+ \begin{pmatrix}0&0&*\\0&\phi&0\\ *&0&0\end{pmatrix}.
+\]
+There is no block from one new branch to another.
+We have
+\[
+ E'\xleftarrow{u} H\xrightarrow{v} E,\qquad H=O_++E
+\]
+with the induced triangular maps on $H$. The cofibre of $u$
+is $O_-$ and that of $v$ is $\Sigma O_+$. In particular both
+arrows become invertible after $q$. For the duality
+comparisons $\phi',\phi$
+we have the following homotopy of restrictions, evaluating dual
+transformations on the dual input:
+\[
+ D u\,\phi'\,u\simeq D v\,\phi\,v .
+\]
+This is a comparison of possibly degenerate restrictions.
+On vertices both restrictions have only the central block.
+On arrows the entry $B'$ has lost its input and $B$ can
+pair only with the missing $O_-$. In the equaliser model
+of the bilinear functor the surviving path is exactly
+the path for the central block. All extra paths are the
+canonical paths through a zero factor, since the insertion
+of the new zero arrows used zero natural transformations.
+These calculations hold on the two inputs separately and
+commute with interchanging them: the summand indexed by a
+position is paired only with its reversed position.
+Thus we have a homotopy of symmetric bilinear comparisons,
+and applying homotopy orbits gives the comparison of forms.
+Inverting $qu,qv$ now gives a path of
+Poincar\'e functors. Adjacent paths suffice for the sequential
+colimit, since the indexing category is free on its successor
+arrows. Under truncation these comparisons act by the identity
+on marked values and by the zero square on new complete paths.
+The same deletion on any expanded atom identifies it in
+the quotient with the marked atom. Under every $G_k$ this
+identification has identity vertex maps and constant
+square homotopies: every complete branch of this atom has
+a zero end block.
+
+\emph{Mapping spectra.}
+Fix $Z=z_sx$ at a mark. Form $U_m$ on all prefixes from $s$ of
+length at most $m$ visiting only old vertices after the start.
+Put $x$ at the root and a transported copy at each occurrence.
+Use identity transport for allowed extensions and zero on entry
+to any mark. The depth filtration shows $U_m\in\Nil Q$.
+Truncations $U_{m+1}\to U_m\to Z$ have cones in $\OO$. Put
+\[
+ H_s(Y)=\colim_m\map_{\Nil Q}(U_m,Y).
+\]
+For an old atom $Y=z_oy$, each nonempty prefix to $o$ of length
+at most $m$ gives an identity block in \eqref{rep}. Only loops of
+the terms for prefixes of length $m+1$ survive. Their transition
+is zero because the next identity blocks absorb them. Thus $H_s$
+kills $\OO$ by exactness and closure under retracts.
+
+For each $U_m$ the quotient formula
+\cite[Proposition A.1.5]{II} computes the mapping spectrum to $qY$
+by taking the colimit over $W\to Y$ with $W\in\OO$ of maps from
+$U_m$ into the cofibre. Pass to the colimit in $m$ and interchange
+the colimits. The left side is constant up to equivalence. The
+right side is the colimit of a diagram equivalent to the constant
+$H_s(Y)$ by the vanishing just proved. The slice has an initial
+object $0\to Y$. More explicitly, the maps $Y\to\operatorname{cofib}(W\to Y)$
+give a \emph{natural} transformation from the constant diagram
+to the diagram in question. Its value after applying $H_s$
+is an equivalence at every $W$ by exactness. This avoids choosing
+a system of inverses for the denominators. Thus $\map_{\R}(qZ,qY)\simeq H_s(Y)$.
+No cofinality assertion about the tree denominators is
+needed.
+
+For another marked atom the difference map is zero. We obtain
+\begin{equation}\label{paths}
+ \map_\R(qz_sx,qz_ty)\simeq
+ \delta_{st}\map(x,y)\ \oplus\
+ \bigoplus_{p:s\leadsto t}^{\rm first}\Omega\map(U_p x,y).
+\end{equation}
+The first term is omitted when $s\ne t$. At depth $m$ the paths
+have length at most $m+1$, and transitions append zeros. Composing
+a morphism along a path leaves only the last square homotopy,
+since the target atom has zero arrows. Precomposition there is
+exactly by the transported prefix. Hence $G_l$ is truncation at $l$.
+For example, one entrance, an old loop and one exit contribute
+one summand for each possible number of turns, even if the
+transport on the loop is the identity.
+
+On atoms the spectra in $\D_l$ are the finite truncations of
+\eqref{paths}. The section comparisons with every $k\ge l$ identify
+the map on homotopy groups with inclusion of these summands.
+Indeed fix $l$ and use the atom identifications above at every
+$k\ge l$. An element is seen with its original coordinates
+and zeros through length $k$. In any fixed degree this
+determines it in the direct sum. Thus taking the colimit
+over $l$ gives an isomorphism on all homotopy groups. This
+argument uses neither full faithfulness of $j_{lk}$ nor
+a product formula for the mapping spectrum.
+
+Full faithfulness on the atoms implies it on their thick
+closure by exactness in both variables. The underlying
+stable categories and their filtered colimits are computed
+as in \cite[Propositions 6.1.1, 6.1.2 and 6.1.4]{I}.
+The colimit is idempotent complete \cite[Remark B.2.3]{IV}.
+Indeed an idempotent in the homotopy category and its relation
+occur at some stage, where it splits. Since the quotient is thickly
+generated by the marked atoms, the fully faithful image
+is all of it: an idempotent complete source makes this image
+closed under every retract which exists in the target.
+This also establishes idempotent completeness of the quotient.
+Both structures are homogeneous quadratic, so the duality-preserving
+equivalence gives the claimed Poincar\'e equivalence. Finally both
+invariants preserve filtered colimits
+\cite[Corollary 4.4.5]{II}, \cite[Corollary 1.2.16]{IV}.
+A class lifted from stage $l$ is read back by $G_l$.
+\end{proof}
+
+\subsection{The two circles}\label{two-circles}
+Take two triangles $vxyv$ and $vzuv$ meeting only at $v$,
+as in \cite[p.~30]{LNS}. An end $(e,w)$ is the directed edge
+of the original graph arriving at $w$. Thus a step in $Q$ is
+a turn without immediate backtracking. Mark $s=(x,y)$
+and its reverse, writing directed edges here by their initial
+and terminal vertices.
+
+For $a,b\in\{s,\bar s\}$ the first returns from $a$ to $b$
+are indexed by
+\[
+ \{k\in\Z\mid k\ne0\text{ or }a=b\},\qquad
+                 |p_{a,b,k}|=3+3|k|.
+\]
+Indeed the step after $a$ must reach $v$. Before leaving for
+the initial vertex of $b$, the path may go around the second
+triangle an arbitrary number of times, always in the same
+direction. Any excursion into the first triangle forces a
+marked edge at the next step. With no intervening turn around
+the second triangle, changing from $a$ to its reverse would
+require backtracking at $v$. The last two steps enter the first
+triangle and traverse $b$. Reversal sends $(a,b,k)$ to
+$(\bar b,\bar a,-k)$.
+
+For constant coefficients the summands indexed by $k$ in
+\eqref{paths} have identical transport. For $a=b=s$, truncation
+at $3+3h$, $h\ge0$, still retains $2h+1$ separate loop
+summands besides the vertex term. For example with perfect
+complexes over $\Z$ and both inputs the unit, these loop
+summands contribute $\Z^{2h+1}$ to $\pi_{-1}$. Identifying
+equal transports would already give the wrong group for $h=1$.
+
+\section{Shortening composites}
+\begin{theorem}\label{short}
+For every finite directed graph with the reversal and coefficient
+data of Section 2, $L(\Nil Q)\simeq0$.
+\end{theorem}
+\begin{proof}
+In every degree $n$ it suffices to kill the classes of Poincar\'e
+objects for the shift $[-n]$ \cite[Definition 2.3.11]{I},
+\cite[Corollary 4.4.6]{II}. Induct on the bound $N$ simultaneously
+over all the graphs. At $N=1$ use Lemma~\ref{erase} and extend
+from the discrete graph. Its opposite pairs are hyperbolic.
+
+Choose opposite signs on opposite vertices. If there is no arrow
+from positive to negative, the positive part of any representation
+is a subrepresentation with quotient supported on the negative
+part. The positive subcategory is isotropic by \eqref{rep} and
+this decomposition makes it Lagrangian. Indeed restriction
+to the positive part preserves the generating atoms or kills
+them. After extension by zero it is right adjoint to inclusion,
+as seen in \eqref{rep}. More directly, for a shifted Poincar\'e
+object $X$ the positive subobject $X_+$ has zero form and
+the map $X/X_+\to D_{[-n]}X_+$ induced by the pairing is an
+equivalence at each vertex. Here $D_{[-n]}$ denotes the
+shifted duality. This is a Lagrangian in the given object.
+Hence the class is zero, also in agreement with
+\cite[Lemma 3.5.6]{II}.
+
+Subdivide every positive-to-negative arrow with a new mark,
+using distinct marks for distinct arrows. For one arrow of each
+reversal pair put the original map and label in the first half,
+followed by an identity. On its mate use the opposite order.
+Call the marks of the first kind late and the others early.
+Subdivision has a left inverse given by composition. Both respect
+duality and restrict to the nilpotent categories, as can be checked
+on atoms. An original atom acquires only branches with a
+single half-edge, and composition kills the new atoms and
+sends old atoms to their original counterparts. In the
+subdivided graph the old subgraph now has the one-way
+property. By Verdier
+localisation $L$ of the subdivided category maps equivalently to
+$L$ of its first-return quotient.
+
+It remains by Theorem~\ref{return} to kill every truncated return
+image. A string of $m$ returns meets $m+1$ marks. Let $b_i$ be
+one for a late mark and zero otherwise. The $i$th gap has
+$r_i\ge1$ uncut arrows because it goes from a negative vertex
+to a positive one. The number of original maps in the composite is
+\[
+ d=\sum_{i=1}^m(r_i+1-b_{i-1}+b_i)
+   =\sum_i r_i+m-b_0+b_m\ge2m-1 .
+\]
+These are consecutive maps on an original path with only identity
+steps inserted. For $N\ge3$ the new bound
+$\lceil(N+1)/2\rceil$ is strictly smaller. This proves the step
+by induction and the left inverse to subdivision.
+
+For $N=2$ a surviving arrow must have $r_1=1$, $b_0=1$, $b_1=0$.
+Reversal changes $(b_0,b_1)$ to $(1-b_1,1-b_0)$ and preserves
+$r_1$. By Lemma~\ref{erase}
+we can set all remaining pairs outside this list to zero with
+constant homotopies. Forget them and take the early marks as
+positive. The smaller graph has no positive-to-negative arrows.
+Forgetting and extending by zero preserve atoms, and the modified
+form is in the image of extension by zero. Its class vanishes,
+which completes the induction.
+\end{proof}
+
+\subsection{Shortening on the two circles}
+Return to Section~\ref{two-circles}, now choosing signs and marks
+as in the proof of Theorem~\ref{short}. Use the two displayed
+orientations as positive. The only positive-to-negative turns
+are from one triangle to the other at $v$. These two turns
+are mates. Subdivide them and mark the new vertices, dropping
+the previous markings.
+
+Between two successive marks, after the first half-edge out
+of the initial mark, the path has just left $v$ in the negative
+direction. It takes two uncut turns to arrive back at $v$,
+at least one to change from negative to positive, and two more
+to arrive at $v$ in the positive direction, ready for the next
+cut. Thus $r_i\ge5$ and $d\ge6m-1$ in this example.
+In particular for an original bound of two, every first-return
+arrow is nullhomotopic. The general proof needs the extra
+early-mark argument because the bound five depends on this
+particular subdivision of the two circles.
+
+\section{Passing to Karoubi theory}
+\begin{proof}[Proof of Theorem~\ref{main}]
+For a finite simplicial graph put $P=\N(F)$. For a Poincar\'e
+category $D$ write $D[\Gamma]$ for the colimit of the constant
+diagram on $B\Gamma$ and $D^\natural$ for its idempotent
+completion. Take $\Gamma=\Z^j$ with $j\ge0$. Replace every
+fibre of $F$ by the completion of its constant extension
+and denote the resulting system by $F_j$. We claim that
+\begin{equation}\label{extension}
+ (P[\Gamma])^\natural\simeq\N(F_j).
+\end{equation}
+
+To construct the comparison, apply the cocones in the
+vertex and edge fibres to the representation model of
+Proposition~\ref{kernel}. The fibre functors commute with
+transport, carry atoms to atoms and carry the pairing with
+$S^{\sgn}$ to the target pairing by their duality
+comparisons. Thus they give a cocone of Poincar\'e functors
+on $P$. The target is idempotent complete.
+
+Write $i$ for the canonical functor into a constant extension,
+also allowing completion of the target. For underlying
+stable categories we have
+\[
+ \map_{D[\Gamma]}(ix,iy)
+ \simeq\bigoplus_{\gamma\in\Gamma}\map_D(x,y).
+\]
+Indeed the forgetful functor preserves colimits by
+\cite[Propositions 6.1.2 and 6.1.4]{I}. Exact spectral
+presheaves on the extension are equivariant exact spectral
+presheaves on $D$ by the colimit universal property.
+The left adjoint to restriction takes a presheaf to the
+free sum of its translates. On representables it takes
+$y$ to the presheaf represented by $iy$, by Yoneda.
+Evaluation at $x$ gives the formula. The summand at
+$\gamma$ uses the cocone automorphism indexed by $\gamma$.
+
+Consequently both sides of \eqref{extension} compute maps
+between extended atoms by the same sum. In \eqref{rep}
+each vertex and arrow uses the same index $\gamma$ since
+the transports intertwine the cocones. The finite fibre
+calculation commutes with this sum, and the comparison is
+the identity on each corresponding summand. For the bilinear
+comparison, duality sends the cocone automorphism to the inverse
+automorphism on the dual. Thus transposition pairs the summand
+at $\gamma$ with that at $\gamma^{-1}$. This uses the same
+transport along the two inputs and makes no assumption that
+involution fixes the group labels individually. This proves
+full faithfulness on generators. In each extended fibre
+the original images thickly generate: quotienting by their
+thick closure annihilates the whole defining cocone and
+hence the quotient functor before completion, which suffices
+also after taking retracts. The same reasoning applies to
+the source of \eqref{extension}. All target atoms therefore
+belong to the image. The source form is homogeneous
+quadratic by Proposition~\ref{kernel}, the colimit formula
+of \cite[Remark 6.1.3]{I} and preservation of zero linear
+part by left Kan extension and retracts. So is the target
+form. The underlying equivalence with its duality comparison
+therefore proves \eqref{extension} as stated.
+
+By Proposition~\ref{kernel} and Theorem~\ref{short},
+$L((P[\Z^j])^\natural)=0$ for every $j$.
+
+Use the decoration construction of \cite[Definition 3.1.1]{IV}.
+Set $E_0=TL$, identified with $D\mapsto L(D^\natural)$
+by \cite[Proposition 3.1.3]{IV} and \cite[Corollary 4.4.5]{II},
+and put $E_{r+1}=TE_r$. These functors vanish on hyperbolic
+categories. For $E_0$ use that completion of a hyperbolic
+category is hyperbolic and that $L$ is bordism invariant.
+The circle extension of a hyperbolic category is again
+hyperbolic by \cite[Corollary 7.2.21]{I}. Indeed the top
+row in the defining square for $TE_r$ always consists of
+values on hyperbolic categories. Its vanishing leaves just
+the bottom row, since $T$ suspends the total fibre once.
+This proves the hyperbolic assertion by induction and gives
+\[
+ E_{r+1}(D)\simeq\fib\big(E_r(D)\to E_r(D[\Z])\big).
+\]
+Now induct on $r$ simultaneously for all $j$. The bottom
+row for $D=P[\Z^j]$ uses the consecutive indices $j,j+1$
+by iterated colimits, so $E_r(P[\Z^j])=0$ for all $r,j$.
+By \cite[Proposition 3.1.7]{IV}, $\colim_r E_r=\LL$,
+since the tower starting at $TL$ is cofinal in the full
+tower. Hence $\LL P=0$. Apply \cite[Proposition 3.12 and
+Theorem 3.14]{LNS}. In particular the stronger Karoubi
+localisation hypothesis in that proposition holds for
+$\LL$, which is also bordism invariant
+\cite[Definition 1.2.10 and Lemma 1.2.11]{IV}.
+
+For arbitrary small graphs subdivide and pass to the
+filtered union of finite subgraphs. A cocone over the
+union is a compatible family of cocones on the subgraphs,
+so both assembly diagrams are computed by this filtered
+colimit, using also \cite[Corollary 1.2.16]{IV} on the
+target. A wedge of circles indexed by any small set
+models the classifying space in the statement.
+\end{proof}
+
+\begin{remark}
+The classwise finiteness in the proof has two different sources.
+In the shortening argument $N-1$ is replaced by
+$\lceil (N-1)/2\rceil$ until the special bound two is reached.
+At each step the quotient class is lifted from some finite return
+graph. There is no uniform cutoff on the lengths of the first
+returns in this argument.
+
+There is a second finiteness assertion after passage to decorations.
+The collapse of the circle splits $D\to D[\Z]$. The fibre formula
+therefore gives a natural summand
+$E_r(D)\to\Omega^r L((D[\Z^r])^\natural)$. If two classes agree in
+Karoubi theory, their representatives at a common sufficiently large
+stage agree in that summand. In the ordinary group this gives an
+isometry after adjoining metabolic objects on both sides
+\cite[Remark 2.3.12]{I}. Neither step fixes a particular nullhomotopy.
+\end{remark}
+
+\begin{cor}
+The same assembly equivalence holds over $BG$ if $G$ is an
+iterated extension of finitely many free groups of arbitrary rank.
+\end{cor}
+\begin{proof}
+For an extension with kernel $H$ and quotient $J$, let
+$p:BG\to BJ$. Factor the comparison through
+$\colim_{BJ}\LL(p_!F)$. For the first map, the pointwise
+comparison $p_!(\LL F)\to\LL(p_! F)$ is computed over
+the homotopy fibre $BH$, since the base is a groupoid.
+It is an equivalence by the assertion for $H$, naturally
+over $BJ$. For the second map apply the assertion for $J$.
+Indeed one may first complete the fibres of $p_!F$:
+this preserves their $\LL$-values, and the two resulting
+colimits have equivalent completions by the universal
+property of the reflection into complete categories.
+Induction on the number of extensions proves the claim.
+\end{proof}
+\input{references}
+\end{document}
