@@ -1,0 +1,1872 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\cdz}{\operatorname{cd}_{\Z}}
+\newcommand{\KH}{\mathrm{KH}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Sph}{\mathbb S}
+
+\title[Integral assembly in low cohomological dimension]{Integral algebraic $K$-assembly for tree actions and three-dimensional Poincar\'e duality groups}
+\date{}
+\begin{document}
+\begin{abstract}
+We prove integral injectivity in all degrees for groups acting on
+trees with vertex stabilizers of integral cohomological dimension at
+most two. For integral Poincar\'e duality groups of dimension three
+we construct a left inverse in the stable homotopy category, allowing
+a nontrivial orientation character. The common issue is detection
+of torsion in the abelianization. Free nilpotent quotients control the
+addition of paths in localization sequences. For the duality theorem
+we use two ideals with finite intersection of supports, test the assembly
+after smashing with finite spectra, and handle the remaining phantom
+map by separating the free homology coordinates.
+\end{abstract}
+\maketitle
+\raggedbottom
+\section*{1. Statement and conventions}
+We write $E=K(\Z)=\KH(\Z)$, $E_i=\pi_i E$,
+$B(H)=E\wedge BH_+$ and $Y(H)=\KH(\Z H)$.
+Here $K$ is nonconnective algebraic $K$-theory,
+$\KH$ is homotopy $K$-theory and spaces in a smash of spectra
+denote suspension spectra. Write $s:B\to Y$ for free assembly.
+\begin{thm}\label{main}
+If $G$ acts without inversions on a tree and
+$\operatorname{cd}_{\Z}G_v\le2$ for all vertex stabilizers, then
+$s_n(G)$ is injective for every integer $n$. In particular
+\[
+ H_n^G(E_{\rm VCyc}G;\mathbf K_{\Z})\longrightarrow K_n(\Z G)
+\]
+is injective in every degree.
+\end{thm}
+Finite integral cohomological dimension excludes torsion by
+restriction to finite cyclic groups. Every finite subgroup of a
+group acting without inversions on a tree fixes a vertex.
+Thus $G$ is torsion-free. Its integral cohomological dimension is
+at most three by resolving the vertex and edge permutation modules
+of the tree. We do not assume a two-dimensional model for any
+vertex classifying space.
+For torsion-free groups the only nontrivial virtually cyclic
+subgroups are infinite cyclic. The free assembly on each is an
+equivalence by regularity and Bass--Heller--Swan. Transitivity
+therefore identifies the two sources, and the map into $Y$ factors
+through the ordinary group-ring target.
+
+\section*{2. Tree comparison}
+For $U=B,Y$ use $d^U:U_{\rm e}\to U_{\rm v}$ for the difference
+of incidence maps from the direct sum over edge orbits with chosen
+orientations to the sum over vertex orbits. The cellular sequence
+for homotopy orbits and the tree property of \cite[Theorem 11.1]{BL}
+give natural rows
+\[
+0\to\cok d^U_n\to U_n(G)\to\ker d^U_{n-1}\to0.
+\]
+For the second row apply equivariant homology to the tree and use
+that projection to a point induces an equivalence. Conjugation by
+stable letters is included in the homotopies of the cellular maps.
+We first work with finite connected quotient graph and finitely
+generated edge and vertex groups.
+
+We will construct for each such stabilizer $H$ a natural map
+\[
+ p_H:Y_n(H)\to H_2(H;E_{n-2})
+\]
+whose restriction to assembly is surjective, with kernel on the
+source given by basepoint and loop classes. On $\ker p_H$ we will
+construct, for every $m\ge2$ and $\chi:H\to\Z/m$, a homomorphism
+\[
+ \lambda_{H,\chi}:\ker p_H\longrightarrow E_{n-1}/mE_{n-1}
+\]
+natural for embeddings with restriction of the character. On
+an assembled reduced loop $h$ times a coefficient $x$ it reads
+$\chi(h)x$ up to a fixed sign. These properties imply injectivity
+on the stabilizers. For the cokernel comparison the argument will
+first subtract an assembled edge input to reach $\ker p_H$.
+This order avoids any requirement of compatible splittings
+on the entire target spectra.
+
+
+Sections 3--13 establish this comparison and apply it to invariant
+representatives. Sections 14--17 use ordinary $K$-theory and a second
+localization to treat groups with two suitable families of supports.
+Section 18 proves the following additional assertion. For each integral
+Poincar\'e duality group of dimension three the map
+\[
+ K(\Z)\wedge BG_+\longrightarrow K(\Z G)
+\]
+has a left inverse in spectra. Here a left inverse is taken in the
+stable homotopy category for the fixed group. No functorial choice
+is asserted. Both results concern the original integral coefficients.
+
+\section*{3. Free nilpotent towers}
+Write $F$ for a free group of finite rank and $L_c=F/\gamma_{c+1}F$
+for its lower central quotients. A tower is pro-zero if for each
+stage a later transition into that stage is zero. No inverse limit
+exactness is presumed. We work with $E=K(\Z)$ and reduced homology
+of based classifying spaces.
+\begin{thm}
+For each $i\ge2$, $H_i(L_c;\Z)$ is pro-zero.
+For fixed $j$, the kernel of
+\[
+\widetilde E_j(BL_c)\longrightarrow
+H_1(F;\Z)\otimes E_{j-1}
+\]
+given by projection to the coordinate circles is pro-zero.
+The indicated map is split by the generator circles at every stage.
+\end{thm}
+\paragraph{Polynomial modules.}
+We give details to account for integral torsion. The classical Hall
+basis theorem gives free abelian lower central factors of finite
+rank, so the $L_c$ are torsion-free finitely generated nilpotent.
+For such a group $P$ take a central series with infinite cyclic
+factors, in Mal'cev coordinates. Multiplication and inversion are
+rational polynomial and multiplication in coordinate $i$ is addition
+plus a polynomial in earlier coordinates (Hall polynomials, see \cite[p.~1]{Hall}).
+The group has a finite classifying complex by iteration of mapping
+tori using cyclic quotients. Use an adapted series, deleting the last,
+central, coordinate for induction.
+For an abelian group $A$, write $I(A)$ for integer-valued polynomials
+in these coordinates tensored with $A$, as functions with left
+translation action. Products of binomial polynomials give an integral
+basis by finite differences, and evaluation is faithful also after
+tensoring, by the same triangular differences. Each finite set lies
+in a finitely generated unipotent submodule: bound the weighted
+degree, choosing each new weight larger than the weighted degrees
+in earlier variables of its correction terms for generator
+translations and their inverses. Each difference lowers weight.
+Use the subgroup of $A$ generated by the finitely many coefficients.
+
+For a central last generator, the difference operator on $I(A)$
+is surjective by the binomial identities, and its kernel consists
+of polynomials independent of that variable. The cyclic subgroup
+spectral sequence therefore reduces the calculation to the quotient,
+giving $H^{>0}(P;I(A))=0$ by induction.
+
+If $M$ is a finitely generated unipotent $P$-module, embed it
+equivariantly in $I(M_{\rm ab})$ by $a\mapsto(g\mapsto g^{-1}a)$,
+where the subscript forgets the action. Indeed the action of each
+generator power is a finite binomial expansion in its nilpotent
+difference. A class of positive degree is killed in a finitely
+generated unipotent submodule containing this copy of $M$, since
+cohomology commutes with the filtered union by finiteness of $BP$.
+\paragraph{Proof of Theorem 2.}
+For $q\ge2$ any class of $H^q(L_c;M)$ with such coefficients dies
+upon inflation to some $L_d$. For $q=2$ the class defines an
+extension by $M$, nilpotent because the action is unipotent.
+Lifting the generators of $F$ gives the required factorization into
+this extension from a sufficiently deep quotient. The pullback
+extension splits. For $q>2$, embed $M$ in the finite module just
+constructed (finite generation is meant). The class comes from
+degree $q-1$ with coefficients in its unipotent cokernel. Apply
+induction and naturality of the connecting map.
+
+Take the trivial coefficient $M=H_i(L_c;\Z)$, finitely generated,
+and a cohomology class lifting its identity by universal coefficients.
+Its vanishing after inflation proves the first assertion, integrally.
+For the second, take the cofiber of the generator wedge in $BL_c$.
+It has zero reduced homology in degrees zero and one and pro-zero
+integral homology in higher degrees. For fixed constant coefficients
+the same follows by universal coefficients, composing two transitions
+to kill both layers. The reduced AHSS for the cofibers now has
+pro-zero terms on each fixed diagonal from page two. A map zero
+on a term stays zero on its subsequent subquotients. Since $E$ is
+connective, there are finitely many filtration layers for fixed total
+degree, uniformly in the stage. Composing enough transitions gives
+zero on the abutment. The generator wedge splits stably by the
+coordinate projections, proving the result. $\square$
+
+\paragraph{Application to other nilpotent groups.}
+Let $U$ be finitely generated torsion-free nilpotent. For any fixed
+$j$, there is an epimorphism $L_d\to U$ such that the reduced
+$E_j$-image is contained in the span of generator circles with
+coefficients. Start with an epimorphism $F\to U$, factor at its
+nilpotency class, and apply Theorem 2. This holds simultaneously
+for any finite list of degrees. The cofiber proof also applies with $E$ replaced by $K(\Z)\wedge L$
+for a fixed finite spectrum $L$, since only a lower bound was needed.
+For ordinary $K$-theory on the group rings of these nilpotent groups
+one may use the same assertion via \cite[Theorem 1.1]{W}, regularity
+and naturality of assembly.
+For a map into a torus the circle
+span is exactly the degree-one stable summands. For a general $U$,
+the span need not be a split summand.
+
+\section*{4. The degree two projection}
+Let $H$ be finitely generated with $\cdz H\le2$, and $X$ a nonempty
+countable free $H$-set. The trivial group needs no detector.
+Put $F=\Z^{(X)}, A=\Z^X, Q=A/F$. Coinduction gives
+$H^1(H;Q)\cong H^2(H;F)$. Lift a crossed homomorphism representing
+$w$ to functions $a_g$ in $A$. Over $R=\Z[t^{\pm1}]$ the matrices
+$U_g e_x=e_{gx}t^{a_g(gx)}$ multiply modulo the finite support ideal
+$I$ of the row and column finite matrix ring $M$. Form
+\[
+D_X(w):Y(H)\to\KH(M/I)\xrightarrow{\partial}
+\Sigma\KH(R)\to\Sigma^2 E .
+\]
+The last arrow uses the reduced Laurent circle. The boundary is
+the localization boundary for finite free families inside countable
+families with row and column finite morphisms. Maps to and from a
+finite family factor through finite coordinates, giving the Karoubi
+filtration \cite[Theorem 5.1(ii)]{Ka}. The countable free object generates up to summands,
+and the finite corner gives the coefficient ring. Apply localization
+over polynomial simplices and realize, using the map from polynomial
+matrices to matrices over polynomial rings (an isomorphism on finite
+corners). Tensoring with finite free integral modules gives compatible
+products on the three categories and the quotient, hence $E$-linear
+maps. Changes of lifts vanish in the quotient, coboundaries and
+relabelings conjugate, and finite block sums add.
+
+Equivalently, in each polynomial degree the finite matrix ideal
+has local units. Its excision follows from the flat idempotent ideal
+criterion explained in Section 14. The unitization is a filtered union
+of unitizations of finite matrix rings, on whose augmentation fibers
+the maps are corner inclusions. This also proves the corner comparison
+without any identification of infinite matrices of polynomials with
+polynomials of infinite matrices.
+
+On the unit family $BH_+\to B(H)$ the rank of $D_X(w)s$ is
+$\epsilon_* w$ for summation $\epsilon:F\to\Z$. Indeed the lifts
+$U_g$ trivialize the boundary on edges. On $(g,h)$ the relative
+automorphism $U_gU_hU_{gh}^{-1}$ differs from the identity on a finite
+block only. The boundary in the localization fiber is represented
+by this finite block since its complementary identity contributes
+zero. Its Laurent index sums the entries of $a_g+ga_h-a_{gh}$.
+Here and below we base the discrepancy at the output:
+traverse the inverse direct edge first, then the $h$-edge
+and then the $g$-edge. Based at the input the product would
+be $U_{gh}^{-1}U_gU_h$. It conjugates the displayed
+discrepancy by a monomial matrix, hence just reindexes
+the scalar exponents. We split the finite corner only
+after making the composition comparison in the quotient.
+This fixes the boundary sign. Restriction to the two-skeleton
+detects degree two cohomology.
+
+
+\paragraph{Additivity on homotopy groups.}
+The same construction before Laurent projection works with labels
+in a finitely generated torsion-free nilpotent group $U$ using
+$U^X/U^{(X)}$. Every system of crossed labels lifts through an
+epimorphism between such groups. Indeed intersect the kernel
+with a central series of the source with infinite cyclic factors.
+At each nontrivial central step the lifting obstruction lies in
+$H^2(H;Q)=H^3(H;F)=0$. Functions modulo finite support preserve
+these extensions by coordinatewise lifting. Free $\KH$ assembly
+for $U$ is an equivalence by successive cyclic extensions using
+the tree property. In particular the boundary on an input of
+degree $n$ takes values in $E_{n-1}(BU)$.
+Given two labels, lift their joint system on $\Z^2$ to a sufficiently
+deep two-generator free nilpotent group. Theorem 2 implies the
+reduced boundary class in the torus is in the span of coordinate
+circles. The basepoint component vanishes by the genuine permutation
+lift. Addition on that span is ordinary addition. Thus $D_X$
+is additive on homotopy groups, without a claim that the circle
+multiplication has no Hopf component on the whole torus.
+
+\paragraph{Descent and support.}
+Write $X=H\times O$. The kernel of summation to $\Z^{(O)}$ is
+the sum of images of right generator differences on $F$.
+Since $H^2(H;-)$ is right exact and the generator set is finite,
+permutation invariance and additivity descend $D_X$ through this
+sum map. On $O$ take a single cycle or a bilateral shift and repeat
+with its difference to descend to $H^2(H;\Z)$. Lifts on one orbit
+suffice, the complementary permutation representation lifts before
+the quotient. Thus the resulting $D_H$ is natural under embeddings
+of these groups, by restricting the free set.
+
+Let $A_H=H_{\rm ab}$, $P=\ker((\Z H)^S\to\Z H)$ for finite
+generators $S$, using generator differences. This projective module
+is a summand of a free module via $j,q$ with $qj=1$. Its coinvariants
+are free, splitting as $H_2(H;\Z)\oplus P'$ with $P'$ finite rank.
+For fixed $z\in Y_n(H)$ the functional $u\mapsto D_H(u)_*z$ depends
+on finitely many free coordinates of $H^2$ and the finite Ext part.
+Indeed lift $z$ by filtered continuity to a presentation on $S$
+with finitely many true relators. For a functional $l$ on $H_2$,
+extended by zero on $P'$, lift it by
+$w(p)=\sum_b j(p)_b\,l(\overline{q(e_b)})$.
+For the finitely many chosen relator boundaries, first
+take the union of the supports of their images under $j$.
+For the resulting finite set of $b$ take the supports of
+the projections of $\overline{q(e_b)}$ to the free second
+homology. These two finite steps give the asserted bound. If $l$ vanishes there, the pullback of $w$ is zero in
+cohomology: the presentation resolution maps in degree two by those
+boundaries and higher terms map to zero since $P$ embeds in degree
+one. The pulled back crossed homomorphism then lifts to an actual
+$A$-cocycle, so the matrix boundary vanishes on $z$.
+
+Smith reduction of $P'\to\Z^S$ now identifies these functionals
+with $H_2(H;E_{n-2})$: free coordinates have finite support and
+a diagonal $m$ gives $E_{n-2}[m]$. Evaluation is canonical, giving
+a natural projection $p_H:Y_n(H)\to H_2(H;E_{n-2})$.
+\paragraph{The restriction to the assembled source.}
+Stably $BH_+$ splits into the sphere, circles, suspended Moore spectra
+for the torsion coordinates, and two-spheres for a basis of $H_2$.
+Indeed stable reduced Hurewicz in degree one is an isomorphism
+and in degree two is onto by connectivity. Extend the torsion loops
+over Moore cells and apply stable Hurewicz to the homology equivalence.
+The rank computation determines maps into $\Sigma^2E$ on these
+blocks by connectivity. Thus $p_H s$ reads two-spheres and the top
+projections of Moore blocks. Its kernel is
+$E_n\oplus(A_H\otimes E_{n-1})$ and it is onto.
+The indicated loops are reduced stable maps of circles;
+they are additive by degree one stable Hurewicz. For clarity,
+each diagonal $m$ contributes a suspended Moore spectrum, whose
+cofiber sequence gives the injection $E_{n-1}/mE_{n-1}$ and the
+top projection onto $E_{n-2}[m]$. This proves the claimed exact
+description of the kernel on the source.
+
+\section*{5. Admissible paths}
+Let $H$ be finitely generated of integral cohomological dimension
+at most two, $X$ a countable nonempty free $H$-set, and
+$z\in\pi_n\KH(\Z H)$ with $p_H z=0$ in the notation of Section 4.
+Choose a point representing $z$ in the corresponding mapping space.
+A system of labels in $U$ means a crossed homomorphism into
+$U^X/U^{(X)}$ with the permutation action. The monomial construction
+of Section 4 gives a boundary point
+\[
+ b_U\in\Omega^\infty\Sigma^{1-n}\widetilde E(BU).
+\]
+Use reduced projection after inverse free $\KH$ assembly, which is
+an equivalence for these poly-$\Z$ groups by successive tree
+sequences. The unreduced augmentation component has the canonical
+trivialization given by the permutation representation. Functoriality
+in label maps is understood with the paths from naturality of
+localization and assembly.
+
+Every such system lifts along any epimorphism between finitely
+generated torsion-free nilpotent groups. Filter its kernel by
+intersection with a central series of the source with infinite
+cyclic factors. Each nontrivial layer is central and infinite cyclic.
+The obstruction after functions modulo finite support lies in
+$H^2(H;\Z^X/\Z^{(X)})=0$ by coinduction and the dimension bound.
+The sequence of label groups is exact by coordinatewise lifting.
+In particular one can lift a system to any sufficiently deep free
+nilpotent cover on chosen generators.
+
+\begin{prop}
+For every $U$ the point $b_U$ lies in the zero component. For
+$U=\Z^k$ there is a preferred class of paths to zero modulo loops
+in the circle span $E_{n-1}^k$. These classes are compatible with
+integer linear maps of labels, diagonal conjugation and equivariant
+relabeling of $X$.
+\end{prop}
+\begin{proof}
+Lift to $L_d$ sufficiently deep for degrees $n-1,n$. The lifted
+point has zero coordinate classes by $p_Hz=0$ and Section 4.
+Theorem 2, applied to the transition through a fixed intermediate
+stage mapping onto $U$, gives zero in $U$. This proves the first
+claim also when $U$ is itself a chosen cover.
+
+For a torus choose such a deep cover and project any path from its
+boundary point to zero. The choice of path changes the projection
+by a circle loop by Theorem 2 in degree $n$.
+
+Given two covers with lifts, pair the labels in their fiber product
+over the torus. Representatives agreeing modulo finite support in
+the torus can be made to agree pointwise by altering finitely many
+entries for each group element. This gives a crossed homomorphism
+modulo finite support into the fiber product. The fiber product is
+a subgroup of a finitely generated nilpotent group, hence finitely
+generated, torsion-free and nilpotent. By the first claim it has a
+path to zero, comparing the two projections. For a linear map
+between tori use the same proof with the fiber product over the
+target. A circle loop maps to a sum of circle loops, by the stable
+splitting of a map from a circle to a torus. Diagonal conjugation
+lifts coordinatewise, and its natural isomorphism supplies the
+comparison path before projection. Permutations lift identically.
+\end{proof}
+
+\paragraph{Consequences at the level of points.}
+For one label let $T(a)$ be the torsor of homotopy classes of paths
+to zero, under $E_{n-1}$. For two labels, admissible paths for the
+pair map bijectively to $T(a)\times T(b)$ since the two projections
+identify the circle span with $E_{n-1}^2$. Push the unique such
+path for any pair of specified paths along addition. This defines
+a sum in $T(a+b)$, equivariant for addition on the acting groups.
+For three labels use the same projection bijection and the two
+integer addition matrices. Both orders of summation agree.
+Permutation gives commutativity and the zero label has the preferred
+constant path from its genuine permutation lift. This argument uses
+only the circle span on loops. It does not assert that multiplication
+on the whole torus has zero Hopf part.
+
+The construction is compatible with finite disjoint blocks:
+a pair of lifted label systems on disjoint blocks can be lifted
+to the same deep free nilpotent group, and paths there add by the
+direct sum law for localization. The product of the two original
+systems on a common $X$ instead uses the joint torus, as above.
+Paths varying the input point $z$ are compatible by transporting
+on a common cover. A loop of inputs can translate an individual
+path, so descent of an invariant to homotopy groups requires a
+further check.
+
+
+\section*{6. Cochains and representatives}
+\paragraph{Conventions.}
+Use a finite alphabet $S$, a free presentation $R\to F(S)\to H$,
+$P=R_{\rm ab}$ and $\Lambda=\Z H$. The graph cover of the rose
+identifies $P$ with the kernel of $\Lambda^S\to\Lambda$ given by
+generator differences. It is projective by dimension shifting.
+For a left module $V$ write $C^1(V)=V^S$, $C^2(V)=\Hom_\Lambda(P,V)$,
+and $d$ for restriction. For a countable nonempty free $H$-set $X$,
+put $F_X=\Z^{(X)}$, $A_X=\Z^X$, $W_X=C^2(F_X)$.
+For $w\in W_X$, choose $a\in C^1(A_X)$ with $da=w$, possible
+by coinduction. The labels on generators multiply along words and
+have finite defects on each relation. The point $z$ representing a
+class in $\ker p_H$ is fixed for now. Put $M=E_{n-1}$.
+
+\paragraph{Path convention.}
+A path means a homotopy class relative to endpoints. A boundary
+of a genuine matrix lift has a distinguished path to zero by
+localization. The path depends on the lift. Replacing it by a finite
+automorphism on a lifted loop changes the path by its finite
+corner class.
+
+\paragraph{Why the finite-corner rule is relative.}
+Use the fiber description of localization for finite families
+inside countable families. A lift of an object or a loop to the
+middle category specifies a trivialization of its connecting
+image. Two lifts agreeing in the quotient differ by an element
+of the fiber equipped with that identification. For an automorphism
+which is the identity off finitely many coordinates, split the
+module into this finite block and the complement. The complementary
+identity contributes the constant comparison, and the finite block
+maps to the zero object in the quotient. Thus the comparison in
+the fiber is the class of the finite automorphism. For a diagonal
+block with exponents $k_i$, reduced Laurent projection gives
+$\sum k_i$ by the circle splitting. This description is compatible
+with tensoring by finite free integral modules and hence with
+multiplication by coefficient classes. It is used both in the
+calculation on a bar two-cell in Section 4 and in the word
+comparison of Section 11.
+
+\paragraph{Conventions for choices.}
+One can take paths in the fundamental groupoid of the mapping
+space out of the sphere of degree $n$. All maps from the label
+groups to spectra are taken as natural transformations, including
+the inverse of the free assembly equivalence on the nilpotent
+groups. Inverses of this equivalence of diagrams are unique up to
+contractible choice. Thus changing parentheses in a composition
+uses the corresponding homotopy of the diagram. The sum of paths
+for a joint label in Section 5 is a separate operation defined
+by its two projections, not an arbitrary choice of paths for the
+circle multiplication.
+
+\section*{7. The extension over cochains}
+For chosen $a$ take paths from its reduced Laurent boundary at $z$
+to zero. These form an $M$-torsor by Section 5. Changing $a$ with
+$da$ fixed changes it by an $A_X$-coboundary since $H^1(H;A_X)=0$.
+Identify the torsors by the diagonal conjugation path. The ambiguity
+is an invariant function on $X$, constant on each orbit.
+
+Here is why this ambiguity acts trivially. Represent $z$ at a stage
+$H_0$ with alphabet $S$ and finitely many true relations, including
+a comparison path to $z$, by continuity. Remove finitely many orbits
+containing the defects on these relations. On the complement the
+matrices lift genuinely over $H_0$, and the diagonal commutes with
+the lift. The localization trivialization is natural under this
+automorphism. On each removed orbit the automorphism is multiplication
+by a single Laurent unit. Its loop on the full boundary is the product
+of that unit with the boundary class: this is the tensor action of
+the rank-one module with that automorphism on the localization
+sequence. The class is zero by Section 5 and augmentation. Finite block
+additivity proves the assertion. The same proof works for a change
+of lift of a diagonal modulo finite support, since a diagonal equal
+to one modulo finite support is identity in the quotient.
+
+Write $\widehat W_X$ for the resulting set over $W_X$. Addition of
+paths is the joint-label operation of Section 5. More explicitly the
+admissible joint paths form a torsor under the coordinate loops.
+Their two projections determine a unique joint path, then sum the
+labels. The fiber product comparison of Section 5 makes this independent
+of the cover and compatible with conjugations. Three coordinates
+prove associativity, exchange proves commutativity and the maps
+$(1,-1)$ and addition give inverses. The zero-label path for the
+genuine permutation lift is the identity. Thus
+\[
+ 0\to M\longrightarrow\widehat W_X\longrightarrow W_X\to0
+ \tag{2}
+\]
+is an abelian group extension. Relabelings act by isomorphisms,
+trivial on $M$. Composition follows from composition of permutation
+isomorphisms. On finite disjoint blocks the path sum agrees with
+direct sum, as can be checked by lifting the joint labels on each
+block to the same cover. Coherence here needs only equality of
+path classes: natural isomorphisms of matrix functors compose by
+the two-simplex of their nerve. The block interchange acts by the
+symmetry of the target infinite loop space, with all boundary
+points in the zero component.
+
+There is a homomorphism $D:C^1(F_X)\to\widehat W_X$ over $d$.
+Use the specified finite labels and the zero-label path, since the
+quotient matrices are identical. Joint finite labels are also zero
+in the quotient, giving additivity. This need not be a function of
+$d$ alone.
+
+\section*{8. Local control without a finite relation module}
+Fix the stage $H_0$ above. For any prescribed finite depth of
+central lifts there is a finite list $J\subset R$ such that a label
+system with zero actual defects on $J$ can be lifted through that
+depth retaining zero actual defects on the defining relators of
+$H_0$. The list can be chosen independently of $X$ and the labels.
+Here a central step has kernel $\Z$, and all generator labels are
+actual functions with the crossed rule on the free group.
+
+To see this for one step and a desired finite list $I$, split
+$P\xrightarrow{j}\Lambda^{(B)}\xrightarrow{q}P$ with $qj=1$.
+Represent $q(e_b)$ by words $r_b\in R$. For each $r\in I$, express
+$r$ as the product of conjugates and inverse conjugates of the $r_b$
+specified by $j(\bar r)$, followed by a finite product of commutators
+in $R$. Include in $J$ the words of $I$, all used $r_b$, and both
+entries of every such commutator. Lift the labels modulo finite
+support by Section 5, then choose representatives projecting exactly
+on generators by finite changes. The relators have finite support
+values upstairs. On $J$ those values are central functions. Thus
+the lifted value on each $r\in I$ is exactly the combination
+specified by $j(\bar r)$ of the lifted values on the used $r_b$:
+conjugation there acts by permutation and the commutators disappear.
+These values extend to a map $P\to A_X$ by composing $j$ with
+the assignment on used basis elements and zero elsewhere. By
+coinduction this map is $d$ of an $A_X$-cochain. Subtract that central
+cochain on the generators. The new defects are still finitely
+supported on every relator since the assigned values all had finite
+support. The new defects on $I$ vanish. Iterate backwards through
+the prescribed steps.
+
+Apply this to a fixed sufficiently deep two-generator free nilpotent
+cover of the two-torus in Section 5 for degrees $n-1,n$. Enlarge $J$
+to include the stage relators. On the subgroup
+$W_X^0=\{w:w(\bar r)=0\ (r\in J)\}$ there is a section
+$\sigma_X^0$ of (2) given by the genuine lift over $H_0$.
+It is additive: for two such labels lift jointly as above and use
+the genuine trivialization upstairs over $H_0$. Its projection is
+an admissible joint path, with exactly the two specified coordinate
+paths. The sections commute with relabeling and finite blocks.
+They are defined for the fixed input and comparison path.
+No assertion of independence of the choice of $H_0$ is required.
+
+\section*{9. Descent on the regular orbit}
+Take $X=H$ and right translations $R_g$ (use a right action
+throughout). Quotient (2) by differences of these translations.
+We claim the result is exact:
+\[
+ 0\longrightarrow M\longrightarrow
+ T_H=(\widehat W_H)_H\longrightarrow C^2(\Z)\longrightarrow0.
+ \tag{3}
+\]
+Indeed $F_H^S\xrightarrow{\sum(R_s-1)} F_H\to\Z\to0$ is exact
+as left modules. Apply $\Hom_\Lambda(P,-)$, using finite $S$.
+It remains to prove that if $\sum(R_s-1)v_s=0$ in $W_H$,
+the same sum on arbitrary lifts is zero. The sum is independent
+of the lifts. Regard the tuple as a map from $P$ to the kernel of
+the displayed difference map. This kernel is the cycle module
+of the Cayley graph with edges $h\to hs$.
+Precompose the tuple with $q\,\mathrm{pr}_{B_0}j$ for finite
+$B_0$ containing all supports of $j(\bar r)$ for $r\in J$.
+The truncated tuple still takes values in the cycle
+module, since we precomposed the entire relation by one
+endomorphism of $P$. This endomorphism fixes every $\bar r$
+in the test list by $qj=1$. The omitted tuple lies componentwise in $W_H^0$ and still satisfies
+the relation. Its lifted sum vanishes by the equivariant additive
+section. The retained tuple is a finite sum of tuples obtained by
+applying finite graph cycles to single maps $P\to\Lambda$ (the
+coordinates of $j$). Each cycle is a finite sum of closed walks.
+For a walk use one lift of the corresponding coordinate and its
+successive right translates. The edge differences telescope,
+including a negative translate for a reversed edge. This proves (3).
+
+The map $D$ descends to $\overline D:C^1(\Z)\to T_H$ by the same
+generator differences, since it is additive and equivariant.
+For $f\in C^1(\Z)$ lifting $\chi$ we have $df=m u$ uniquely in
+$C^2(\Z)$. Choose any $t$ over $u$ in (3) and define
+\[
+ \lambda_{H,\chi}(z)=[m t-\overline D(f)]\in M/mM.\tag{4}
+\]
+Changing $t$ adds a multiple of $m$ and changing $f$ by $m g$ is
+absorbed by changing $t$ by $\overline D(g)$. This construction
+uses paths even though the final value is a homotopy group class.
+
+A path of input points transports (2) compatibly with $D$ and
+translations, identically on $M$. Joint admissibility transports
+by lifting the same labels before varying the input. Thus (4)
+depends only on the homotopy class. For addition of two inputs
+take the same labels and add their paths pointwise by the spectrum
+sum. This sends pairs above the same cochain to the extension for
+the sum, preserving addition by the joint-cover test. It sends
+$(D,D)$ to $D$ and adds the two kernel values. Hence (4) is additive.
+
+\section*{10. Folding arbitrary free sets}
+For a free $H$-set $X$ there is a homomorphism
+$\widehat W_X\to T_H$ over summation $C^2(F_X)\to C^2(\Z)$,
+identity on $M$ and sending $D$ to $\overline D$ after summation.
+Here are details needed because infinitely many orbits cannot
+simply be added in an abstract abelian group.
+
+First for finitely many orbits use direct sum and identify each
+orbit with $H$. Changing the identifications is immaterial by (3).
+More explicitly, lifts on the component orbits give a lift on
+their union by direct sum. All lifts on the union arise this way,
+and the ambiguity consists precisely of shifts in $M$ summing to
+zero by the torsor property. Thus addition in $T_H$ is well defined.
+
+In general choose identifications on all orbits. Separate a finite
+set of orbits containing the supports of $w(\bar r)$ for $r\in J$.
+On the complement use the section of Section 8 and send this chosen
+lift to the class of $\sigma_H^0$ of the orbit sum. The sum is
+defined at each element of $P$ since the values have finite support.
+Other lifts differ by a single element of $M$, which is carried
+unchanged. Increasing the finite set has no effect by finite block
+compatibility and additivity of the local sections. This proves
+additivity by taking common finite sets. For $D$ include the finite
+support of the generator cochain in the finite set.
+
+To check changing the infinitely many identifications, write the
+translations on the complementary orbits as words in $S$.
+The difference of the two sums there is $\sum_s(R_s-1)v_s$
+by telescoping each such word. Each $v_s$ is well defined as a
+map $P\to\Lambda$: on each argument only finitely many orbits
+contribute and each word is finite. At a letter $s^{-1}$ use the negative of the partial
+translate ending at that letter, so its $R_s-1$ difference
+has the required direction. Each $v_s$ vanishes on $J$
+because every component there was zero. Thus its local section lifts this difference by the same telescoping formula
+after summing by generator. Its image in (3) is zero.
+This proves independence and invariance under every equivariant
+permutation of $X$, using the same finite stage in source and target.
+
+\paragraph{Restriction.}
+Let $i:H\hookrightarrow L$ be an embedding of finitely generated
+groups of the indicated dimensions. Choose words in the alphabet
+of $L$ for the generators of $H$. Substitution maps relations to
+relations and induces a chain map in degrees one and two using
+word paths and relation abelianizations. Pull back $L$-labels on
+the regular orbit by that substitution. This gives $H$-labels on
+$X=L$ and pulls $C^1,C^2$ back compatibly with $d$. A finite
+cochain remains finite since each chosen word is finite.
+
+At the input $z$ for $H$ use $Y(i)z$ for $L$, normalized by
+naturality of $p$. The quotient monomial representation obtained
+by substitution is precisely the restriction of the original one.
+This identifies the boundary points and paths, preserving addition
+by substitution on joint lifts. It preserves $D$ and commutes
+with right $L$ translations. After folding, the resulting map out
+of $\widehat W_L$ therefore factors through $T_L$ and is identity
+on $M$. On $C^1(\Z),C^2(\Z)$ it is word substitution. Formula
+(4) proves naturality. Using the identity embedding with two
+different alphabets also removes dependence on presentation.
+
+\section*{11. Calibration and conclusion}
+Let $z$ be the image under free assembly of a reduced loop $h$
+times $x\in E_{n-1}$. Use a fixed word for $h$. For every $w$,
+the lifted monomial along this word trivializes the localization
+boundary on the loop. Multiply the resulting path by $x$ using
+the external product. This gives a section of (2), equivariant
+under right translations and additive: for joint labels the word
+itself gives the lifted automorphism in every nilpotent cover,
+so its path is admissible and projects to the two choices.
+Gauge changes conjugate the word. The reduced basepoint uses
+the same genuine identity lift. For a finite generator cochain
+lifting $f$, compare this section on its differential with $D$.
+Their word lifts differ by the finite diagonal obtained by summing
+the successive translated labels along the word with signs.
+The relative finite-corner formula of Section 4 gives the sum of its
+exponents times $x$, namely the evaluation of $f$ on the signed
+letter counts times $x$. The section descends to (3), so using
+it for $t$ proves the asserted calibration modulo $m$.
+
+
+
+\section*{12. Proof of the tree theorem}
+First let $H$ be a finitely generated stabilizer. A class killed
+by assembly belongs to the kernel of $p_Hs$ from Section 4.
+Augmentation detects the basepoint. Integral characters detect
+the free loop coordinates by Laurent projection. For each cyclic
+torsion coordinate take its character and use Section 11 on the
+assembled loops. The resulting values detect the coordinates in
+$E_{n-1}/m E_{n-1}$, so the class vanishes. In particular all edge
+maps of assembly are injective, also in degree $n-1$.
+
+For a class in the kernel on $G$, the tree rows of Section 2 now
+give a vertex representative $b$ such that $s_{\rm v} b=d^Y y$.
+Choose $b'$ on edges with $p_{\rm e}s_{\rm e}b'=p_{\rm e}y$.
+Replace $b$ by $b-d^B b'$ and $y$ by $y-s_{\rm e} b'$.
+By naturality $p_{\rm v}s_{\rm v} b=0$ and $p_{\rm e}y=0$.
+Thus $b$ consists only of basepoint and loop classes. The basepoint
+sum vanishes by augmentation. It can be removed by edge basepoint
+terms by connectedness, making the same assembled adjustment to
+$y$ without disturbing its normalization.
+
+Write $A=\cok(\bigoplus H_1(G_e)\to\bigoplus H_1(G_v))$ with integral
+homology. For each cyclic torsion coordinate of $A$ the induced
+vertex characters agree along each edge. Sum (4) over vertices.
+In the equation $s_{\rm v} b=d^Y y$ the right side cancels by naturality. The left side is the selected
+coordinate of $b$ in $A\otimes E_{n-1}$ by calibration. Integral
+characters read the free coordinates by Laurent projection.
+Thus $b$ is zero modulo edge loops, proving injectivity.
+
+For general graphs take finite connected subgraphs containing a
+base vertex and the paths to it in a chosen maximal tree, finitely generated edge subgroups, and finitely
+generated vertex subgroups containing the incident images.
+The system is directed by enlargement. The graph of groups
+presentations with a fixed maximal tree, or the fundamental
+groupoids with basepoint, give the original group as the colimit.
+Both functors commute with these filtered colimits by continuity
+of $\KH$ and the simplicial bar construction. Subgroups inherit
+the dimension bound by restriction of resolutions. This proves
+the assertion in full generality. $\square$
+
+\section*{13. Invariant representatives}
+Let $G=N\rtimes_\phi\Z$ with $\operatorname{cd}_{\Z}N\le2$.
+In this section write $a_i:B_i(N)\to K_i(\Z N)$ for ordinary
+assembly and $C_i$ for its cokernel. Theorem 1 applied to a point
+gives the fiber injections, and applied to the line gives the
+injections for $G$. Here is the precise implication for fixed
+representatives.
+
+For any torsion-free $N$ the free source for $G$ is the mapping
+torus of the map on $B(N)$, since $BG$ is the mapping torus of
+$B\phi$. The corresponding torus on $K(\Z N)$ includes as a
+split summand by \cite[Theorem 0.1]{LS}. The composite map of tori
+with this inclusion is assembly. On the fiber the cocone extends
+scalars along the ring inclusion. Its cylinder is the natural
+isomorphism given by multiplication by the stable letter, using
+$tx=\phi(x)t$. These are the defining data for the torus summand.
+The convention of \cite{LS} uses $\Phi^{-1}$.
+Reversing the parameter changes both rows by the same identification
+$1-\phi^{-1}=-\phi^{-1}(1-\phi)$.
+Write $M_\phi$ for coinvariants and $M^\phi$ for invariants.
+The short exact rows for the two tori are
+\[
+ 0\to (M_n)_\phi\to\pi_n T_M\to M_{n-1}^\phi\to0.
+\]
+If $a_n$ and $a_{n-1}^\phi$ are injective, the kernel on $G$ is
+the kernel on the left. For $c\in C_n^\phi$ take a representative
+$y$ and write $(1-\phi_*)y=a_n b$. The class of $b$ modulo
+differences is independent of the lift and gives every such kernel
+element. It vanishes exactly when $y$ can be adjusted by an
+assembled class to be fixed. Thus
+\[
+ \ker a_n(G)\cong
+ C_n^\phi/\im\big(K_n(\Z N)^\phi\to C_n^\phi\big).
+\]
+In the dimension range above this is zero, with no restriction on
+$N_{\rm ab}$. In particular the two required fiber hypotheses
+were obtained without assuming a conclusion for the extension.
+
+\section*{14. Two support families and the second filtration}
+Let $G$ be finitely generated with $\cdz G\le3$. Let
+$\mathcal P,\mathcal U$ be two families of subsets of $G$,
+each closed under taking subsets, finite unions and all
+left and right translates, containing the finite sets.
+Assume any member of one family meets any member of
+the other in a finite set. Let
+\[
+  A=\Z G,\quad F=\Z^G,\quad P=\Z^{\mathcal P},\quad U=\Z^{\mathcal U}
+\]
+denote finite, arbitrary and the respective supported
+functions with left translation action. Assume
+\[
+                    H^3(G;P)=H^3(G;U)=0.                     \tag{A1}
+\]
+
+Assume in addition that $G$ is of type $\mathrm{FP}_3$. Thus there
+is a length-three finite projective resolution, by truncation.
+Write $K_L(R)=K(R)\wedge L$ for a fixed finite spectrum $L$,
+$E=K_L(\Z)$, $E_i=\pi_iE$, and $Y=K_L(\Z G)$. In Sections 14--16
+all constructions on rings are made in ordinary nonconnective $K$-theory
+and then smashed with $L$. In particular the module structures here are
+over $K(\Z)$, with all the relative maps obtained before smashing.
+Write $\mu$ for the resulting assembly and $\mathcal F_j$ for the image
+of the $j$-skeleton on $E_n(BG)$. The groups $E_i$ are finitely
+generated by \cite[Theorem 1]{Quillen} and finite cell induction.
+\begin{thm}\label{two}
+Under these hypotheses $\pi_n\mu$ is injective for every integer $n$
+and every finite spectrum $L$.
+\end{thm}
+We prove this theorem in three stages. The two support ideals yield
+a relative map on the second skeleton. A top-dimensional calculation
+then gives simultaneous normalization. Finally we use paths on the
+graph and finite projective duality.
+\subsection*{A ring square}
+Let $D$ be a group of labels and $B=\Z D$. Let $S$ be
+the ring of matrices over $B$ on $G$ with a finite set
+of possible $yx^{-1}$ for nonzero entries at $(y,x)$.
+The propagation set can vary with the matrix. In
+particular every row and column is finite. Let $I,J$
+denote the two-sided ideals supported in the two
+families in the row index. The column index has the
+same support property by left translation and finite
+unions. Then $I\cap J=I_0$ is the ideal of matrices
+of finite total support. Consider
+\[
+ \begin{array}{ccc}
+      S&\to&S/I\\
+      \downarrow&&\downarrow\\
+      S/J&\to&S/(I+J).
+ \end{array}                                                     \tag{A2}
+\]
+After applying $K$, its total fiber is canonically
+$K_L(B)$ by the finite coordinate corner. To check this,
+replacing the initial ring by $S/I_0$ gives a pullback
+square of surjections inducing a cartesian square on
+$K$. Indeed each support ideal has local units, the
+diagonal projections to unions of the relevant row
+and column supports. Their images still have local
+units. In particular in the new initial ring the
+kernel $I/I_0$ is flat on the right, a filtered union
+of projective right ideals given by these projections,
+and idempotent. The flat resolution of the quotient
+shows that its derived tensor with itself over that ring
+is the quotient. Apply Tor-unital excision \cite[Example 24 and Theorem 28]{T}.
+This leaves precisely the fiber of $K_L(S)\to K_L(S/I_0)$.
+For a coordinate projection $e$, the row and column
+multiplication $Se\otimes_B^{\mathbf L}eS\to I_0$ is
+an equivalence by the free column and row descriptions.
+Localization on perfect complexes gives that fiber as
+$K_L(B)$. All these comparisons commute
+with homomorphisms of label groups. Right translations
+on the positions act by ring automorphisms preserving
+(A2) and inducing the identity on the fiber, by the
+identifications of coordinate projectives. A right
+translation need not itself have finite propagation.
+
+\subsection*{A relative map and its choices}
+In the descriptions by objects and loops below, first use the
+unmodified $K$-spaces to specify all homotopies, then smash the
+resulting spectrum diagrams with $L$. This convention is important
+when $L$ is not a ring spectrum.
+
+Use normalized left inhomogeneous cochains. For a group
+$D$ write $D_P,D_U\subset D^G$ for functions equal to
+one outside the indicated supports. They are normal.
+Choose normalized labels $a_g\in D^G$ and $b_{g,h}\in D_P$
+satisfying
+\[
+       a_g(g\cdot a_h)a_{gh}^{-1}=b_{g,h}\pmod {D_U}.         \tag{A3}
+\]
+Here $(g\cdot v)(x)=v(g^{-1}x)$. On the free right
+$B$-module on $G$ take
+\[
+                      e_x\mapsto e_{gx}a_g(gx).
+\]
+In the last ring of (A2) this gives a representation of
+$G$. Write $T_j=E\wedge(BG^{(j)})_+$ for the bar
+skeleta, with the usual assembly to $Y$. Define
+$C_j=\operatorname{cofib}(T_j\to Y)$. There is a
+$K(\Z)$-module map
+\[
+                       C_2\longrightarrow\Sigma^2 K_L(B)         \tag{A4}
+\]
+from (A3), natural in label homomorphisms. We specify
+the contractions as they are essential here.
+
+Let $H_0,H_1$ be the horizontal fibers after applying
+$K_L$ to the top and bottom rows of (A2), respectively.
+Use the bottom boundary followed by the boundary of
+$H_0\to H_1$ in the form
+\[
+ K_L(S/(I+J))\longrightarrow\Sigma H_1
+                       \longrightarrow\Sigma^2 K_L(B).
+\]
+On the graph $T_1$ lift the vertex object and the labelled
+edges to $S/J$. This nulls the first boundary there.
+On each two-cell, with this contraction, the first
+boundary is the loop in $H_1$ of the discrepancy in
+(A3), with its identity trivialization at the last ring.
+Lift that loop to $H_0$ by the actual $b_{g,h}$ in
+$S$, with its identity trivialization in $S/I$.
+This contracts the second boundary on $T_2$ and gives
+(A4). Degeneracies have identity discrepancies.
+
+Here is a check of the relative loop and the specified
+comparison. Use the square of groups
+\[
+ \begin{array}{ccc}
+ D^G\rtimes G&\to&(D^G/D_P)\rtimes G\\
+ \downarrow&&\downarrow\\
+ (D^G/D_U)\rtimes G&\to&(D^G/(D_P D_U))\rtimes G .
+ \end{array}                                                     \tag{A5}
+\]
+Their classifying spaces map by the rank-one monomial
+objects to the four $K$-spaces. Translate the base
+objects to zero in this diagram of grouplike spaces.
+The horizontal fibers of the space square are $BD_P$
+and $B(D_P/(D_P\cap D_U))$ since the two maps are
+surjective. Their fiber is $B(D_P\cap D_U)$.
+This uses homotopy fibers of spaces before mapping
+to the infinite loop spaces, which preserve the
+target fibers. No commutation of suspension spectra
+with homotopy pullbacks is used.
+
+For the noncommutative comparison we again use the output
+as base vertex. With $A_g$ the monomial in (A3), the loop
+has matrix $A_g A_h A_{gh}^{-1}$. At row $y$ this is
+$a_g(y)a_h(g^{-1}y)a_{gh}(y)^{-1}$ in the indicated order,
+so the chosen lift is $b_{g,h}$ without a change of base.
+In the bottom row the lifted perimeter of a triangle
+together with its composition disk downstairs is the
+loop in the horizontal fiber given by the product
+of the first two edges times the inverse direct edge.
+Indeed first replace the consecutive edges by their
+product, then split off the discrepancy, by the
+composition disks in the nerve. The trivialization
+below is exactly the specified disk. This is also the
+relative cone formula for a boundary of spectra:
+a lift on the boundary of a disk gives the lifted
+sphere together with the disk in the quotient.
+The loop identification in the space fiber is unique
+up to contractible choices within the specified component
+since the loop space of the classifying space of a
+discrete group is homotopy discrete. Thus the path
+from (A3) and the actual lift by $b$ can be taken here
+before applying the functor to the $K$-spaces.
+Tensoring the resulting based families and homotopies
+by coefficient perfect complexes gives the asserted
+$K(\Z)$-linear maps. More formally use the free $K(\Z)$-module
+adjunction before smashing on the skeleta. All the comparison paths
+on triangles are supplied by (A5).
+
+A finite label $k\in D_P\cap D_U$ gives the ordinary
+loop $\sum_x[k(x)]$ in the total fiber. Split the
+finite diagonal off the complement. In the two adjacent
+quotients its projective is zero, with the canonical
+zero paths, so inclusion of the finite corner reads exactly this loop.
+
+\subsection*{Vanishing and finite changes}
+Now take $D=\Z$ with additive notation. The inputs form
+the abelian group
+\[
+ \mathcal Y=\{(a,b):a\in C^1(G;F),\ b\in C^2(G;P),\
+                                   \delta a-b\in C^2(G;U)\}.
+\]
+For $z\in\pi_{n+1} C_2$ write $d_z(a,b)\in E_{n-2}$
+for (A4) followed by reduced Laurent projection.
+The following statements concern the maps with their
+specified contractions.
+\begin{enumerate}
+\item If $\delta a\in C^2(G;U)$ and $b=0$, the value
+vanishes. There is a global lift through $S/J$,
+and the prescribed contraction is its restriction.
+\item If $\delta a\in C^2(G;P)$ and $b=\delta a$, the
+value vanishes. The map lifts through $S/I$.
+Indeed the first boundary on all of $Y$ then lifts
+to $\Sigma H_0$ by the top row boundary. On the graph
+use the actual edges in $S$ and on each triangle
+the resulting discrepancy is $\delta a$ before either
+quotient. This is exactly the lift of the relative construction,
+by the two row diagrams in (A5). Hence the global
+contraction restricts to the specified one.
+\item For $k\in C^2(G;A)$,
+\[
+          d_z(0,k)=\pm\left\langle\epsilon k,
+                                  \operatorname{cell}(\partial z)
+                             \right\rangle .                  \tag{A6}
+\]
+Here $\epsilon$ sums the finite coordinates and
+$\operatorname{cell}$ projects $T_2$ to $T_2/T_1$,
+so the right side is the finite sum with coefficients
+in $E_{n-2}$. In fact the zero labels give a global
+contraction as in item 1. Changing the lifted triangle
+loop from zero to $k$ changes the contraction by the
+finite loop in the total fiber computed above.
+The difference therefore factors by the connecting
+map $C_2\to\Sigma T_2$ followed by the collapsed graph.
+The reduced Laurent projection takes $[t^m]$ to $m$.
+This proves (A6) with a single boundary sign.
+\end{enumerate}
+Right translation of both labels does not affect
+$d_z$ by the finite corner calculation and functoriality of these lifts.
+
+\subsection*{Joint lifts prove additivity}
+Condition (A1) and $\cdz G\le3$ imply
+\[
+                  H^2(G;F/(P+U))=0.                           \tag{A7}
+\]
+Indeed $0\to A\to P\oplus U\to P+U\to0$ gives
+$H^3(G;P+U)=0$. Use coinduction for $F$.
+The same holds for a finite free abelian coefficient
+group in place of $\Z$.
+
+Take two inputs $(a_i,b_i)$. In the quotient of full
+functions by supported functions on the sum family,
+the pair of $a_i$ is a crossed homomorphism with
+values in the functions to $\Z^2$ modulo that support.
+Lift it to every free nilpotent group $D_c$ of class
+$c$ on two letters modulo the same supports. In fact
+each successive layer is a finite free abelian group,
+central before adjoining the permutation action. On
+quotient functions its obstruction lies in the group
+(A7) with this finite multiplicity. It is zero. Choose
+actual representatives with the exact prescribed
+abelianization on each edge, changing them on a sum
+support when necessary.
+
+The resulting discrepancy $l$ on each triangle is a
+product of $P$-supported and $U$-supported functions.
+Choose a first factor $b$ so that $l=b$ modulo the
+second support. Its abelianization differs from
+$(b_1,b_2)$ on the intersection of the supports, hence
+on just a finite set for that triangle. Correct $b$
+there by any lifts of the required abelianization.
+This preserves (A3). Thus (A4) for $D_c$ projects to
+the two original relative maps, including their
+prescribed contractions. Its projection by adding
+the exponents likewise gives the map for their sum.
+
+Fix the degree $n$. Choose the nilpotency class $c$ large enough that the image of
+$\pi_{n-1}K_L(\Z D_c)$ in $\pi_{n-1}K_L(\Z[\Z^2])$ comes from
+the free group on two letters. This follows from Section 3 and
+assembly for torsion-free nilpotent groups.
+On that image the reduced Laurent projection for the
+sum character is the sum of the two reduced projections,
+by the two free circles. This proves additivity of $d_z$
+on the given $z$. No additive choice of homotopies is
+needed, and no assertion of additivity on an unrestricted
+two-variable Laurent summand is made.
+
+\subsection*{The invariant functional}
+The sequence
+\[
+ \mathcal Y\longrightarrow Z^3(G;A),\qquad (a,b)\longmapsto\delta b
+\]
+is onto by (A1). Indeed choose primitives of a given
+cocycle in $P$ and in $U$, and take a primitive of
+their difference in $F$. The kernel is the sum of the
+two zero cases above. For $\delta b=0$ write
+$b=\delta p$ in $F$, then use $(p,\delta p)$ and
+$(a-p,0)$. Hence $d_z$ induces an additive homomorphism
+\[
+              m_z:Z^3(G;A)\longrightarrow E_{n-2}
+\]
+invariant under all right translates. It satisfies
+$m_z(\delta k)=d_z(0,k)$ for arbitrary $k\in C^2(G;A)$.
+
+Take a class $v\in H^2(G;\Z/m)$ and choose a normalized
+cochain $k$ in $A$ lifting a representing cocycle
+under summation modulo $m$. Then $\delta k$ is a cocycle
+in the left ideal $I_m=\ker(A\to\Z/m)$.
+For a finite generating set $S_0$ of $G$ the map
+\[
+         A^{S_0}\oplus A\longrightarrow I_m,\qquad
+    ((f_s),f)\longmapsto \sum_s f_s(s-1)+mf
+\]
+is onto by telescoping words. Its map on three-cocycles
+is onto since the third syzygy of the trivial module
+in the bar resolution is projective. Indeed cocycles
+are maps on that syzygy. Equivalently lift first on
+cohomology by right exactness and then adjust a
+coboundary. Write
+\[
+                 \delta k=\sum_s c_s(s-1)+mc_*
+\]
+with all $c_s,c_*$ in $Z^3(G;A)$. Right invariance
+and additivity give $m_z(\delta k)=m\,m_z(c_*)$.
+By (A6) the second cellular coordinate of $\partial z$ thus
+pairs trivially with every $v\in H^2(G;\Z/m)$, with values in
+$E_{n-2}/mE_{n-2}$.
+
+An element of $\ker\mu_n\cap\mathcal F_2$ has a
+preimage in $\pi_nT_2$ killed in $Y$, hence is the
+image of some $\partial z$ as above. Its cellular cycle
+represents its second coordinate. In dimensions at
+most three the reduced second column has no incoming
+or outgoing differentials. The argument used the
+normalized bar resolution, not finite presentation.
+\section*{15. The top coordinate and simultaneous normalization}
+\subsection*{Evaluation on a three-cell}
+For a scalar input $(a,b)$ of Section 14, put $c=\delta b$
+in $Z^3(G;A)$. Compose its relative map with the Laurent
+projection to get
+\[
+                 D_{a,b}:C_2\longrightarrow\Sigma^3 E .
+\]
+The composite
+\[
+                 T_3/T_2\longrightarrow C_2
+                 \xrightarrow{D_{a,b}}\Sigma^3 E
+\]
+on a three-cell is multiplication by the integer
+$\pm\epsilon c$ evaluated on that cell. This means the
+degree on $\Sigma^3 K(\Z)$ before smashing with $L$.
+We give a local check at the formal lift level to fix
+the possible comparison of the two triangulations.
+
+Pull the entire construction back along a bar tetrahedron.
+Use the vertex permutations to identify all four indexed
+modules with the one at the initial vertex. The transports
+now have diagonal labels with ordinary simplex coboundary.
+This is the usual trivialization of the translation system
+on the simplex. In particular all support conditions are
+preserved and the alternating sum of the four transported
+values of $b$ represents the given group coboundary.
+Summation is unchanged by transport.
+
+On this simplex alone choose a finite-function two-cochain
+$k$ on the faces with $\delta k=\delta b$. It suffices
+to put the signed value on one face. Replace $b$ by $b-k$.
+The latter is closed, hence equals $\delta p$ for some
+$P$-valued edge cochain $p$ on the simplex. This uses
+only a finite sum of face values, by contraction to one
+vertex. Consequently the edge rule $a-p$ is composable
+modulo $U$ on the entire simplex. The images of $a$
+and $a-p$ at the final corner agree. We show that the
+contraction using $b-k$ on the two-skeleton extends to
+the interior after the second boundary.
+
+Use $a-p$ for a global bottom-row lift on this disk.
+Its difference from the prescribed graph lift is $p$
+modulo $U$. Thus the two contractions of the first
+boundary on the graph differ by these edge loops in
+the bottom horizontal fiber. They lift to the actual
+$p$ in the upper horizontal fiber. On a triangle the
+change of the lift of the discrepancy is exactly
+$\delta p$: multiply the three edge comparisons around
+that triangle. In more detail after trivializing the
+permutations all groups in this local calculation are
+the additive diagonal groups and their quotients.
+The paths from $a-p$ to $a$ used in the cone comparison
+are the product decompositions on the edges. Their
+triangle compatibility is the equality of the sum
+of these edge discrepancies with $\delta p$ in the
+top group $P$. It is witnessed by the multiplication
+simplices in $BP$. The images give the prescribed
+comparison in $B(P/A)$. There is no further choice
+of a filling of these loops up to relative homotopy
+since both classifying spaces are aspherical.
+
+This verifies the extension claimed above.
+Equivalently, the change from $a-p$ to $a$ on the graph
+has been lifted through the second arrow of fibers,
+including its boundary on the faces. The second
+contraction therefore agrees, up to a specified homotopy
+on the sphere, with the one induced by the global lift
+$a-p$. The disk with the modified face choices has
+zero relative value. Reinstating $k$ changes the value
+by the signed sum of its finite loops on the boundary
+faces, precisely the formula of Section 14,
+applied locally. This is $\pm\epsilon c$ by construction.
+The argument is performed on each characteristic simplex
+with its ordered faces. It permits repeated vertices and
+uses zero choices on degenerate inputs of the original
+normalized cochains. No global cochain $p$ has been assumed.
+
+\subsection*{The top edge}
+For any $c\in Z^3(G;A)$ choose a pair $(a,b)$ as in
+Section 14, and restrict $D_{a,b}$ from $C_2$ to $Y$.
+For the assembled source it kills the two-skeleton and
+reads the pairing with $\epsilon c$ on a representative
+from the three-skeleton, by the three-cell calculation. Every element
+is so represented by the skeletal spectral sequence
+and the dimension bound. In the top column there is
+no incoming differential after the cellular page.
+Hence the top graded quotient is a subgroup of
+$H_3(G;E_{n-3})$ and it is evaluated by this formula.
+
+We justify surjectivity onto that group. For any bounded below
+coefficient spectrum the reduced homological spectral sequence has
+only columns one to three after cellular homology. Consider the possible
+$d_2$ from three to one. Each cyclic primary projection of the finitely
+generated abelianization to $\Z/m$ lifts to a stable map from $BG_+$
+to $\Sigma M_m$, where $M_m$ is the cofiber of $m$ on the sphere.
+
+Indeed the latter target has $\pi_1=\Z/m$ and $\pi_2$ zero for odd
+$m$ and of order two for even $m$. In the even case the first Postnikov obstruction on the universal character $x$ belongs to
+$H^3(B(\Z/m);\Z/2)$. It must be primitive under addition, since
+it is obtained from a map of spectra. The periodic cyclic resolution
+shows that this group is generated by the product of the reduction
+of $x$ and the mod-two reduction of the integral Bockstein
+$\beta_m x$. Cup product by the latter integral class implements
+the shift by two of the periodic resolution. Adding a character
+from $S^1$ leaves the Bockstein unchanged and creates a nonzero
+mixed term in this product. More explicitly, write $u$ for the reduction of the
+integral class on the auxiliary circle. Pullback by the
+sum of the two characters differs from the sum of the
+pullbacks by $u\smile\rho_2\beta_m x$, nonzero by the
+field K\"unneth formula. The generator is therefore
+not primitive.
+The first obstruction vanishes. After pullback all remaining obstructions
+vanish by cohomological dimension. Choose successive lifts with comparison
+paths and take the homotopy limit of the Postnikov tower. For free
+coordinates take ordinary maps to circles. The resulting maps detect
+first homology with all constant coefficients and have targets with
+zero third homology with such coefficients. Naturality now kills $d_2$.
+This works also for the sphere as coefficient spectrum.
+
+For each $m$, every class of $H^3(G;\Z/m)$ lifts under
+summation and reduction from $H^3(G;A)$ by right
+exactness. These classes detect the top group with
+finite cyclic coefficients as in Section 14. For an
+integral coefficient the homology group $H_3(G;\Z)$
+is free abelian, being a subgroup of the top chain
+group of a length-three projective resolution after
+taking coinvariants. Thus reduction to finite cyclic
+groups separates its elements. For clarity, for $N=\Z/m$ the evaluation
+of $H^i(G;N)$ separates $H_i(G;N)$. The module $N$ is an injective
+cogenerator over itself, as is seen by identifying $\operatorname{Hom}_N(-,N)$
+with $\operatorname{Hom}_{\Z}(-,\mathbb Q/\Z)$ on modules killed by $m$.
+For a free coefficient use reduction of integral homology modulo every
+$m$, which injects after reduction into homology with $\Z/m$ coefficients.
+Finite generation separates the original classes. Apply these arguments
+to each summand of $E_{n-3}$ and $E_{n-2}$, using the preceding top
+calculation and the pairing of Section 14, respectively. Hence the kernel
+lies in $\mathcal F_1$.
+
+\subsection*{Normalizing a possible loop relation}
+Assume type $\mathrm{FP}_3$. Fix any
+\[
+                z\in\pi_{n+1} C_1 .
+\]
+Write $\bar z$ for its image in $\pi_{n+1} C_2$.
+The functional $m_{\bar z}$ of Section 14 on $Z^3(G;A)$
+vanishes on coboundaries by (A6): the boundary now
+comes from $T_1$, so the degree-two cellular coordinate
+is zero. It factors through
+\[
+                 H^3(G;A)_G=H^3(G;\Z).
+\]
+Indeed the functional is right invariant. The identification
+uses a finite projective resolution in the top degrees
+and right exactness of coinvariants, or the finite
+generator difference argument of Section 14 with integral
+augmentation.
+
+For any abelian group $M$ the evaluation
+\[
+ H_3(G;M)\longrightarrow\Hom_\Z(H^3(G;\Z),M)
+\]
+is an isomorphism in this situation. Take the finite
+free abelian chain complex in degrees zero through
+three given by coinvariants of a finite projective
+resolution. The top cycles with coefficients in $M$
+are the maps from the dual top term to $M$ vanishing
+on the image from the preceding dual term, as asserted.
+This proof retains the torsion from the preceding
+homology group.
+
+Apply this with $M=E_{n-2}$. The top coordinate just obtained lifts
+to $w\in E_{n+1}(BG)$ by the preceding argument.
+Choose the common sign so that the three-cell calculation reads
+$m_{\bar z}$ on this class, and subtract the composite
+\[
+         E_{n+1}(BG)\longrightarrow \pi_{n+1}Y
+                         \longrightarrow\pi_{n+1}C_1
+\]
+of $w$ from $z$. This does not change its boundary in
+$\pi_n T_1$. Its new image $\bar z$ satisfies
+\[
+           d_{\bar z}(a,b)=0\qquad\text{for all }(a,b)
+                              \text{ of Section 14}.             \tag{B1}
+\]
+In particular, before the triangle contractions are made,
+every scalar label $a$ with $\delta a$ supported in $P+U$
+gives a map $C_1\to\Sigma^3 E$ vanishing on this normalized
+element. To see this, take its graph contraction using
+the lower lift in Section 14. For every such $a$ one can
+choose $b$ by decomposing the discrepancy independently
+on each triangle. The map out of $C_1$ is the pullback
+of the one out of $C_2$, since the latter used precisely
+the given graph contraction. This observation will also
+be used for joint lifts and paths in Section 16.
+\section*{16. Descent of the graph class}
+Write $Y=K_L(\Z G)$ and $C_1=\operatorname{cofib}(T_1\to Y)$
+as in Section 14. Choose a possible kernel element in the
+first filtration. It lifts to $\pi_n T_1$ and this lift
+lies in the kernel of the map to $\pi_nY$. Choose a
+preimage $z\in\pi_{n+1} C_1$ under the connecting map,
+and normalize $z$ by Section 15, without changing its
+boundary. Fix a representative of this $z$ throughout.
+Keep $E=K_L(\Z)$ and put $M=E_{n-1}$. Write
+\[
+ X_V=\{a\in C^1(G;F):\delta a\in C^2(G;V)\}
+             \quad(V=P,U,P+U).
+\]
+Put $\Gamma=Z^1(G;F)$.
+For every $a\in X_{P+U}$ the graph-level map of Section 15
+has zero value on $z$. The choices of paths witnessing
+this zero will form a module extension. All paths below
+are homotopy classes relative to endpoints unless
+specifying diagrams of spectra.
+
+\subsection*{The graph map and its two nulls}
+For a label group $D$ use the matrix square (A2) of
+Section 14 over $B=\Z D$. Write
+\[
+  V_0=\operatorname{cofib}(K_L(S)\to K_L(S/I)),\qquad
+  V_1=\operatorname{cofib}(K_L(S/J)\to K_L(S/(I+J))).
+\]
+Thus $\operatorname{cofib}(V_0\to V_1)=\Sigma^2 K_L(B)$.
+Take actual normalized edges $a_g\in D^G$, composable
+modulo $D_PD_U$. On the bar graph the edges lift
+to $S/J$. This gives a square of arrows
+\[
+ \begin{array}{ccc}
+ T_1&\to& Y\\
+ \downarrow&&\downarrow\\
+ K_L(S/J)&\to& K_L(S/(I+J))
+ \end{array}
+\]
+by rank-one families on the left and the quotient ring
+representation on the right. Apply cofibers of rows,
+then pass to the cofiber of $V_0\to V_1$. This is the
+map $C_1\to\Sigma^2 K_L(B)$ of Section 15 before reduced
+projection. Throughout, discard the augmentation summand
+of $K_L(B)$ by its natural section. Evaluation on $z$
+is a point $b_D(a)$ of the mapping space
+\[
+ \operatorname{Map}\big(S^{n+1},\Sigma^2\widetilde K_L(\Z D)\big)
+\]
+where mapping spaces are for spectra.
+
+If the edges are composable modulo $D_U$, the bottom
+arrow comparison factors through the identity arrow
+of $K_L(S/J)$. Its cofiber is zero, giving a path
+$p_U(a)$ from the point to zero. If composable
+modulo $D_P$, the comparison lifts through the top
+row using actual graph edges in $S$ and the global
+representation in $S/I$. The resulting lift to $V_0$
+gives a second path $p_P(a)$. If composable without
+any quotient these paths agree. Indeed both factorizations
+are projections of the factorization through the identity
+arrow of $K_L(S)$, with the same graph lifts and global
+representation. Taking cofibers of this diagram supplies
+the homotopy between them. We use canonical cone paths
+throughout, not paths chosen merely from homotopy-group
+vanishing.
+
+\subsection*{Simultaneous lifting}
+Consider finitely generated torsion-free nilpotent
+label groups. Along a surjection between such groups
+an edge assignment composable modulo the sum support
+can be lifted to one still composable there, with
+exact prescribed image on each actual edge.
+Intersect the kernel with a central series of the
+source refined to have infinite cyclic factors.
+Such a series exists by the isolated lower central
+series and finite generation. At each nontrivial step
+the obstruction for quotient functions is in
+$H^2(G;F/(P+U))=0$ as in Section 14. Exactness at the
+level of quotient functions follows by lifting
+coordinatewise, with a correction on the supported
+set. The same correction gives the exact prescribed
+projection on actual edges. The argument works also
+modulo $D_P$ alone, or $D_U$ alone, since
+$H^2(G;F/P)=H^2(G;F/U)=0$ by the hypotheses.
+
+For every such $D$, every permitted edge assignment
+has $b_D(a)$ in the zero component. To see this take
+a free presentation on $r$ letters and factor the
+map through a fixed free nilpotent quotient of that
+free group. Lift the assignment to a deeper free
+nilpotent group $L_c$ of rank $r$. The value on the
+fixed intermediate free nilpotent group comes from
+the free group for $c$ large, by Section 3
+in degree $n-1$. This uses ordinary integral
+assembly equivalence on the torsion-free nilpotent
+groups. The reduced free group image is a sum of the
+$r$ circle coordinates, read independently by their
+characters to $\Z$. Each is zero by normalization,
+since the scalar assignments from those characters
+are in $X_{P+U}$. The point component has already
+been removed. Thus the value is zero on the intermediate
+group, and also on $D$.
+
+All the assignments in this proof are actual edge
+cochains. No comparison by a change of edge representatives
+in quotient functions is needed. With the specified
+representatives they are functorial under group
+homomorphisms on labels, with no choice of a new
+normalization for tuple inputs.
+
+\subsection*{The class of admissible paths}
+For $D=\Z^r$ choose a lift to a free nilpotent group
+on $r$ generators deep enough that its reduced
+$\pi_n K_L$ image on the torus consists of circle classes
+only, by Section 3. Project any path to zero for this
+lift, available by the simultaneous lifting argument. Call its translates by
+the subgroup of loops
+\[
+              M^r\subseteq\pi_n\widetilde K_L(\Z[\Z^r])
+\]
+from the $r$ coordinate circles admissible. They form
+a single coset independent of all choices. In fact
+path changes upstairs give only circle loops by the
+choice of depth. For two lifts take their fiber product
+over the torus. This is a subgroup of a finitely generated
+torsion-free nilpotent group, hence itself of that kind.
+The paired edges lie in the fiber product by exact
+agreement. Their defects satisfy the support rule by
+taking finite unions. The simultaneous lifting argument for this group gives a
+path projecting to both chosen classes. For an integer
+linear map of tori use the same argument taking the
+fiber product over the target torus. Circle loops map
+by the corresponding matrix on $M^r$, as follows by
+the stable circle inclusion in the product splitting
+of the torus. Therefore the preferred classes are
+compatible with all integer label substitutions.
+
+Here and below the natural constructions are maps of
+diagrams of spectra. Inverses of the natural corner
+equivalences may be taken on the diagram categories.
+Thus paths are transported by the naturality homotopies,
+and successive transports agree on relative path classes
+with transport by the composite. The reduced inverse
+assembly used to identify the circle summands has the
+same convention. The preferred class for a tuple is
+carried to the preferred class by simultaneous right
+translation of all positions, since this relabeling
+transports the lifted system. On the output use the
+canonical identification of translated coordinate
+projectives by matrix units, composing by multiplication
+of matrix units. This gives the required comparisons
+also for successive right translations. In particular
+the action on the group of loop differences is trivial.
+
+For one scalar assignment all paths to zero are
+admissible. For a tuple, projection of the admissible
+paths to the individual path sets is bijective, because
+it is equivariant for the isomorphism from the circle
+subgroup to $M^r$. For two scalar assignments and
+specified paths, project the unique admissible path
+for the tuple by addition of the labels. This defines
+a sum on paths over assignments. The same argument
+with triples and the two addition matrices gives
+associativity. The exchange map gives commutativity.
+The zero assignment has the path from its actual
+permutation lift. It is the image under the zero
+matrix of any admissible path: after reduction the map
+via the trivial label group is the zero map through
+the zero reduced spectrum. The natural comparison is
+the one given by the unlabelled representation.
+Using the map to the tuple with a zero entry proves
+the identity law. The matrices $(1,-1)$ and addition
+give inverses. Difference of paths in one fiber is
+the ordinary loop difference in $M$. Thus we have
+an exact sequence of right $A$-modules
+\[
+  0\longrightarrow M\longrightarrow\widehat X
+           \longrightarrow X_{P+U}\longrightarrow0             \tag{C1}
+\]
+with trivial right action on $M$.
+
+On $X_P$ the paths $p_P$ form an equivariant additive
+section and on $X_U$ the same holds for $p_U$.
+Indeed to check additivity lift paired labels modulo
+$P$ alone, respectively $U$ alone, as in the simultaneous lifting argument,
+and take the global path of the same kind upstairs.
+It projects to an admissible path with precisely the
+two prescribed projections. The sections agree on
+$\Gamma$ by the identity-arrow comparison. These checks require the two
+individual support hypotheses. Vanishing only for
+the sum support would not give these particular lifts.
+
+\subsection*{A finite-edge comparison}
+For $l\in C^1(G;A)$ both paths are defined. Their
+difference in $M$ is
+\[
+          p_P(l)-p_U(l)=
+             \pm\langle\epsilon l,\operatorname{cell}(\partial z)
+                       \rangle.                               \tag{C2}
+\]
+Here $\partial z\in\pi_n T_1$ and $\operatorname{cell}$
+uses the reduced graph. We spell out the relative paths.
+
+In the bottom arrow comparison of the graph construction the data
+for $l$ and for zero coincide because the finite edge
+changes vanish in $S/J$. The global lifts in $S/J$
+also coincide. Thus the $p_U$ path is unchanged.
+For $p_P$ the global representation in $S/I$ is
+unchanged and only the graph map to $K_L(S)$ varies.
+Consequently the two lifts to $V_0$ differ by the
+connecting map $C_1\to\Sigma T_1$ followed by the
+suspended difference of graph maps and its specified
+zero projection in $S/I$. This is the cofiber formula
+for changing the initial object in a square of arrows,
+keeping the last object and the projected comparison
+fixed. It also follows by gluing the two graph cones
+with opposite orientations. The difference vanishes
+with its given identification in the bottom row, hence
+gives a class in the fiber of $V_0\to V_1$.
+In $\operatorname{cofib}(V_0\to V_1)$ this is the
+difference loop of the two nulls, with one suspension.
+
+At the vertex the objects and paths are unchanged.
+On a graph edge divide the two monomial automorphisms
+by taking the product with the inverse unlabelled
+permutation. This multiplication isomorphism is
+the composition simplex in the group square of
+Section 14. The resulting automorphism is diagonal with
+exponent $l_g$, literally identity in the adjacent
+quotients. Both null comparisons therefore read the
+finite-coordinate projective with its canonical
+zero paths. Its reduced Laurent value is $\epsilon l_g$. Here the comparison on each edge starts by reversing the unlabelled edge, consistently with the output convention of (A3).
+Since the two paths agree for the zero assignment,
+these comparisons give (C2) up to one common
+boundary sign. This calculation concerns the difference
+of paths after evaluating a fixed relative input. It
+does not conclude equality of paths from equality of
+the two projected homotopy classes.
+
+\subsection*{An extension over the third syzygy}
+Let $\mathcal Y$ be the scalar pairs of Section 14.
+Pull (C1) back by $(a,b)\mapsto a$. Quotient the resulting
+extension by the submodule generated by
+\[
+       (p,\delta p,p_P(p)),\quad (u,0,p_U(u)),
+                    \qquad p\in X_P,\quad u\in X_U.
+\]
+The quotient is an extension
+\[
+  0\longrightarrow M\longrightarrow W\longrightarrow
+                Z^3(G;A)\longrightarrow0.                     \tag{C3}
+\]
+
+Indeed the indicated pairs generate the kernel of
+$(a,b)\mapsto\delta b$, which is surjective by
+Section 14. A relation between those two summands is
+$p=-u$ and $\delta p=0$, thus belongs to $\Gamma$.
+The sections agree there and are additive, so no
+nonzero element of $M$ is lost. In particular the
+intersection of the two types of pairs uses $\Gamma$,
+even though $X_P\cap X_U$ can be much larger.
+
+There is an equivariant additive map
+\[
+     D:C^2(G;A)\longrightarrow W,\qquad
+                 k\longmapsto (0,k,0_{\rm path})
+\]
+over $\delta$. For $l$ finite on each edge,
+\[
+                  D(\delta l)=\pm
+                 \langle\epsilon l,\operatorname{cell}(\partial z)
+                          \rangle\quad\text{in }M\subset W.     \tag{C4}
+\]
+In fact the two sections on $l$ with their bases
+$(l,\delta l)$ and $(l,0)$ are zero in the quotient.
+Subtract them and apply (C2). The sign depends only
+on the order of the two cones and the path convention.
+
+\subsection*{Finite projective descent}
+Choose a length-three resolution $R_*$ of $\Z$ by finite
+projective left $A$-modules and a comparison
+$f:B_*\to R_*$ from the normalized bar resolution lifting
+identity. Precomposition gives $f^*:R_i^*\to C^i(G;A)$,
+where $R_i^*=\Hom_A(R_i,A)$. In degree three the image
+is in cocycles. Lift the map $R_3^*\to Z^3(G;A)$ along
+(C3) by a right module map $\sigma:R_3^*\to W$, possible
+by projectivity of the dual of the finite projective.
+Thus
+\[
+                   d=Df^*-\sigma\delta_R:R_2^*\to M
+\]
+is an invariant additive map, where $\delta_R$ is the
+dual differential. For $v\in R_1^*$ equation (C4) gives
+\[
+       d(\delta_R v)=
+        \pm\langle\epsilon f^*v,\operatorname{cell}(\partial z)\rangle .
+                                                               \tag{C5}
+\]
+This only splits the pullback of (C3) on a finite
+projective. There is no claim that the dual of an
+infinite projective is projective.
+
+Set $\xi=\operatorname{cell}(\partial z)$.
+
+We can now avoid a separation argument. By
+finite projectivity
+$\operatorname{Hom}_{A^{\rm op}}(R_i^*,M)
+  \cong M\otimes_A R_i$.
+Thus $d$ is a two-chain and the last equality
+says exactly that its boundary is $\pm f_*\xi$,
+where $\xi$ is viewed as a chain with trivial
+right coefficients. Consequently $\xi$ is zero
+in $H_1(G;M)$.
+
+The point part is zero by augmentation. On
+the reduced graph the edge map to the image
+of the first skeleton factors through this
+ordinary first homology by the cellular
+differential. Thus the proposed class was
+zero. This proves Theorem~\ref{two}.\qed
+\section*{17. Constructing the supports}
+\begin{thm}
+Let $G$ have type $\mathrm{FP}_3$ and $\cdz G\le3$.
+Set $A=\Z G$ and $D=H^3(G;A)$ as a right module.
+Suppose there is a finitely generated subgroup $H\le G$
+such that every $d\in D$ belongs to a right $\Z H$-submodule
+finitely generated as an abelian group. Suppose moreover
+one of the following holds.
+\begin{enumerate}
+\item $H$ is not virtually nilpotent.
+\item $H$ contains $\Z^2$.
+\item There exists an infinite order $s\in H$ with
+no positive power conjugate in $G$ to a negative power.
+\end{enumerate}
+Then Theorem~\ref{two} applies to $G$.
+\end{thm}
+\subsection*{A sufficient pair of paths}
+We will construct simple infinite paths $(x_n),(y_j)$
+in $H$ with finitely many left steps and
+\[
+                 \#\{(n,j):g x_n h=y_j\}<\infty
+                               \qquad(g,h\in G).              \tag{D1}
+\]
+Let the support families be generated respectively
+by the two path images under left and right translation,
+finite unions and taking subsets. They contain the finite
+sets and satisfy the intersection condition by (D1).
+Write $P,U$ for the corresponding integer function modules.
+
+Since there is a length-three finite projective resolution,
+for every left $A$-module $V$ we have
+\[
+                   H^3(G;V)=D\otimes_A V.                     \tag{D2}
+\]
+Indeed dualize the last two terms and use right exactness
+of tensor. To show the right side vanishes for $V=P,U$,
+consider a tensor of $d\in D$ with a function $f$
+supported on one translated path $z_n=g x_n h$ or
+$g y_n h$. Partitioning a finite union into pieces
+reduces every tensor to sums of these. The left steps
+$s_n=z_{n+1}z_n^{-1}$ lie in a finite subset of $gHg^{-1}$.
+The assumed property of $D$ holds over that conjugate:
+take a suitable subgroup of $D$ containing $dg$ and
+multiply on the right by $g^{-1}$. Denote the resulting
+abelian-finitely-generated submodule containing $d$ by $D'$.
+
+In the balanced tensor product one may move a value $v$
+at $z$ to $v s^{-1}$ at $sz$. The formula works for a
+function of values in $D'$ supported at all positions
+where the step is $s$. Indeed the tensor over $\Z$
+of $D'$ with the group of all integer functions on
+those positions is the group of $D'$-valued functions
+there by finite presentation over $\Z$.
+Define
+\[
+      t_0=d f(z_0),\qquad
+      t_n=d f(z_n)+t_{n-1}s_{n-1}^{-1}.
+\]
+For each step $s$ take values $t_n$ at positions with
+$s_n=s$ and subtract their transported values.
+This is zero in the balanced tensor. Summing over the
+finite set of steps gives $d\otimes f$, proving (D2)
+vanishes as required.
+
+\subsection*{Paths by volume growth}
+In case 1 use
+a symmetric finite generating set of $H$ and its lazy simple walk with holding probability $1/2$. Write $V(r)$ for word-ball volume in $H$.
+By \cite[Corollary 1.6]{Kl}, $V(r)\ge c r^6$ for $r\ge1$
+with some $c>0$. In fact a bounded subsequence of
+$V(r)/r^6$ at unbounded radii would give weak
+polynomial growth.
+
+Write $T$ for the lazy walk operator by left steps
+and $\mathcal E(f)=\langle (1-T)f,f\rangle$.
+For $\|f\|_1=1$, let $B_r f$ be its average over
+left translations in the ball. Then
+\[
+ \|B_r f\|_2\le V(r)^{-1/2},\qquad
+ \|f-B_r f\|_2\le C r\,\mathcal E(f)^{1/2}.
+\]
+The first follows by the convolution bound, and the
+second by telescoping a word and bounding the squared
+generator differences by a constant times the energy.
+Choose $r$ the least integer above a sufficiently
+large multiple of $\|f\|_2^{-1/3}$ to obtain
+$\mathcal E(f)\ge c'\|f\|_2^{8/3}$.
+For $f_n=T^n\delta_1$ and $u_n=\|f_n\|_2^2$, positivity
+and contractivity of $T$ give
+\[
+             u_n-u_{n+1}\ge c' u_n^{4/3}.
+\]
+By convexity the increments of $u_n^{-1/3}$ are
+bounded below by $c'/3$. Thus $\sum_n\|f_n\|_2<\infty$.
+
+Take two independent walks started at the identity.
+Extend their distributions by zero to $G$. The expected
+number of coincidences in (D1) is at most
+$(\sum_n\|f_n\|_2)^2$ by Cauchy--Schwarz since the two
+translations are permutations of $G$. Each vertex is
+also visited only finitely often almost surely.
+Countability gives these conclusions simultaneously.
+For each walk take the step following the last visit
+to each current vertex. This gives simple paths of
+the required kind, preserving (D1). No comparison of
+intrinsic and ambient word lengths is needed.
+
+\subsection*{Deterministic paths}
+In case 2 fix $K=\Z^2\subset H$. For an irrational
+$0<\alpha<1$ take the path
+\[
+                  x_n=(n,\lfloor n\alpha\rfloor).
+\]
+For the second path take $y_j=(j,\lfloor j\beta\rfloor)$
+with $\beta$ chosen below. Both have only two steps.
+For $g,h\in G$ the set of $x\in K$ with $gxh\in K$,
+when nonempty, is a coset in $K$ of
+$K\cap g^{-1}Kg$. Indeed the quotient of two such
+outputs is the conjugate by $g$ of the quotient of
+the inputs. If this subgroup has rank at most one,
+the path $x_n$ visits the coset only finitely often
+since its asymptotic direction is irrational.
+
+If the rank is two, conjugation gives an injective
+linear transformation on the finite-index lattice
+into $K$, hence a rational invertible matrix on
+$\mathbb Q^2$. On the coset the map is its affine
+translate. Infinitely many coincidences would force
+the line of $(1,\beta)$ to equal the image of the
+line of $(1,\alpha)$ under this matrix, by passing
+to direction limits. Choose $\beta$ irrational in
+$(0,1)$ outside the countable collection of slopes
+of all those images. This proves (D1).
+
+In case 3 use $x_n=s^n$ and $y_j=s^{-j}$. Infinitely
+many pairs in (D1) would have a pair of indices strictly
+increasing in both entries. Dividing the two equations
+would conjugate a positive to a negative power,
+contrary to the hypothesis. This proves (D1) in the
+remaining case. Now the path criterion and Theorem~\ref{two} give the
+theorem.
+
+\paragraph{Remarks.}
+For example the third criterion applies whenever $G$
+has an infinite central element. In fact such an
+element acts trivially on $D$: its action on $A$
+from the right equals its action from the left, and
+the cohomology action combining inner conjugation
+with coefficient action is identity. One may also
+see this by comparing multiplication by the central
+element on a projective resolution with identity,
+both lifting the trivial-module identity. This example
+requires no finite generation of $D$ over $\Z$.
+
+\section*{18. Splitting for a duality group}
+\begin{thm}
+If $G$ is an integral Poincar\'e duality group of dimension three,
+its integral $K$-assembly from the virtually cyclic family has a
+left inverse in the stable homotopy category.
+\end{thm}
+\begin{proof}
+Write $\omega$ for the orientation character. We use a finite projective
+resolution of length three and cap product with the fundamental class
+in the form
+\[
+ H^i(G;M)\cong H_{3-i}(G;M\otimes\Z^\omega).
+\]
+In particular $H^3(G;\Z G)=\Z^\omega$ as a right module. If $G$ is
+virtually nilpotent, use \cite[Theorem 1.1]{W}. Otherwise Section 17
+applies with $H=G$, so assembly is injective after all finite spectrum
+tests. Since $G$ is torsion-free, it suffices as in Section 1 to use
+the arrow
+\[
+ a:E\wedge B\longrightarrow K(\Z G),\qquad
+ E=K(\Z),\quad B=\Sigma^\infty BG_+ .
+\]
+
+\paragraph{The free coordinates.}
+For each free generator of integral homology choose a stable lift
+from a sphere of the same degree. The point and degree-one classes
+are immediate. In degree two use reduced stable Hurewicz surjectivity.
+In degree three use the top edge of Section 15 for the sphere. These
+choices give $j:W\to B$, where $W$ is a finite wedge of spheres.
+The homology of $\operatorname{cofib}(j)$ is finite in each degree
+and supported in degrees one and two, since $H_3(G;\Z)$ is free. Indeed on integral
+homology $j$ includes the chosen free direct summands, so
+the cofibre has just the finite torsion quotients. The
+degree-two lifts use that the cofibre of $\Sph\to H\Z$
+is $2$-connective and the reduced suspension spectrum of
+$BG$ is $1$-connective.
+
+We construct $E$-linear maps out of $K(\Z G)$ to the corresponding
+suspensions of $E$ whose composites with $a$ evaluate the dual bases.
+Use augmentation in degree zero and characters into $\Z$ followed by
+Laurent projection in degree one. In degree three the group is zero
+in the nonorientable case. In the orientable case lift the dual
+class along $H^3(G;\Z G)\to H^3(G;\Z)$ by right exactness, and use
+the map of Section 15 for the sphere test. The three-cell computation
+gives the required degree, after fixing the cone sign.
+
+For degree two we explain why cyclic stabilizers suffice.
+For an infinite cyclic $C\le G$ the map
+\[
+ H^2(G;\Z[G/C])\longrightarrow H^2(G;\Z)
+\]
+identifies under duality and Shapiro with the map on twisted first
+homology induced by inclusion. Indeed the twist of the induced
+module is induced from the restricted twist, and augmentation is
+the counit after twisting. In the orientable case loops generate.
+In the nonorientable case the homology sequence of the index-two
+orientation kernel shows that orientation-preserving loops still
+generate, since $H_1(C_2;\Z^-)=0$ by the cyclic resolution. Thus each
+integral degree-two class is a finite sum of such images.
+
+Set $X=G/C$. Each class on the left maps to zero in
+$H^2(G;\Z^X)=H^2(C;\Z)=0$. Choose a one-cochain of functions whose
+coboundary represents the finite-support class. Apply the monomial
+construction of Section 4 over $\Z[t,t^{-1}]$ on $X$, this time
+in ordinary $K$-theory. It uses only the given primitive and the
+finite matrix ideal. In detail the matrices represent $G$ modulo that
+ideal, giving a ring map out of $\Z G$. The localization boundary
+followed by reduced Laurent projection yields a map
+$K(\Z G)\to\Sigma^2 E$. On a bar triangle the lifted edge product
+times the inverse direct edge is diagonal of finite support with
+exponent the coboundary. The finite corner therefore gives exactly the
+sum of the exponents, as in Section 6. This computes the required
+degree-two class on the source. No vanishing in cohomological
+dimension three for the permutation module was used here.
+Taking lifts of a dual basis under universal coefficients gives
+the desired maps.
+
+Combine them into $b:K(\Z G)\to E\wedge W$. The composite
+$b a (1\wedge j)$ is a triangular matrix of $E$-module maps.
+Indeed entries from lower degrees to higher degrees vanish by
+connectivity, and entries in equal degrees are integers computed
+by the cellular evaluations above. The diagonal blocks are identities.
+Thus this matrix is invertible. Postcompose $b$ with its inverse.
+The projection $ba$ now splits $1\wedge j$. The complementary summand
+is $Z=E\wedge\operatorname{cofib}(j)$. All $\pi_i Z$ are finite
+by the homological spectral sequence, universal coefficients and
+\cite[Theorem 1]{Quillen}.
+
+\paragraph{The phantom issue.}
+Put $P=\operatorname{fib}(a)$ and let $i:P\to E\wedge B$ be the
+fiber map. Its projection to $E\wedge W$ is null. For any finite
+spectrum $D$ the map $[D,i]$ is zero, since it is tested by
+$\pi_0$ after smashing with the finite dual of $D$, and Theorem~\ref{two}
+makes $[D,a]$ injective. It remains to show that the component
+$P\to Z$ itself is null.
+
+The group $G$ is countable and so is its ring. The finite matrix
+and simplicial models for connective ring $K$-theory give countable
+homotopy groups. The negative groups are countable by the Bass
+cokernel description. The bar source has countable homotopy groups
+as well. Hence $P$ admits a countable cell model by successively adding
+generators and killing kernels on homotopy groups. It is a sequential
+homotopy colimit of finite subspectra $P_r$, as follows. Start with a countable wedge mapping onto
+all homotopy groups, then at each round attach countably
+many cells killing the kernel so far with specified null
+composites. The colimit maps equivalently to $P$.
+Compactness factors each attaching map through a finite
+subcomplex of earlier rounds. Closing any finite list
+under these dependencies is finite, by induction on the
+largest round. Enumerating the cells and closing the
+initial lists gives the required exhaustion. This works
+also for cells unbounded below. For the tower of
+finite groups $[\Sigma P_r,Z]$ the images stabilize. Consequently its
+$\lim^1$ vanishes. Equivalently the difference operator on their product
+is onto, by compactness since every finite system of consecutive
+difference equations is solvable backwards. The telescope exact
+sequence gives an injection
+\[
+ [P,Z]\longrightarrow\lim_r [P_r,Z].
+\]
+All restrictions vanish. Thus $i=0$. Applying maps into $E\wedge B$
+to the fiber triangle gives the desired left inverse.
+\end{proof}
+\input{references}
+\end{document}
