@@ -1,0 +1,905 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\FamT}{\mathcal{U}_T}
+\newcommand{\Ell}{\mathrm{Ell}}
+\newcommand{\Lo}{J}
+\newcommand{\htw}{\langle-\infty\rangle}
+\newcommand{\Fin}{\mathrm{Fin}}
+\newcommand{\Comm}{\mathrm{Comm}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\mathcal A}
+\newcommand{\LL}{\mathbf L^{\langle-\infty\rangle}}
+\newcommand{\VC}{\mathrm{VCyc}}
+\newcommand{\jw}{J_{\mathrm{w}}}
+\newcommand{\GL}{\mathrm{GL}}
+\setlength{\emergencystretch}{2em}
+\title[Quadratic assembly for groups acting on trees]{Periodic axes and integral quadratic assembly for groups acting on trees}
+\date{}
+\begin{document}
+\begin{abstract}
+We give a periodic-axis criterion for
+tree actions with a bounded rank on finite
+segment stabilizers. A stopping construction
+at the first change of rank gives a cover
+of uniformly bounded multiplicity even
+when the action on the edge set is not
+proper. On a periodic axis, isolators
+inside nilpotent edge groups give an
+embedded circle of groups with finite-index
+edge maps. Rational abelianization and
+induction on Hirsch length treat those
+circles. This yields the integral quadratic
+assembly isomorphism for graphs of locally
+nilpotent groups, with finite wreath
+products and arbitrary additive coefficients
+with involution. We also treat certain
+normal quotients and a class of graphs
+with unique roots in the vertex groups.
+
+For locally virtually cyclic edges we also prove a relative theorem
+with arbitrary vertex stabilizers.
+\end{abstract}
+\maketitle
+\section{Main statements}
+
+There are two difficulties with applying a transfer theorem to a tree.
+Long segments can have infinite stabilizers, and a finite permutation of
+several factors can reverse a translation. We treat the first difficulty
+by recording the ranks of stabilizers and the actual returns of finite
+paths. For the second we verify the hypotheses of the wreath product
+transfer before changing the family. Theorems of Gandini, Meinert
+and R\"uping \cite{GMR} and Wu \cite{Wu} cover graphs with abelian
+and virtually cyclic vertex groups, respectively. Our nilpotent result
+allows arbitrary injective edge maps. Section 11 gives a separate
+relative argument when only the edge groups are locally virtually cyclic.
+
+Let $\jw(G)$ mean that for every finite
+group $F$, every small additive $(G\wr F)$-category
+$\A$ with compatible involution, and every
+$n\in\Z$, the assembly
+\[
+ H_n^{G\wr F}(E_{\VC}(G\wr F);\LL_{\A})
+ \longrightarrow L_n^{\langle-\infty\rangle}
+                      (\A\rtimes(G\wr F))
+\]
+is an isomorphism. We use integral quadratic
+theory with no negative $K$ vanishing and
+retain the full virtually cyclic family.
+
+\begin{theorem}\label{nil}
+The fundamental group of any graph of
+locally nilpotent groups has $\jw$.
+Neither a class bound nor finite generation
+nor torsion-freeness is required.
+\end{theorem}
+
+Here locally nilpotent means that every
+finitely generated subgroup is nilpotent.
+All graphs of groups use injective edge
+maps. There is no finite-image restriction on
+the group action on the coefficients.
+
+We prove the following stronger assertion.
+A group has unique roots if $x^m=y^m$
+for $m>0$ implies $x=y$. This means
+uniqueness when a root exists.
+
+\begin{theorem}\label{strong}
+Consider a graph of groups with $\jw$
+vertex groups and locally nilpotent edge
+groups. At each vertex assume one of the
+following.
+\begin{enumerate}
+\item The vertex group has unique roots.
+\item All incident edge images lie in a
+locally nilpotent normal subgroup of the
+vertex group.
+\end{enumerate}
+Then the fundamental group has $\jw$.
+\end{theorem}
+The second case includes locally nilpotent
+vertices. Each such group has $\jw$ by
+directed union of finitely generated
+nilpotent groups and \cite{W}. 
+We also obtain a quotient assertion.
+\begin{theorem}\label{quot}
+Let $G$ be the group in Theorem \ref{nil}
+and $C\lhd B\le G$. If every free quotient
+of $C$ is finitely generated, then $\jw(B/C)$
+holds. This includes all finitely generated
+$C$ and all $C$ containing no nonabelian
+free subgroup.
+\end{theorem}
+
+\paragraph{Organization.}
+Sections 2--6 give the cover and its
+assembly consequence. Sections 7--9 treat
+the algebra on one periodic line and
+pass to arbitrary graphs. Section 10
+gives Theorem \ref{quot}. We use the
+Bass--Serre correspondence between tree
+actions without inversions and graphs of
+groups, including the description of the
+star at a lift of a vertex by cosets
+of incident edge subgroups. In a tree
+$G_I$ denotes the pointwise stabilizer of
+a segment $I$.
+
+\section{Assembly tools and the criterion}
+We use the subgroup and product theorems
+with the full virtually cyclic family.
+The class $\jw$ is closed under subgroups
+and finite products by \cite[1.8--1.9]{BFL} and
+the embedding of the wreath of a product in
+the product of the wreaths. A finite extension
+embeds in a finite wreath of a normal subgroup
+of finite index by the action on coset
+representatives, passing first to the core
+if necessary. The class is closed under
+finite wreaths. Indeed $(U\wr F)\wr P$ is
+a semidirect product of $U^{F\times P}$ by
+the finite group $F\wr P$ acting on the
+coordinates. For any finite group $Q$ acting
+on a finite set $X$, the restriction of
+functions along a $Q$-surjection from a
+finite disjoint union of regular $Q$-sets
+onto a nonempty $X$ embeds $U^X\rtimes Q$ into a
+finite product of $U\wr Q$ using the
+diagonal on $Q$. For an empty index set the group is finite. These facts also give
+closure under finite extensions.
+
+If $f:B\to H$ with $\jw(H)$ has
+$\jw(f^{-1}C)$ for every virtually cyclic
+$C\le H$, then $\jw(B)$ follows. For a
+virtually cyclic subgroup of $H\wr F$ first
+intersect it with $H^F$ and project onto the
+coordinates. The inverse image under
+$f\wr F$ of that intersection lies in the
+product of the corresponding inverse images,
+and has finite index in the required inverse
+image. Apply \cite[1.7]{BFL} to the surjection onto the image of $f\wr F$, which inherits the conjecture by the subgroup theorem.
+
+Also $\jw$ passes to directed colimits
+by \cite[1.6]{BFL}, as a fixed finite wreath
+commutes with directed colimits. We use
+\cite{W} for virtually solvable groups, whose
+finite wreath products are again virtually
+solvable. The relative assembly input
+in Section 6 is applied before passing
+to the absolute conjecture.
+
+\begin{theorem}\label{tree}
+Suppose $G$ acts without inversions on a
+simplicial tree $T$ with vertex
+stabilizers satisfying $\jw$. Assume that
+the stabilizers of finite segments of positive
+length have conjugacy-invariant integer
+ranks in $[0,r]$, monotone for inclusion
+of groups, such that nested segments of
+equal rank have stabilizers of finite
+index in each other. Suppose
+\[
+ \jw(\langle G_e,g\rangle)
+      \quad\text{for each hyperbolic }g
+          \text{ and each edge }e\text{ on its axis}.           \tag{1}
+\]
+Then $\jw(G)$ holds.
+\end{theorem}
+
+We will use the following weaker test
+in place of (1). For each integer $b\ge1$
+suppose there is $p=p(b)\ge0$ such that
+for every hyperbolic $g$ of translation
+length at most $b$ and every numbering
+of the edges of its axis in order we have
+\[
+             \jw(\langle G_{[-p,p]},g\rangle).
+                                                             \tag{2}
+\]
+Here $[-p,p]$ denotes the consecutive
+edges with these indices. The proof below
+proves the theorem with this weaker input.
+
+\section{A bracket shared by the starting points}
+First let $G$ and $T$ be countable. Use
+the observers' compactification and its
+closed subspace $D=V(T)\cup\partial T$
+of vertices and ends \cite{K}. A cut in an edge
+interior separates $D$ into two clopen
+sets. The action on $G\times D$ is diagonal.
+For a finite symmetric set $S\ni1$ we seek
+an equivariant open cover of uniformly
+bounded multiplicity having width on
+$gS\times\{\xi\}$ for every $g,\xi$.
+Each member must have disjoint or identical
+translates and a stabilizer satisfying
+$\jw$. It suffices to test width at $S$
+because of equivariance.
+
+Choose a vertex $o$ and put
+\[
+            n=4r+6,\quad c=2r+2,\qquad
+            K_i=\operatorname{Hull}(S^i o)
+                              \quad (0\le i\le n).
+\]
+Let $p_i(g,\xi)$ be the projection of $\xi$
+to $gK_i$, the last vertex of that finite
+tree along the path from $go$. It is
+equivariant and locally constant by finite
+cut tests. For fixed $\xi$ put $a_i=p_i(1,\xi)$.
+For $s\in S$ and $1\le i<n$,
+\[
+ K_{i-1}\subseteq sK_i\subseteq K_{i+1},
+ \qquad a_{i-1}\preceq p_i(s,\xi)\preceq a_{i+1}
+\]
+in the order from $o$ to $\xi$, since
+$o\in sK_i$. Include the vertex fibers
+of each $p_i$, $1\le i<n$, in the cover.
+If any $a_j=a_{j+2}$ this gives width.
+
+Otherwise
+\[
+ A_l=[a_{c-l},a_{c+2+l}]\qquad(0\le l\le2r+2)
+\]
+are nested nondegenerate segments. The
+$r+2$ ranks at even indices are weakly
+decreasing in $[0,r]$. Thus for some even
+$l\in[0,2r]$ the segments $A_l,A_{l+2}$
+have equal rank $d$. For this $l$,
+\[
+ u(g,\xi)=p_{c-l-1}(g,\xi),\qquad
+ v(g,\xi)=p_{c+3+l}(g,\xi).
+\]
+Then for every $s\in S$ we have
+\[
+ A_l\subseteq [u(s,\xi),v(s,\xi)]\subseteq A_{l+2}.            \tag{3}
+\]
+
+\section{The transition rule}
+Construct the following collections for
+each even $l$ as above and each $0\le d\le r$.
+The initial domain is the clopen set where
+$[u,v]$ has positive length and rank exactly
+$d$. At a vertex $y$ at or beyond $v$
+on the path from $u$ to $\xi$, select
+the shortest nondegenerate suffix of
+$[u,y]$ of rank at most $d$. It exists
+by monotonicity. We require this state
+to have rank exactly $d$ and to be
+a translate of an oriented segment
+in $K_n$.
+
+Permit a transition of consecutive states
+only when their ordered pair occurs, up
+to translation, inside $K_n$, and their
+common pointwise stabilizer has rank $d$.
+Use only pairs lying on one geodesic with
+terminal vertices one step apart. Their
+union is a segment. Such pairs form
+finitely many orbits. For a fixed state
+and a given orbit the possible successor
+states form an orbit of its stabilizer.
+The stabilizer of the pair has finite
+index there by the rank condition on
+the union. This proves finite branching,
+also backwards.
+
+At $v$ the initial state is automatically
+allowed since $[u,v]\subseteq gK_n$ has
+rank $d$. Stop at the last accepted
+vertex if the path terminates or if
+the next state or transition is not
+allowed. The stopping vertex fibers are
+open. A rejected step is a finite-prefix
+test. At a terminal vertex keep the
+incoming path and exclude the finitely
+many directions of possible accepted
+successors. All other continuations keep
+the same stop. These sets are disjoint
+and equivariantly indexed by vertices.
+
+\paragraph{Synchronization.}
+For the choice satisfying (3), $y$ at or
+after the earliest $v(s,\xi)$ has a path
+from the initial endpoint of $A_l$ to $y$
+of rank at most $d$. Hence the shortest
+suffix for every start reaching $y$ lies
+inside this common path. On the portion
+between the earliest and latest $v(s,\xi)$,
+each such suffix has rank exactly $d$
+since it lies in $A_{l+2}$. Each consecutive
+pair also lies in $A_{l+2}$, so its union
+has rank $d$ by both inclusions of groups.
+
+Thus the portion up to the last start
+is allowed, since $A_{l+2}\subseteq K_n$.
+Thereafter the computed states and decisions
+are identical at common vertices, even
+if a further rank drop occurs. Consequently
+all $s$ stop together, or all follow
+infinite accepted paths sharing a tail
+of actual states. A common stop gives width.
+
+\section{A local rule on the infinite part}
+Set $R\ge\max(1,\operatorname{diam}K_n)$
+integral and $b=6R$. For each nonempty
+subset of $\{1,\ldots,b\}$ choose a B\'ezout
+expression for its gcd, and bound all
+sums of the absolute values of the terms by $a$. Thus for $q=\sum c_j j$ we bound $\sum |c_j|j$, including every intermediate displacement. Put $L=3b+a+1+p(b)$.
+A window is a string of consecutive accepted
+states with indices $-L,\ldots,L$ on an
+oriented path. The initial state has only finitely many orbits.
+Once it is fixed, only finitely many actual successors are possible at
+each step by Section 4. Thus there are finitely many window orbits.
+Attached to each state is its last oriented
+edge $e_i$. These form a geodesic.
+
+A return of shift $j$, $|j|\le b$, takes
+state $i$ to state $i+j$ for all indices
+in the overlap. For each window orbit
+representative $W$ all returns lie in a
+single group $K_W$ with $\jw$. If no
+positive shift exists use $G_{e_0}$.
+Otherwise compose representatives of
+the positive shifts according to the
+chosen B\'ezout expression, using inverse
+returns for negative coefficients. The
+result $g$ shifts the edges $e_i$ forward
+by the gcd $q$ on $|i|\le 2b+p(b)$, since every
+partial displacement has magnitude at
+most $a$. It translates the line obtained
+from the path from the midpoint of $e_0$
+to that of $e_q$ by iterating $g$. The
+next path has no cancellation with the
+first since $g e_q=e_{2q}$. Put $p=p(b)$.
+The line contains
+the edges $[-p,p]$ by the same iteration
+in both directions. For every return $w$
+of shift $j$, $g^{-j/q}w$ fixes these edges,
+since the intermediate shifts have magnitude
+at most $b$. Use $K_W=\langle G_{[-p,p]},g\rangle$
+from (2).
+
+Label the occurrence $hW$ by the window
+orbit and the coset $hK_W$. This is
+well defined since all zero-shift returns
+are included. Two occurrences of the same
+orbit within $b$ steps along a single
+string have identical labels by the overlap definition. If the occurrences are $hW,h'W$ with displacement $j$, then $h^{-1}h'$ shifts the reference states by $j$ on the overlap and belongs to $K_W$.
+
+Order the $m$ orbits of windows. Mark
+all centres of the first orbit, and then
+in order each centre having no earlier-orbit
+mark within $2R$. Candidates of the same
+orbit do not compete. Collect the labels
+of marks within $3R$ of a test index.
+This collection uses only radius
+$Q=L+2Rm+3R$, by induction on the marking order. Membership in an orbit is read with radius $L$. A decision at step $i$ queries only this membership and decisions through step $i-1$ within $2R$, hence needs radius at most $L+2Ri$. On a finite prefix make only decisions for which these data are present. There are at most three labels,
+since marks from distinct orbits have
+separation greater than $2R$ and marks
+of the same orbit within $6R$ have one
+label. Each candidate has a mark within
+$2R$, so all indices within $R$ of that
+candidate share a label.
+
+Index the accepted states starting with
+zero at $v$. At a fixed $k>Q+3R+3$ require
+the accepted prefix through $k+Q$, and
+include, for each label, the set of points
+having that label in the collection at
+$k$. These are open conditions by finite
+cut tests, including paths terminating
+after the required prefix. Different
+cosets for the same orbit give disjoint
+sets. Hence every nonempty set has
+stabilizer conjugate to $K_W$. For
+the remaining width case of Section 4
+the test intervals are on the common
+tail. The tested indices differ there
+by at most $R$. One mark near the
+identity path index supplies the same
+label to all. This proves width.
+
+\section{Transfer and variants}
+The multiplicity on $G\times D$ is at most
+\[
+                         (n-1)+4(r+1)^2 .
+\]
+Indeed for each $(l,d)$ one stop layer
+and at most three labels occur. Extend
+to the whole compactification. Use a metric
+on the compactification of diameter at
+most one, in the coordinate $h^{-1}\xi$
+on slice $h$, and distance two between
+different slices. The resulting metric
+is invariant. Enlarge $U$ by
+$d(x,U)<d(x,(G\times D)\setminus U)/3$.
+If $U=G\times D$ take the whole space.
+At a point of intersection a nearest
+point of $G\times D$ exists by compactness
+in the same slice. It belongs to all
+corresponding original sets since otherwise
+its distance $t$ would satisfy $t<t/3$.
+The enlargements restrict to the original
+sets since these are relatively open. This preserves
+the nerve and stabilizers. Include $G$
+times the open edge interiors, adding
+one to the multiplicity. Width at $S$
+and compactness retain finitely many
+orbits if needed. Indeed take a finite
+subcover by the open sets of $\xi$ such
+that $S\times\{\xi\}$ lies in a given member,
+then keep all translates of the selected
+members.
+
+Take the family generated by all vertex
+stabilizers, the above return groups
+for all choices and all cyclic groups.
+We use closure under subgroups and
+conjugation.
+On the compact contractible controlled
+one-dominated observers' compactification
+this is a finitely family-amenable action. Explicitly, the multiplicity
+bound depends only on $r$, every translate of a member is disjoint
+from it or equal to it, and its stabilizer belongs to the family.
+The width requirement is that each $hS\times\{x\}$ lie in a member,
+which follows from equivariance and the test at the identity.
+The needed topological results are \cite[Lemmas 2.3, 2.4, 2.6]{K}. For countable groups
+the width test includes every ball of
+a proper left-invariant metric. The change
+$(h,x)\mapsto(h,h^{-1}x)$ gives the
+convention for transfer reducibility,
+as in the proof of \cite[Theorem 1.8]{K}. For the transfer test with a symmetric set $S$ containing $1$ use the cover constructed for $S^{2|S|+2}$. For the strict action each elementary move from $(h,x)$ has the form
+\[
+ (h,x)\longmapsto (h a^{-1}b,b^{-1}a x),\qquad a,b\in S.
+\]
+In diagonal coordinates the second component $hx$ is unchanged. All first coordinates after at most $|S|$ moves lie in $h S^{2|S|+2}$. The multiplicity bound has not changed.
+Use \cite[Theorem 5.1(i)]{BR} on this input. The wreath family contains $\VC$
+and consists of groups with finite-index
+subgroups isomorphic to subgroups of finite
+products of input family members. Indeed finite groups always belong to
+the enlarged family. If an infinite
+virtually cyclic subgroup occurs, the
+base contains an infinite cyclic subgroup
+since the base product has finite index
+and has only finitely many factors. Thus the
+finite-index cyclic subgroup embeds in
+a member of the original family. Every
+enlarged family member has $\jw$ by
+Section 2. Apply transitivity \cite[1.10]{BFL} with the full family $\VC$.
+
+For arbitrary cardinalities take a finitely
+generated subgroup and its invariant
+countable subtree spanned by translates
+of a point and generator paths. Use the
+original rank attached to each segment.
+The proof only uses invariance under
+translation, monotonicity on nested
+segments, and the finite-index conclusion
+for equal ranks. The last passes to
+intersection with the subgroup. Its
+hyperbolic elements have the same axes,
+and (2) passes by containment. Take
+directed unions on each finite wreath
+by \cite[1.6]{BFL}. This proves Theorem
+\ref{tree}. Hirsch ranks in virtually
+polycyclic groups meet the requirements.
+Intersect a subgroup with a polycyclic
+series in a finite-index polycyclic
+subgroup. The rank counts the infinite
+cyclic images. Equality forces finite
+index at each factor and hence overall.
+
+\section{Powers in nilpotent groups}
+Let $L$ be finitely generated nilpotent
+with lower central series $\gamma_i$.
+The groups $\gamma_i/\gamma_{i+1}$ are
+finitely generated abelian, generated by
+simple iterated commutators in a finite
+generating list. In this quotient these
+commutators are additive in each entry
+and factor in each entry through the
+abelianization. This follows by induction
+from the commutator product rules and
+$[\gamma_i,\gamma_j]\subseteq\gamma_{i+j}$.
+In particular $L$ is polycyclic and all
+its subgroups are finitely generated.
+
+If $U\le L$ contains a positive power of
+each of some finite generating list of
+$L$, then $U$ has finite index. Take a
+common exponent $m$. In each lower
+central quotient the image of
+$U\cap\gamma_i$ contains $m^i$ times
+the quotient, by taking the corresponding
+commutators of powers. The indices are
+finite and multiply up the series. For
+$i\ge2$ the same elements lie in $[U,U]$.
+Consequently if $U$ has finite index in
+$L$, then $[U,U]$ has finite index in
+$[L,L]$, and
+\[
+ U^{\rm ab}\otimes\Q \longrightarrow L^{\rm ab}\otimes\Q
+                                                              \tag{4}
+\]
+is an isomorphism. Surjectivity follows
+from powers and injectivity from the
+finite index just established. If the
+dimension on the right is at most one,
+then $\gamma_2/\gamma_3$ is finite by
+alternation of the commutator pairing.
+All subsequent factors are finite too.
+Thus $L$ is virtually cyclic in that case.
+
+For $D'\le L$ its isolator
+\[
+          \sqrt[L]{D'}=\{x\in L:x^k\in D'
+                                      \text{ for some } k>0\}
+\]
+is a subgroup containing $D'$ with finite
+index. Indeed adjoining two elements of
+the set to $D'$ gives a group in which
+$D'$ has finite index by the preceding
+argument. Products and inverses belong
+to the set. It is now a finitely generated
+subgroup, so the same argument gives
+the full finite-index assertion. No
+normality of $D'$ was used.
+
+\begin{lemma}\label{unique}
+In a group with unique roots, if positive
+powers of each of $s_1,\ldots,s_k$ lie
+in a nilpotent group of class at most
+$c$, then $\langle s_1,\ldots,s_k\rangle$
+is nilpotent of class at most $c$.
+\end{lemma}
+\begin{proof}
+Write $L=\langle s_i\rangle$ and let $U$
+be generated by the chosen powers.
+Unique roots pass to subgroups and imply
+torsion-freeness. They also pass to
+$L/Z(L)$. Indeed if $x^m=y^m z$ for
+$z$ central then $x$ commutes with $y^m$
+and hence with $y$ by uniqueness of the
+$m$-th root under conjugation. Thus
+$(xy^{-1})^m=z$ is central, and so is
+$xy^{-1}$ by the same argument.
+Every element of $Z(U)$ commutes with
+each chosen power, hence with all $s_i$.
+Thus the image of $U$ in $L/Z(L)$ has
+class at most $c-1$ for $c>0$. Induct on
+$c$, starting with the trivial case by
+torsion-freeness, and lift across the
+center.
+\end{proof}
+
+\section{A finite circle of commensurable groups}
+\begin{lemma}\label{circle}
+A finite circle of finitely generated
+nilpotent vertex groups with both edge
+inclusions of finite index at every edge
+has fundamental group satisfying $\jw$.
+Loops and circles of length two are allowed.
+\end{lemma}
+\begin{proof}
+ All stabilizers of vertices
+and edges in the Bass--Serre tree are
+pairwise commensurable by the finite-index
+hypothesis. For the induction we use
+\emph{any} connected graph of finitely
+generated nilpotent groups with finite-index
+edge maps, with common Hirsch length $s$.
+The ranks of their rational abelianizations
+agree by (4). When that dimension is at
+most one apply \cite{Wu} by Section 7. This
+includes the base $s=0$.
+
+Otherwise write $P$ for one rational
+abelianization. By (4) all the edge
+maps on rational abelianization are
+isomorphisms. Along a maximal tree
+identify the spaces with $P$ making
+the two restrictions on tree edges
+identical. On other edges take the
+linear automorphism of $P$ identifying
+the restrictions according to the
+stable letter relation. This defines
+a homomorphism from the fundamental
+group into
+\[
+                       P\rtimes\GL(P)
+\]
+by sending vertex groups to their
+rational abelianizations as translations
+and stable letters to these linear
+automorphisms. For the original circle
+the subgroup generated by the linear
+parts is cyclic. In general use \cite{R} and
+the embedding of a finite wreath of
+a rational linear group into a rational
+linear group via block permutations to
+obtain $\jw$ for the target.
+
+By Section 2 we may replace this target by
+the image of the homomorphism. In the
+preimage of any virtually cyclic
+subgroup, the intersections with the
+old vertex stabilizers have strictly
+smaller Hirsch length, since each old
+vertex has image of rank $\dim P\ge2$
+and the intersection image has rank
+at most one. This applies to all
+conjugates. The new vertex and edge
+stabilizers are still finitely generated
+nilpotent, and the new edge inclusions
+still have finite index by intersection.
+The quotient graph may be infinite,
+which is why the induction is for
+arbitrary graphs. Induction gives $\jw$
+for these preimages, and the wreath
+preimage lemma of Section 2 gives
+the result. Explicitly, after taking
+a finite wreath, intersect a virtually
+cyclic subgroup of the target with its
+base product, then project to all
+coordinates. The preimage is virtually
+a subgroup of the corresponding product
+of preimages. Apply \cite[1.7]{BFL} with the
+product, subgroup and finite-extension
+rules for $\jw$.
+\end{proof}
+
+\section{A periodic axis and its edge isolators}
+First prove Theorem \ref{strong} for a
+finite graph with finitely generated
+nilpotent edge groups and full vertex
+groups. Let $T$ be its Bass--Serre tree.
+Use Hirsch length of segment stabilizers,
+bounded by the maximum Hirsch length $r$
+of an edge group. A graph with no edge
+is covered by hypothesis. At an axis turn,
+$v_i$ will denote the vertex between the
+incoming $e_{i-1}$ and the outgoing $e_i$.
+
+Let $g$ be a hyperbolic element of the
+fundamental group $G$, of translation
+length $m\le b$. Orient the axis so that
+$g$ shifts edge $e_i$ to $e_{i+m}$.
+Use the segments $I_j$ of consecutive
+edges indexed by $[-jb,jb]$ for
+$0\le j\le r+1$. There is some $j\le r$
+with $G_{I_j}$ and $G_{I_{j+1}}$ of
+the same Hirsch length. Put $D=G_{I_j}$.
+Then
+\[
+                 G_{I_{j+1}}\le D\cap gDg^{-1}
+\]
+has finite index in both by equality
+of lengths. Hence $g$ commensurates $D$.
+
+We must also account for edges of the
+axis outside $I_j$. To cover all residue classes modulo $m$
+use $D'=G_{I_{j+1}}$, commensurable with
+$D$, which fixes at least one full period.
+Every axis edge lies in some $g^k I_{j+1}$.
+Thus $D$ does meet every $G_{e_i}$ in
+finite index in $D$, by commensurability
+with $g^k D'g^{-k}$. Define
+\[
+       B_i=\sqrt[G_{e_i}]{D\cap G_{e_i}},\qquad
+       L_i=\langle B_{i-1}, B_i\rangle\le G_{v_i},
+                    \quad e_i=[v_i,v_{i+1}].
+\]
+Each $B_i$ is a finitely generated nilpotent
+subgroup commensurable with $D$ by
+Section 7. Isolators are insensitive to
+replacing $D$ by a commensurable group,
+so $gB_i g^{-1}=B_{i+m}$.
+
+The two groups generating $L_i$ have
+common finite-index subgroup
+$U_i=B_{i-1}\cap B_i$. At a vertex of
+the second kind their images are in a
+locally nilpotent group even after
+conjugating the edge inclusions. At a
+vertex of the first kind apply Lemma
+\ref{unique} to the finite generating
+lists using their powers in $U_i$.
+Either way $L_i$ is finitely generated
+nilpotent. The power argument gives
+$[L_i:U_i]<\infty$.
+
+Consequently
+\[
+              L_i\cap G_{e_{i-1}}=B_{i-1},
+              \qquad L_i\cap G_{e_i}=B_i .                     \tag{5}
+\]
+An element in either intersection has
+a positive power in $U_i$, and a further
+positive power in $D$. If an element of
+$L_i$ carried the first edge to the second,
+(5) would make $B_{i-1},B_i$ conjugate
+in the group they generate. Hence
+$B_{i-1}$ would normally generate $L_i$.
+In a nilpotent group a normally generating
+subgroup is the entire group. Indeed
+$L_i=B_{i-1}\gamma_2(L_i)$, and
+$L_i=B_{i-1}\gamma_k(L_i)$ implies
+$L_i=B_{i-1}\gamma_{k+1}(L_i)$ by taking
+commutators modulo the next term. This
+would make all of $L_i$ fix the first
+edge, a contradiction.
+
+Use the finite circle of the $L_i$ and
+$B_i$ modulo $m$, with the last edge
+included at $v_0$ by $a\mapsto g^{-1}ag$.
+Send the stable letter to $g$ with the
+corresponding presentation. This gives
+an injection into $G$. At each vertex
+the two sets of adjacent cosets separately
+embed by (5), and their images are disjoint
+by the preceding paragraph. The resulting
+map of trees is locally injective and hence
+injective. Its homomorphism kernel fixes
+vertices and is trivial by injectivity
+on vertex groups. By Lemma \ref{circle}
+the embedded circle has $\jw$. It contains
+$g$ and $G_{I_{r+1}}\le B_0$. This verifies
+test (2) of Theorem \ref{tree} with
+$p(b)=(r+1)b$ at any central edge. For the opposite numbering use $g^{-1}$, which generates the same subgroup together with the segment stabilizer. For a loop in the circle presentation the two incidences still give distinct directions, represented by $e_{-1}$ and $e_0$ at $v_0$. We have proved the finite graph case.
+
+\paragraph{Arbitrary graphs.}
+Choose a maximal tree in the underlying
+connected graph. Use finite connected
+subgraphs containing all maximal-tree
+paths between their vertices, with full
+vertex groups and with finitely generated
+subgroups of the corresponding edge groups.
+The edge maps are the given restrictions.
+These stages are directed by inclusion,
+enlarging finite lists of generators and
+adding the finite connecting paths. The
+maximal-tree presentations give the whole
+group as the directed colimit. Indeed
+every generator and relation occurs and
+the relations persist. No injectivity
+of the transition homomorphisms is needed.
+Both vertex alternatives are preserved
+since only edge groups were shrunk.
+Every finitely generated edge subgroup
+is nilpotent. Apply Section 2 to this
+directed colimit. This proves Theorem
+\ref{strong} and hence Theorem \ref{nil}.
+
+\section{Normal quotients}
+Let $C\lhd B\le G$ be as in Theorem
+\ref{quot} and let $T$ be the original
+tree. The connected graph $X=C\backslash T$
+has free fundamental group which is a
+quotient of $C$ by killing vertex groups
+in the Bass--Serre presentation of $C$.
+Its rank is finite by hypothesis.
+The induced action of $B/C$ on $X$ has
+vertex stabilizers
+$B_v/(B_v\cap C)$, using a lift $v$.
+Indeed if $b$ fixes the orbit of $v$
+then $c^{-1}b$ fixes $v$ for some $c\in C$.
+Likewise any inversion would lift to
+one in $B$. The indicated vertex quotients
+are locally nilpotent.
+
+If $X$ is a tree, apply Theorem \ref{nil}.
+Otherwise the union of the images of
+cyclically reduced nonempty closed paths
+in $X$ is nonempty and finite. To see
+finiteness take a spanning tree. There
+are finitely many edges outside it,
+and only the finite subtree connecting
+their endpoints can be used by reduced
+closed paths in addition to these edges.
+Any excursion outside this subtree would
+require backtracking.
+
+The union is invariant. Thus a vertex
+stabilizer has finite index and Section 2
+gives $\jw(B/C)$. If $C$ is finitely
+generated its free quotients plainly are.
+If $C$ contains no nonabelian free subgroup,
+a quotient onto such a free group would
+split by lifting a free generating set,
+which is impossible. This proves Theorem
+\ref{quot}.
+
+\paragraph{What is still required in other cases.}
+The rank argument for the cover only
+uses finite indices. The more restrictive
+step is the passage to edge isolators.
+For instance the two distinct order-two
+generators of an infinite dihedral group
+belong to the isolator of the trivial
+subgroup, while their product has infinite
+order. Thus even virtually cyclic groups
+can fail the subgroup property needed
+in Section 9. The proof does not cover
+general virtually nilpotent vertices.
+
+\section{A relative theorem for locally virtually cyclic edges}
+Let $G$ act without inversions on a simplicial tree $T$. Let
+\[
+          \FamT=\Ell(T)\cup\VC(G)
+\]
+be the union of the subgroups fixing some vertex and the virtually cyclic subgroups. The union is a family. Write $\Lo(G)$ for the usual full $\VC$ assembly isomorphism with every compatible involutive small additive coefficient.
+
+\begin{theorem}\label{main}
+If every edge stabilizer is locally virtually cyclic, then for every such coefficient $\A$ and every $n\in\Z$ the map
+\[
+         H_n^G(E_{\FamT}G;\LL_\A)\longrightarrow
+                              L_n^{\htw}(\A\rtimes G)
+\]
+is an isomorphism. No assumption on vertex groups is required for this arrow. If every vertex stabilizer satisfies $\Lo$, then $\Lo(G)$ follows. In particular no hypothesis on quotients of vertex groups by normal virtually cyclic subgroups is required for the latter conclusion.
+\end{theorem}
+
+Locally virtually cyclic means that every finitely generated subgroup is virtually cyclic. We work first with virtually cyclic edges. The final step uses approximations of a graph of groups by reducing its edge groups. We do not assert a finite wreath version of the theorem.
+\subsection{Family comparisons}
+
+Say that a group assembles over a family if the family-to-point arrow is an equivalence for all the stated coefficients. We use the following elementary consequences of \cite[Example 11.2 and Theorem 11.3]{BL} and cellular induction.
+\begin{enumerate}
+\item If $D$ assembles over $\mathcal U$, then $H\xrightarrow{f}D$ assembles over $f^{-1}\mathcal U$, where membership means that the image belongs to $\mathcal U$. Indeed pull back the family space and use the coefficient induced from $H$ along the actual homomorphism. This applies also when the kernel is infinite.
+\item Suppose $H$ assembles over $\mathcal U$, and each $K\in\mathcal U$ assembles over $\mathcal V|_K$ for a second family $\mathcal V$. Then $H$ assembles over $\mathcal V$. Multiply the two family spaces. Projection to $E_{\mathcal U}$ induces an equivalence by the assumed local comparisons. Projection to $E_{\mathcal V}$ does too because every subgroup assembles over the restriction of $\mathcal U$ by the first assertion. In particular one may enlarge an assembled family.
+\item If $H$ is a directed union and each term assembles over the restricted family, so does $H$, by \cite[Lemma 1.9]{K}. The same applies to a directed system with noninjective maps when each term assembles over the inverse-image family. It suffices that each term assemble over a subfamily of that inverse image.
+\end{enumerate}
+
+If $D$ is torsion-free abelian it assembles over the trivial family. Indeed \cite{W} gives assembly over $\VC$, whose infinite members are cyclic, and \cite[Theorem 7.14]{BFL} reduces this to $\Fin$. Consequently every homomorphism to a torsion-free abelian group gives assembly over the subgroups in its kernel. This argument uses the $L$-theoretic type I comparison and no quotient by two. In particular it makes no claim that the type II terms vanish.
+
+\subsection{A relative input for finite segment stabilizers}
+
+Let a group act without inversions on a simplicial tree with finite pointwise stabilizers of segments of some fixed length. It assembles over the union of its elliptic and virtually cyclic subgroups. Indeed \cite[Theorem A(b)]{K} gives the family consisting of index-at-most-two overgroups of subgroups fixing a point or fixing two distinct ends individually. A subgroup fixing a point fixes a vertex, and any finite-index overgroup has a finite orbit and fixes a vertex. This argument applies to subgroups of vertex groups, too. A pair stabilizer acts on its line with finite kernel, so it and every finite-index overgroup are virtually cyclic. This proves the assertion by enlargement. Countability can be arranged by taking finitely generated groups on countable invariant convex hulls and passing to directed unions. A global fixed vertex entails no condition.
+
+Here is the version over a quotient that we will use. Suppose $H$ acts without inversions on a nonempty subtree $S\subset T$, and $Z\triangleleft H$ acts trivially there. Suppose $Z$ is infinite cyclic, every stabilizer of an edge of $S$ in $H$ is virtually cyclic, and $S$ is $H$-invariant. Then $H$ assembles over $\FamT|_H$. Indeed $D=H/Z$ acts on $S$ with finite edge stabilizers. By the preceding paragraph and the first family comparison, $H$ assembles over the inverse image of $\Ell_D(S)\cup\VC(D)$.
+\begin{itemize}
+\item A group mapping into an elliptic subgroup fixes the same vertex of $S$ and hence belongs to $\FamT$.
+\item The inverse image of a virtually cyclic group is virtually solvable: the inverse image of a cyclic finite-index subgroup is an extension of a cyclic group by a cyclic group. It thus satisfies $\Lo$ by \cite{W} and assembles over the larger restricted family.
+\end{itemize}
+Use the second family comparison. In this step it would be unjustified to assume that each quotient vertex group satisfies $\Lo$. Its preimage instead lies in the desired family.
+
+\subsection{An individual cylinder}
+
+Assume now that the original edge groups are virtually cyclic. Put two infinite-stabilizer edges together when the intersection of their stabilizers is infinite, equivalently when those stabilizers are commensurable. Each finite-stabilizer edge forms a separate singleton. Each class is a subtree: the common subgroup fixes the connecting path and is of finite index in the stabilizers of every intervening edge.
+
+For an infinite-stabilizer class $Y$, choose an infinite order element $z$ in one of its edge stabilizers. The setwise stabilizer $C$ of $Y$ is exactly $\Comm_G\ang z$. Indeed the edge subgroup contains $\ang z$ with finite index and an element moving the chosen edge into $Y$ preserves the whole class. For $u\in C$ use
+\[
+     uz^p u^{-1}=z^q,\quad pq\ne0,\qquad \lambda(u)=|q/p|.
+\]
+Comparing on common multiples of the exponents proves independence of the choice and multiplicativity. In particular $C$ assembles over the family of subgroups of $C^0=\ker\lambda$, by the torsion-free abelian observation.
+
+Let $D\le C^0$ be finitely generated. Choose a common multiple $m>0$ so every generator normalizes $Z=\ang{z^m}$, possibly by inversion. Put $H=\ang{D,Z}$. Then $Z\triangleleft H$, and the fixed subtree $T^Z$ contains the original edge and is $H$-invariant. Each of its edge stabilizers in $H$ contains $Z$ with finite index. The quotient argument of Section 11.2 gives assembly of $H$ over $\FamT|_H$, and restriction gives it for $D$. This uses only a common power on each finitely generated test. There need not be a common power throughout the cylinder.
+
+Take directed unions to obtain the same conclusion for $C^0$ and hence for all its subgroups. Apply the second comparison of Section 11.1 to the family of subgroups of $C^0$. Thus $C$ assembles over $\FamT|_C$, including the case of nontrivial positive rational modulus. This is where the relative formulation avoids a separate hypothesis on normal quotients.
+
+\subsection{Passage to the entire tree}
+
+Form an incidence graph with all original vertices and a new vertex for each class, joining a vertex to a class precisely when it lies in that subtree. This is a tree. Connectivity follows by replacing each original edge by a passage through its class. A simple cycle would expand inside successive classes to a closed nonbacktracking path in $T$. At a change of class the two edges cannot coincide. The action preserves the two types.
+
+Every geodesic of five incidence edges contains two full passages between original vertices through distinct classes. A pointwise stabilizer fixes at least one original edge in each such class. The intersection of these two edge stabilizers is finite, so the action satisfies the hypothesis of Section 11.2. The group therefore assembles over the family of incidence-elliptic subgroups and virtually cyclic groups. An original vertex group lies in $\FamT$, a singleton finite-edge class has finite stabilizer by the no-inversions assumption, and every other class stabilizer was treated in Section 11.3. This proves assembly over $\FamT$ by Section 11.1.
+
+\paragraph{Locally virtually cyclic edges.}
+Take the graph of groups of the given action with a chosen maximal tree and the usual presentation. Keep the entire graph, the same vertices and the same list of stable letters. At each unoriented edge restrict both incident monomorphisms to one finitely generated subgroup of its edge group. Use the trivial subgroup except at finitely many edges. Order these choices by inclusion, enlarging the finite support as necessary. The systems are directed by taking the groups generated by the union of the two finite generating sets at each edge. Each new edge group is virtually cyclic by hypothesis. The group colimit is $G$, since every original edge relation occurs and no extra relations are imposed. Injectivity of the maps between stages is unnecessary.
+
+Each stage assembles over its elliptic and virtually cyclic family. A vertex subgroup maps into the corresponding original vertex group, and a virtually cyclic group has virtually cyclic image. Thus the family at the stage is contained in the inverse image of $\FamT$. The third comparison of Section 11.1 proves the first assertion of Theorem~\ref{main}. If every original vertex group has $\Lo$, every member of $\FamT$ assembles over its actual virtually cyclic family by inheritance, so the second assertion follows.
+
+\subsection{Applications and limitations}
+
+For instance one may use the additive group $\Q$ as an edge with two injective incidences, or a directed union of finite groups as an edge. These groups may have arbitrarily large, or infinite, stabilizers on all long segments. The proof does not claim finite segment stabilizers on the original tree.
+
+More generally let $p:E\to G$ be any homomorphism with the tree action just treated on $G$. Assume the inverse image of each vertex stabilizer and of each virtually cyclic subgroup of $G$ has $\Lo$. Then $E$ has $\Lo$. Pull back the assembled family and use the second comparison. One may omit virtually cyclic subgroups fixing a vertex from the second test. For a normal solvable kernel the nonelliptic virtually cyclic preimages are automatically virtually solvable. This allows edges with a fixed normal solvable subgroup whose quotient edges are locally virtually cyclic, provided the vertex groups upstairs have $\Lo$.
+
+\paragraph{Scope.}
+Theorem~\ref{main} is an ordinary full isomorphism result with arbitrary coefficients. It does not imply closure of the finite-wreath version under all these tree constructions. In particular the reduction using $\lambda$ has a torsion-free quotient. Permuting several copies can create a dihedral direction, which the type I argument does not handle.
+
+\input{references}
+\end{document}
