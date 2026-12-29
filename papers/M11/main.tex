@@ -1,0 +1,815 @@
+\documentclass[11pt,reqno,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\widowpenalty=8000 \clubpenalty=8000
+\newtheorem*{mainthm}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{prop}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\LL}{\mathbf L^{\langle-\infty\rangle,q}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Dy}{\mathcal D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Pair}{\mathcal P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\J}{\mathcal J}
+\newcommand{\M}{\mathcal M}
+\newcommand{\VC}{\mathrm{VCyc}}
+\newcommand{\KO}{\mathrm{KO}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\loc}{[\tfrac12]}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tor}{\Z^2}
+\newcommand{\term}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\title[Split injectivity for Thompson's group $F$]{Integral split injectivity of quadratic $L$-theory assembly for Thompson's group $F$}
+\subjclass[2020]{Primary 19G24, Secondary 20J06, 46L80, 57R67}
+\keywords{Thompson's group $F$, quadratic $L$-theory, Farrell--Jones assembly, split injectivity}
+\date{}
+\hypersetup{pdftitle={Integral split injectivity of quadratic L-theory assembly for Thompson's group F}}
+\begin{document}
+\begin{abstract}
+For Thompson's group $F$ and its commutator subgroup we construct
+a left inverse in each degree to integral quadratic $L$-theory
+assembly. In the commutator subgroup a pair of adjacent intervals
+gives a torus whose insertion raises degree by two. We undo this
+operation by comparing two weighted permutations of the dyadic
+points. Their weights record one-sided slopes and the action to
+the right of each point. Iteration detects all the coordinates of
+an assembled class, including those of order two. Comparison with
+the maximal real group $C^*$-algebra ensures that only finitely
+many integral coordinates are nonzero on any target element.
+A vector space projection handles the coordinates of order two.
+\end{abstract}
+\maketitle
+
+\section{Statement and strategy}\label{intro}
+Thompson's group $F$ consists of the increasing piecewise linear
+homeomorphisms of $[0,1]$ with finitely many breakpoints, all dyadic,
+and slopes in $2^\Z$. Put $H=F'$. Write $L_n(B)=\pi_n\LL(B)$
+for ultimate lower quadratic $L$-theory. We use the trivial
+orientation character, so $g^*=g^{-1}$ on a group ring.
+Write $E=\LL(\Z)$ and $E_n=\pi_n E$. By the classical
+calculation \cite[Theorem 3.1]{HLN}, $E_n$ is $\Z$ for
+$n\equiv0\pmod4$, $\Z/2$ for $n\equiv2\pmod4$, and zero for
+odd $n$. The negative $K$-groups of $\Z$ vanish by regularity,
+so passage from projective to ultimate lower theory makes no
+change here \cite[Section 17]{Ran}. Set
+\[
+ X_n(G)=H_n(BG;E),\qquad Y_n(G)=L_n(\Z G).
+\]
+We use the assembly induced by $EG\to *$ for the free
+contractible $G$-space $EG$.
+
+\begin{mainthm}
+For $G=H,F$ and every $n\in\Z$, the assembly homomorphism
+\[
+ A_{G,n}\colon X_n(G)\longrightarrow Y_n(G)
+\]
+has a left inverse as a homomorphism of abelian groups.
+Equivalently, assembly from the family $\VC$ of virtually cyclic
+subgroups with these coefficients is split injective.
+\end{mainthm}
+
+Both groups are torsion-free, since iterating any increasing
+homeomorphism at a point it moves gives an infinite orbit. Every
+nontrivial virtually cyclic subgroup is therefore infinite cyclic.
+The change of families from the trivial family to $\VC$ follows
+integrally from \cite[Theorem 7.14]{BFL}. The theorem concerns
+degreewise retractions. We make no assertion of surjectivity, a
+retraction of spectra or a splitting with arbitrary coefficients.
+
+\term{What needs to be detected}
+Oikonomides and Sergiescu \cite{OS} gave a proof of the Novikov
+conjecture for $F$ and Thompson's group $T$ by cyclic cohomology.
+The Haagerup property and real Baum--Connes comparison also give
+a splitting for our groups after inverting two
+(Section~\ref{completion}). The distinction is visible in a
+single degree. Brown's homology calculation \cite{Brown} yields
+torus coordinates in which
+\[
+ X_0(H)\cong
+ \bigoplus_{j\ge0}\bigl(E_{-4j}\oplus E_{-4j-2}\bigr)
+ \cong\bigoplus_{j\ge0}(\Z\oplus\Z/2).
+\]
+Localizing away from two loses an entire sequence of summands.
+Even detecting each coordinate separately would give a map into
+a product, whereas a left inverse must take its values in the
+direct sum.
+
+There is also a dimension issue. For each $d$ put a nontrivial
+copy of the same interval map in each of $d$ disjoint dyadic
+intervals in $(0,1)$. Restriction to each interval shows that
+the resulting commuting elements generate $\Z^d$ inside $H$.
+Thus neither group admits a finite-dimensional free contractible
+model, since restriction would give such models of uniformly
+bounded dimension for all $\Z^d$. In particular the abelian
+rank bound in the splitting theorem for subgroups of virtually
+connected Lie groups \cite[Theorem 6.1]{Kas} fails. For the
+broader assembly questions see \cite[Sections 5 and 7]{LS}.
+
+\term{The argument}
+Abbreviate $X_n=X_n(H)$, $Y_n=Y_n(H)$. A torus supported on
+adjacent intervals defines $T_n\colon Y_n\to Y_{n+2}$. The key
+identity is
+\[
+                  D_{n+2}T_n=1_{Y_n}.
+\]
+It holds on the entire target. The map $D$ uses both slopes at
+each dyadic point. The jump between them has finite support for
+each group element. A pair of representations turns this
+finiteness into an integral operation on quadratic forms.
+Only the shared endpoint of the two intervals contributes to the
+identity. The real completion is used later, to bound the support
+of the free coordinates. We return from $H$ to $F$ using the
+two endpoint slopes.
+
+\term{Methodology (draft for author confirmation)}
+OpenAI ChatGPT was used in developing and writing the arguments.
+OpenAI Codex (GPT-6) reconstructed the source of this short
+version, checked references, reviewed the proof and revised
+the exposition. Python checks of dyadic maps and slope identities
+serve as examples only. No formal verification was performed.
+The individual human contributions, independent human checks
+and complete tool history remain to be confirmed.
+
+\section{Torus coordinates and interval compression}\label{torus}
+Write $\T^d=(S^1)^d$. For $P=\Z^d$ with an ordered basis and a unital ring $B$ with
+involution use the decomposition
+\begin{equation}\label{laurent}
+ \sigma_{P,B}\colon
+ \bigoplus_{I\subseteq\{1,\ldots,d\}} L_{n-|I|}(B)
+      \xrightarrow{\ \cong\ } L_n(B[P]).
+\end{equation}
+The Laurent variables are central with adjoints their inverses.
+Use partial assembly for $P$ with constant coefficient ring $B$.
+It is an isomorphism by \cite[Theorems 0.1 and 7.14]{BFL}.
+The coordinates come from the source. The basepoint of the
+circle and the collapse to a point split the suspension spectrum
+of $S^1_+$ into the sphere spectrum and its suspension. The
+reduced inclusion has zero augmentation and projects by the
+identity to the reduced quotient. Smash these splittings in
+basis order, using the positive orientation on each circle.
+Write $s_{P,B}$ and $p_{P,B}$ for inclusion and projection of
+the full subset in \eqref{laurent}, suppressing the degree.
+
+\begin{lemma}\label{product}
+In these coordinates assembly for $P\times K$, for any group $K$,
+is the direct sum of the $A_{K,n-|I|}$. The coordinates are
+natural for maps of coefficient rings. Forgetting a variable
+kills the top inclusion. A map $\Z\to\Z^2$ induces zero after
+top projection in the two output variables.
+\end{lemma}
+\begin{proof}
+Factor the projection $EP\times EK\to *$ through $EP$, with
+the action of $P\times K$. Over each free $P$-cell the first
+map is assembly for $K$. The transport in the $P$ direction acts
+trivially on the $K$ labels. In the transport groupoid of
+$(P\times K)/K$, use the representatives $(p,1)$. An arrow
+$(q,k)$ from $p$ to $qp$ then has label $k$, unchanged by
+translation of the chosen representatives. Thus the first arrow is obtained by
+smashing the assembly of $K$ with $BP_+$. On the second arrow
+the coefficient is $\Z K$, and composition of the outer labels
+$p$ and the inner labels $k$ gives $(p,k)$ in $\Z[P\times K]$.
+This respects multiplication and the adjoint, so the second
+arrow is precisely the partial assembly used in \eqref{laurent}.
+This description also works for successive partial assemblies
+and extension of coefficients.
+
+Forgetting a variable applies the augmentation on its circle.
+Inserting a trivial variable includes its point summand. For
+the last assertion, naturality of assembly reduces the claim
+to the composite $S^1\to\T^2\to S^1\wedge S^1$, which is
+nullhomotopic. The point component maps to the basepoint as well.
+\end{proof}
+
+A chart between closed nondegenerate dyadic intervals is an
+increasing piecewise linear bijection with dyadic breakpoints
+and slopes in $2^\Z$. Subdivide each interval into standard
+binary intervals and bisect until both partitions have the same
+number of pieces. Affine maps on corresponding pieces give a chart.
+If $q\colon[0,1]\to I$ is a chart, define $C_q(g)$ by $qgq^{-1}$
+on $I$ and the identity elsewhere. The two endpoint log-slopes
+give the abelianization $\pi\colon F\to\Z^2$, so $H$ consists of
+the elements equal to the identity near both endpoints
+\cite[Section 1.5]{Brown}.
+
+\begin{lemma}\label{compression}
+Every $C_q|_H\colon H\to H$ acts identically on integral homology,
+on $X_n$ and on $Y_n$.
+\end{lemma}
+\begin{proof}
+Exhaust $H$ by the subgroups supported in
+$I_j=[2^{-j},1-2^{-j}]$, $j\ge2$. On $I_j$ extend $q|_{I_j}$
+to $h_j\in H$ by fixing sufficiently small neighborhoods of
+$0,1$ and filling both intervening gaps with charts. Here
+$q(I_j)$ also lies in the interior. For every $g$ in the
+$j$th subgroup, $C_q(g)=h_jgh_j^{-1}$ on the whole interval.
+Conjugation acts by a homotopy on classifying spaces and by a
+unitary change of basis on forms. Pass to the filtered union
+using the bar construction and \cite[Theorem 5.1(iv)]{BL}.
+The argument also applies to a chart prescribed only on an
+interior interval with interior image, for elements supported there.
+\end{proof}
+
+\section{A basis for the source}\label{basis}
+Put $\Dy=\Z[1/2]\cap(0,1)$. Denote by $L_g(x)$ and $U_g(x)$ the
+base-two logarithms of the left and right derivatives, respectively.
+Set $J_g=U_g-L_g$. For $V=L,U,J$ the chain rule gives
+$V_{fg}(x)=V_f(gx)+V_g(x)$, where $fg=f\circ g$.
+Only finitely many values of $J_g$ are nonzero. On $H$ set
+\[
+                    c(f,g)=\sum_{x\in\Dy} L_f(gx)J_g(x).
+\]
+This is an integral two-cocycle. Both $c(fg,h)-c(g,h)$ and
+$c(f,gh)-c(f,g)$ equal $\sum_x L_f(ghx)J_h(x)$, reindexing by
+$h$ in the second difference.
+
+\term{Normalization}
+The relation with the discrete Godbillon--Vey cocycle of Ghys and
+Sergiescu \cite{GS} is useful here. Use the determinant convention of
+\cite[Definition 5.4 and Claim 5.7]{HL} and restrict to $H$.
+There is no endpoint contribution. For $b_1(g)=\sum_x L_g(x)J_g(x)$
+we have
+\begin{align*}
+ \mathrm{gv}(f,g)
+ &=\sum_x\bigl(U_g(x)J_{fg}(x)-U_{fg}(x)J_g(x)\bigr)\\
+ &=\sum_x\bigl(L_g(x)J_f(gx)-L_f(gx)J_g(x)\bigr)
+   =-\delta b_1(f,g)-2c(f,g).
+\end{align*}
+Indeed $\delta b_1(f,g)=b_1(f)+b_1(g)-b_1(fg)$ is the negative
+sum of the two cross terms. We work directly with $c$ so that
+the integral normalization can be checked without dividing a
+class by two.
+
+Set $\ell=1/4$, $x_*=1/2$, $r=3/4$ and $s=7/8$. Let
+\[
+ b_0(x)=\begin{cases}
+ x/2&0\le x\le 1/2,\\
+ x-1/4&1/2\le x\le 3/4,\\
+ 2x-1&3/4\le x\le1 .
+ \end{cases}
+\]
+Use affine charts, denoting them by their image intervals, and put
+\[
+ a=C_{[\ell,x_*]}(b_0),\qquad b=C_{[x_*,r]}(b_0^{-1}),\qquad
+ j=C_{[s,1]}|_H.
+\]
+The elements $a,b$ and the subgroup $j(H)$ commute pairwise by disjointness of the interval interiors.
+Define
+\[
+ i(u,v)=a^ub^v,\qquad m\colon\Z^2\times H\longrightarrow H,\qquad
+                  m((u,v),h)=a^ub^v j(h).
+\]
+At $x_*$ the slope pairs of $a,b$ are $(1,0),(0,1)$.
+Away from $x_*$ the supports cannot contribute a cross term.
+Thus $c(a,b)-c(b,a)=1$. This evaluates $c$ on the oriented bar
+cycle $[a|b]-[b|a]$. The displayed determinant
+evaluates to $-2$ on the same cycle.
+
+Brown identifies $H_*(H;\Z)$ under interval concatenation with a
+polynomial ring on a class of degree two
+\cite[Section 2.1, Theorem 4.1 and Remark 4.3]{Brown}.
+Hence $t_0=i_*[\T^2]$ generates $H_2(H;\Z)$.
+Under $m$ the cross product with $[\T^2]$ gives multiplication
+by $t_0$. To check the choice of intervals, choose charts to
+$[0,s]$ and $[s,1]$, the second as in $j$. Their concatenation
+on the two halves of $[0,1]$ gives an element of $F$. Its
+conjugation acts trivially on $H_*(H)$ by the same exhaustion as
+in Lemma~\ref{compression}. The inverse of the first chart takes $[\ell,r]$ to an interior subinterval since $r<s$.
+The pulled-back pair still represents $t_0$ by the last assertion
+of that lemma.
+
+\begin{prop}\label{source}
+Let $\eta_n\colon E_n\to Y_n$ be coefficient inclusion and set
+$R=\Z H$, $T_n=L_{n+2}(\Z m)s_{\tor,R}\colon Y_n\to Y_{n+2}$.
+There are coordinates
+\begin{equation}\label{coordinates}
+ X_n\cong\bigoplus_{k\ge0}E_{n-2k},
+ \qquad A_{H,n}((v_k))=\sum_{k\ge0} T^k\eta(v_k).
+\end{equation}
+The input degree determines each index in a composite.
+\end{prop}
+\begin{proof}
+Iterate $Bm$ from a point, always inserting the new pair first,
+to obtain $f_k\colon\T^{2k}\to BH$. It carries the product
+fundamental class to $t_0^k$. For $k\ge1$ use the top inclusion
+of the circle splitting, followed by $f_k$. Restoring the point
+summand for $k=0$ gives a map of spectra
+\[
+         \bigvee_{k\ge0}\Sigma^{2k}\mathbb S
+                 \longrightarrow \Sigma^\infty BH_+ .
+\]
+It is an integral homology isomorphism, hence an equivalence.
+Indeed its cofiber is connective, so a first nonzero homotopy
+group would contradict stable Hurewicz. This use of connectivity
+precedes the introduction of the coefficient spectrum.
+Smashing the spectrum equivalence with $E$ gives the direct sum
+even though $E$ is periodic. With the specified order of circles,
+Lemma~\ref{product} and naturality for $m$ give the assembly
+formula inductively.
+\end{proof}
+
+\section{A ring for the difference of two representations}\label{pair}
+For a unital ring $S$ with involution let $\B(S)$ be the ring
+of row- and column-finite matrices over $S$ indexed by $\Dy$,
+with conjugate transpose. Let $\J(S)$ be the ideal of matrices
+having only finitely many nonzero entries. Set
+\[
+ Q(S)=\{(P_+,P_-)\in\B(S)^2:P_+-P_-\in\J(S)\}.
+\]
+The diagonal splits projection onto the second coordinate.
+Fix $o\in\Dy$ and put $\iota_S(s)=(E_{oo}s,0)$ and $e=\iota_S(1)$.
+The corner $S\cong eQ(S)e$ acts on right projectives by tensoring
+with $eQ(S)$, with the duality from $e=e^*$. This describes
+$(\iota_S)_*$ without treating $\iota_S$ as a unital map.
+
+We need to know that this corner accounts for the entire
+$L$-group, integrally. We give the filtration explicitly because
+excision for arbitrary nonunital ideals would not justify that step.
+
+\subsection{A paired category}
+Let $\A$ be a small additive matrix category with strict
+involution fixing objects and orthogonal finite sums. For a
+ring we take finite based free right modules, writing vectors as
+columns and letting matrices act on the left. Use small models of
+at most countable families with row- and column-finite maps,
+denoted $\B(\A)$. Finite support for maps means finite support
+in the matrix of labels. Define $\Pair(\A)$ as follows.
+\begin{itemize}
+\item An object $M$ consists of families $M^+,M^-$ with a
+bijection between cofinite subsets of their indices, matching
+identical labels. Write $V_M\colon M^+\to M^-$ for the partial
+identity on matched indices, extended by zero.
+\item A map $M\to N$ is a pair of family maps such that
+\begin{equation}\label{match}
+                   V_N f^+-f^- V_M
+                   \quad\text{has finite support}.
+\end{equation}
+\end{itemize}
+Modulo the finite support ideal each $V_M$ is unitary. Thus the
+condition is closed under composition and taking adjoints. Write
+$e_\pm\colon\A\to\Pair(\A)$ for the two single-entry inclusions.
+
+\begin{lemma}\label{pairlemma}
+$L_n(e_+)$ is an isomorphism. Its inverse sends a finite pair
+of representations to the difference of their induced maps.
+A diagonal pair of any size contributes zero.
+\end{lemma}
+\begin{proof}
+Use the full subcategory of finite positive families with empty
+negative family, equivalent to $\A$ by finite sum. For a finite set
+of positive indices split off these labels and keep every negative
+index in the complement. Restrict the matching to the remaining
+indices. Only finitely many matches have changed, so the coordinate
+decomposition and its inverse satisfy \eqref{match} and are adjoints.
+These splittings are directed by union. On direct sums they are
+cofinal with sums of the individual splittings. A map from a finite
+positive family is captured by finitely many output rows by column
+finiteness, and the dual assertion follows by row finiteness.
+This verifies the Karoubi filtration conditions
+\cite[Definitions 3.2 and 3.3]{CP} with involution.
+
+The quotient is equivalent to $\B(\A)$ by projection onto the
+negative family. Indeed, lift a given $f^-$ using
+$f^+=V_N^* f^- V_M$. The discrepancy is supported on finitely
+many rows, each finite. Conversely, if $f^-=0$, then $V_N f^+$
+has finite support. Only the finitely many unmatched rows of $N^+$
+remain to be checked, and each is finite. Thus $f^+$ factors through
+a finite positive family. This identifies the ideal exactly.
+The diagonal provides a section and essential surjectivity.
+
+In $\B(\A)$ countable block repetition $W$ satisfies
+$1\oplus W\cong W$ by a unitary reindexing. Flasqueness and the
+filtration sequence \cite[Theorem 5.1(i)--(iii)]{BL} now prove
+the isomorphism. Diagonal pairs factor through this same flasque
+category. For a finite pair the identity is an isometry to the
+pair with empty matching, so it decomposes into its two sides.
+Additivity on orthogonal sums and the vanishing on the diagonal
+give $L_n(e_-)=-L_n(e_+)$, including for the two functors
+defined by representations on finite families.
+\end{proof}
+
+\begin{prop}\label{corner}
+For all $n$ the positive corner induces an isomorphism
+\[
+              (\iota_S)_*\colon L_n(S)\xrightarrow{\ \cong\ }L_n(Q(S))
+\]
+natural in unital involutive ring maps.
+\end{prop}
+\begin{proof}
+Write $\Pair(S)$ for the paired category of finite based free
+labels. Take $U$ with one copy of $S$ at each index of $\Dy$
+on both sides and identity matching. Then $\End(U)=Q(S)$.
+Every object $M$ admits an isometry $v_M\colon M\to U$.
+Indeed, expand each finite label into basis vectors. Use common
+positions for all matched basis vectors and reserve finitely many
+positions for the unmatched vectors on the two sides. The resulting
+pair of coordinate inclusions satisfies \eqref{match} and
+$v_M^*v_M=1_M$. Choose $v_U=1$.
+
+For $q_M=v_Mv_M^*$ use the functor
+\[
+ M\longmapsto q_M Q(S),\qquad f\longmapsto v_N f v_M^* .
+\]
+Its maps lie in $q_N Q(S)q_M$. The inverse on this morphism
+group sends $b$ to $v_N^* b v_M$. Conjugate transpose corresponds
+to duality for the standard forms on the self-adjoint summands.
+The image contains the free generator and hence its finite sums
+up to isomorphism. After idempotent completion every finitely
+generated projective occurs. Here we complete with duality,
+allowing arbitrary idempotents with the dual idempotent on the
+dual object. We have not assumed that every projective is itself
+the image of a self-adjoint idempotent.
+
+Ultimate lower quadratic $L$-groups are unchanged by idempotent
+completion \cite[Section 17, immediately after Definition 17.7]{Ran}.
+The single positive label at $o$ goes to $eQ(S)$, so the result
+follows from Lemma~\ref{pairlemma}. A simultaneous permutation on
+both sides changes the chosen index by unitary conjugation.
+Entrywise extension of scalars commutes with the corner and its
+projective bimodule, giving naturality.
+\end{proof}
+
+\term{Using the corner}
+A unital involutive representation on $U$ yields a functor
+on finite based free modules by taking finite sums of $U$.
+Under the equivalence just proved it induces precisely the
+map of the ring representation. We can therefore compute
+$(\iota_S)_*^{-1}$ on its image using Lemma~\ref{pairlemma}.
+In particular a finite partition of the index set into common
+invariant blocks gives a sum of maps, provided the two sides
+use the same partition. No finite set of exceptional entries
+uniform over all group elements is required.
+
+\section{Recovering an inserted class}\label{recover}
+Let $\epsilon_n\colon Y_n\to E_n$ be augmentation. Fix the affine
+compression $C\colon F\to H$ onto $[1/4,3/4]$ and choose charts
+$\lambda_x\colon[0,1]\to[x,1]$ for $x\in\Dy$. Set
+\[
+ S=R[z^{\pm1},w^{\pm1}]=\Z[H\times\Z^2],\qquad
+ \gamma(g,x)=C\bigl(\lambda_{gx}^{-1}\circ g|_{[x,1]}
+                                      \circ\lambda_x\bigr).
+\]
+The variables are central, with $z^*=z^{-1}$ and $w^*=w^{-1}$.
+The middle charts cancel to give
+$\gamma(fg,x)=\gamma(f,gx)\gamma(g,x)$.
+On the standard basis of the free right module $S^{(\Dy)}$ put
+\begin{align*}
+ \rho_+(g)e_x&=e_{gx}\gamma(g,x)z^{L_g(x)}w^{U_g(x)},\\
+ \rho_-(g)e_x&=e_{gx}\gamma(g,x)z^{L_g(x)}w^{L_g(x)} .
+\end{align*}
+The cocycle and chain rules give the representation law in
+this order of multiplication. These matrices are unitary.
+For each $g$ the pair differs only in columns at breakpoints.
+It defines a unital involutive homomorphism
+$\widehat\rho\colon R\to Q(S)$. Define
+\begin{equation}\label{detector}
+ \Delta_n=(\iota_S)_*^{-1} L_n(\widehat\rho)\colon Y_n\to L_n(S),
+ \qquad D_n=p_{\tor,R}\Delta_n\colon Y_n\to Y_{n-2}.
+\end{equation}
+
+\begin{prop}\label{dt}
+In every degree,
+\[
+ D_n\eta_n=0,\qquad \epsilon_{n+2}T_n=0,\qquad
+ \epsilon_n\eta_n=1,\qquad D_{n+2}T_n=1_{Y_n}.
+\]
+\end{prop}
+\begin{proof}
+The pair is diagonal on the coefficient ring, and augmentation
+forgets both inserted variables. These facts and
+Lemma~\ref{product} give the first three identities.
+
+To compute $D_{n+2}T_n$, restrict the representation along
+$m$. Write $g=a^u b^v j(h)$. We compute with the top inclusion
+in the input variables $(u,v)$ and the top projection in the
+output variables $(z,w)$, in these orders. The following four
+sets, intersected with $\Dy$, are invariant and split the
+object of the restricted pair orthogonally.
+
+\term{The two outer blocks}
+For $x>x_*$, $a$ is the identity on $[x,1]$ and has both log-slopes
+zero at $x$. The representation forgets $u$, so precomposition
+with the input top inclusion is zero.
+For $0<x\le\ell$, the left log-slope vanishes even at $\ell$.
+The pair on that block is defined over $R[w^{\pm1}]$. By
+Proposition~\ref{corner} and its naturality the output has zero
+top coordinate.
+
+\term{The moving block}
+For $\ell<x<x_*$ only $a$ moves points. Its action is free
+since $b_0$ moves every interior point strictly to the left.
+Choose one point in each orbit, put $d=0$ there, and solve
+\[
+                     d(ax)-d(x)=-L_a(x)
+\]
+by recursion in both directions. Conjugation on both sides by
+$e_x\mapsto e_x z^{d(x)}$ replaces the exponent of $z$ by
+$d(gx)+L_g(x)-d(x)$. It vanishes on $a,b,j(H)$ and therefore
+on their subgroup. This diagonal change of basis belongs to the
+paired category even if $d$ is unbounded. It is the same on
+both sides and every diagonal entry is unitary.
+The output again comes from $R[w^{\pm1}]$.
+
+\term{The common endpoint}
+At $x_*$ put $c_0=\gamma(b,x_*)$ and
+$\phi(h)=\gamma(j(h),x_*)$. Here $\gamma(a,x_*)=1$.
+All these elements fix the index, so the cocycle restricts to a
+homomorphism on its stabilizer. In particular $c_0$ centralizes
+$\phi(H)$. The map $\phi$ compresses $h$ to
+$\lambda_{x_*}^{-1}([s,1])$ using the composite chart, then
+applies $C$. Thus $L_n(\Z\phi)=1$ by Lemma~\ref{compression}.
+
+Lemma~\ref{pairlemma} gives the positive map minus the negative
+map with weights, respectively,
+\[
+              z^u w^v c_0^v\phi(h),\qquad
+              (zw)^u c_0^v\phi(h).
+\]
+The second factors through $(u,v,h)\mapsto(u,c_0^v\phi(h))$
+in $\Z\times H$ followed by the inclusion with variable $zw$.
+Its top projection vanishes by Lemma~\ref{product}.
+
+For the first map, duplicate the second variable and then
+apply the coefficient homomorphism
+\[
+ (u,v,h)\longmapsto (u,v,v,h)
+ \longmapsto (u,v,c_0^v\phi(h)).
+\]
+More precisely the last arrow sends $(u,v,v',h)$ to
+$(u,v,c_0^{v'}\phi(h))$. On the reduced summand the circle
+diagonal has zero point component by augmentation, identity
+on both singleton components, and zero component in the
+two-circle smash by Lemma~\ref{product}. Smashing with the first
+circle leaves just the subsets $\{1,2\}$ and $\{1,3\}$, where
+position three is the duplicate. The latter misses output
+position two, even after the coefficient map. On $\{1,2\}$
+the duplicate is at the point and the ordered output is $(z,w)$
+without transposition. This term is $+L_n(\Z\phi)$.
+\end{proof}
+
+Consequently, for $v\in E_{n-2j}$,
+\begin{equation}\label{kronecker}
+              \epsilon D^k T^j\eta(v)=
+              \begin{cases}v& k=j,\\0& k\ne j.\end{cases}
+\end{equation}
+Cancel $DT$ until one of $\epsilon\eta=1$, $D\eta=0$ or
+$\epsilon T=0$ applies. This already proves injectivity for $H$.
+For example, in degree zero $T\eta(1)$ with
+$1\in E_{-2}=\Z/2$ is detected by $\epsilon D$.
+It maps to zero after inverting two.
+
+\section{Finite support on the integral coordinates}\label{completion}
+For $K=H,H\times\Z^2$ put $B_K=C^*_{\max}(K;\R)$ and write
+$c_K\colon\Z K\to B_K$ for completion. For an abelian group $M$
+write $M\loc=M\otimes_\Z\Z[1/2]$. All localizations of the
+coordinate maps below are taken one coordinate at a time.
+
+\begin{lemma}\label{bc}
+For both choices of $K$ and every $n$ the composite
+\begin{equation}\label{analytic}
+     X_n(K)\loc\xrightarrow{\ A_{K,n}\ }
+     Y_n(K)\loc\xrightarrow{\ (c_K)_*\ } L_n(B_K)\loc
+\end{equation}
+is an isomorphism.
+\end{lemma}
+\begin{proof}
+Both groups are countable and torsion-free. They have the
+Haagerup property by \cite[Theorem 1.1 and Section 4]{Hughes},
+restriction to subgroups and stability under finite products.
+Higson and Kasparov \cite[Theorem 1.1]{HK} and Schick
+\cite[Corollary 2.13 and Theorem 2.14]{Sch} give the real
+Baum--Connes isomorphism for both maximal and reduced completions.
+In particular the quotient from maximal to reduced induces an
+isomorphism on $\KO$.
+
+We specify the comparison used here. Over real algebras
+the central element $1/2$ allows symmetrization to identify
+quadratic and symmetric theory with
+projective decoration. The map from projective quadratic theory
+to ultimate lower quadratic theory becomes an isomorphism after
+inverting two, since every intervening Tate group for the
+order-two action is killed by two. Take the filtered colimit
+over the decoration changes in the Rothenberg sequences
+\cite[Theorem 17.2 and Definition 17.7]{Ran}. This applies
+naturally, including on the coefficient diagrams for assembly.
+For a real $C^*$-algebra $B$, the resulting groups $L_n(B)\loc$
+identify naturally with $\KO_n(B)\loc$. The comparison on the
+assembly arrow is essential. By \cite[Theorems B, 7.1 and 7.4,
+Remark 7.5]{LNS}, after inverting two and passing to periodic
+$K$-theory the composite of real group-ring assembly with
+reduced completion corresponds to real Baum--Connes assembly.
+Here the proper classifying space can be taken to be $EK$.
+See also the comparison diagram in \cite[(5.1)]{LS}.
+
+Finally $E_m\to L_m(\R)$ is multiplication by eight in
+signature coordinates for $4\mid m$ (the integral generator has
+signature eight by \cite[Theorem 3.1]{HLN}). In the other degrees both sides vanish after
+inverting two. Hence the map of coefficient spectra becomes an
+equivalence there, also on homology of $BK$ by cellular induction
+and filtered unions. This proves \eqref{analytic} for reduced
+completion. Naturality along the maximal-to-reduced quotient and
+its $\KO$-isomorphism prove the assertion for $B_K$.
+\end{proof}
+
+\begin{lemma}\label{kernel}
+Write $N_n=\ker((c_H)_*\colon Y_n\loc\to L_n(B_H)\loc)$.
+Then the localized detector satisfies $D_n(N_n)\subseteq N_{n-2}$.
+\end{lemma}
+\begin{proof}
+Write $B_0=B_{H\times\Z^2}$ and $c_S\colon S\to B_0$ for
+completion in both the group and the torus variables.
+There are two steps. First compare $\Delta_n$ with completion
+into $B_0$, then remove the two Laurent variables.
+
+\term{The operator corner}
+On the standard Hilbert $B_0$-module $\ell^2(\Dy,B_0)$ let
+$\M$ be the adjointable operators and $\mathcal K$ the compact
+operators. Set
+\[
+ Q_{\op}=\{(P_+,P_-)\in\M^2:P_+-P_-\in\mathcal K\},
+ \qquad u(b)=(E_{oo}\otimes b,0).
+\]
+The corner $u$ induces an injection on $L$-groups after inverting
+two. Indeed, on $\KO$ the map $B_0\to\mathcal K$ is an isomorphism
+by stability, and the inclusion of the ideal in
+\[
+ 0\longrightarrow\mathcal K\longrightarrow Q_{\op}
+   \xrightarrow{\ \pr_2\ }\M\longrightarrow 0
+\]
+is injective on $\KO$ by split exactness, using the diagonal.
+To see that this computes the algebraic corner as well, take the
+unital homomorphism
+\[
+ B_0\times\R\longrightarrow Q_{\op},\qquad
+       (b,t)\longmapsto u(b)+t(1-u(1)).
+\]
+On the first summand extension of scalars uses $u(1)Q_{\op}$
+on projectives. The same summand on $\KO$ gives the ordinary
+corner. Use the natural comparison of Lemma~\ref{bc} for the
+unital map and the two product projections. This argument applies
+to nonseparable unital algebras by taking the directed union of
+their separable unital real $C^*$-subalgebras, using continuity
+of $\KO$ and \cite[Theorem 5.1(iv)]{BL} for $L$.
+
+\term{The bounded intermediate ring}
+The diagonal with entries $1,2,3,\ldots$ is row- and column-finite
+but unbounded. Thus entrywise completion on all of $Q(S)$ would
+not give the required comparison. Let $\B_b(S)$ consist of
+matrices in $\B(S)$ which, after $c_S$, extend from finite vectors
+to bounded adjointable operators. The adjoint on finite vectors
+is given by the conjugate transpose. Indeed the inner product
+identity holds on basis vectors, and row finiteness ensures that
+the transpose with adjoints takes finite vectors to finite vectors.
+It agrees there with the Hilbert module adjoint. Products are
+computed on the same dense submodule. Define
+\[
+ Q_b(S)=Q(S)\cap\B_b(S)^2,\qquad
+ Q(S)\xleftarrow{\ j_b\ }Q_b(S)\xrightarrow{\ k_b\ }Q_{\op}.
+\]
+The right arrow is defined because every finite matrix becomes
+compact. Let $\iota_b\colon S\to Q_b(S)$ be the positive corner.
+
+The proof of Proposition~\ref{corner} works integrally for
+$\iota_b$ as well. For families with finite free labels, complete
+the algebraic direct sum to the orthogonal Hilbert module sum
+after applying $c_S$, and restrict the morphisms to those
+extending to bounded adjointable maps. Coordinate splittings,
+partial identities and $v_M$ are contractions. The lift
+$V_N^*f^-V_M$ is bounded, and countable repetition of a fixed
+bounded map has the same norm. Thus both the filtration and
+the swindle survive. In the functor to projectives the equality
+$\End(U)=Q_b(S)$ and the bounded inverse on morphism groups
+give the same completion argument. This proves that
+$(\iota_b)_*$ is an isomorphism.
+
+All the weighted permutations in Section~\ref{recover} extend
+to unitaries. Thus $\widehat\rho$ lifts to
+$\widehat\rho_b\colon R\to Q_b(S)$. By the universal property
+of the maximal real group algebra the resulting unitary
+representation in $Q_{\op}$ extends to a unital map
+$\rho_b\colon B_H\to Q_{\op}$. We have
+\[
+ j_b\iota_b=\iota_S,\quad j_b\widehat\rho_b=\widehat\rho,\quad
+ k_b\iota_b=u c_S,\quad k_b\widehat\rho_b=\rho_b c_H.
+\]
+As $(j_b)_*(\iota_b)_*=(\iota_S)_*$, the map $(j_b)_*$ is
+invertible. After applying it, both $(\iota_b)_*\Delta_n$
+and $L_n(\widehat\rho_b)$ are $L_n(\widehat\rho)$.
+Cancel $(j_b)_*$ and apply $(k_b)_*$ to obtain
+\begin{equation}\label{square}
+             u_*(c_S)_*\Delta_n=(\rho_b)_*(c_H)_* .
+\end{equation}
+The injectivity of $u_*$ after localization now gives the first
+step, $\Delta_n(N_n)\subseteq\ker((c_S)_*)$.
+
+\term{The top Laurent projection}
+Work after inverting two. Factor $(c_S)_*$ as
+\[
+     L_n(S)\xrightarrow{\ \alpha_n\ }L_n(B_H[\Z^2])
+                       \xrightarrow{\ \delta_n\ }L_n(B_0).
+\]
+Here $\alpha_n$ completes the $H$ coefficient only, and the
+second map uses the commuting group factors in $B_0$.
+In the coordinates of \eqref{laurent}, $\alpha_n$ is the sum
+of the four completion maps for $H$. By Lemma~\ref{product},
+$\alpha_n A_{H\times\Z^2,n}$ is therefore a sum of the four
+isomorphisms \eqref{analytic} for $H$, in degrees
+$n,n-1,n-1,n-2$. Its composite with $\delta_n$ is the
+isomorphism \eqref{analytic} for $H\times\Z^2$. Consequently
+$\delta_n$ is an isomorphism and $\ker((c_S)_*)=\ker\alpha_n$.
+The top coordinate of any element of this kernel lies in the
+kernel of completion for $H$ in degree $n-2$. Combining with
+\eqref{detector} and \eqref{square} proves the lemma.
+\end{proof}
+
+\section{The integral left inverse}\label{last}
+\begin{proof}[Proof of the theorem]
+For $H$ define
+\[
+ d_{k,n}=\epsilon_{n-2k}D^k,\qquad
+ d_n=(d_{k,n})_{k\ge0}\colon Y_n\longrightarrow
+                         \prod_{k\ge0} E_{n-2k}.
+\]
+By \eqref{coordinates} and \eqref{kronecker}, $d_n A_{H,n}$
+is the inclusion of the direct sum into the product.
+
+\term{Support}
+Lemma~\ref{bc} supplies the homomorphism
+\[
+ r_n^{\mathrm{loc}}=
+   \bigl((c_H)_* A_{H,n}\bigr)^{-1}(c_H)_*
+       \colon Y_n\loc\longrightarrow X_n\loc ,
+\]
+where every map in this formula is localized. The trivial
+representation $B_H\to\R$ extends augmentation. Since
+$E_m\loc\to L_m(\R)\loc$ is injective, augmentation kills the
+localized kernel of completion. By Lemma~\ref{kernel} the same
+holds for each $d_{k,n}\loc$. For $y\in Y_n\loc$ apply this
+observation to $y-A_{H,n}r_n^{\mathrm{loc}}(y)$ and obtain
+\begin{equation}\label{support}
+            d_{k,n}\loc(y)=\pr_k r_n^{\mathrm{loc}}(y).
+\end{equation}
+The right-hand sides are coordinates of a single element of the
+localized direct sum. For $y$ coming from $Y_n$ every integral
+coordinate embeds in its localization. Only finitely many of
+these coordinates can therefore be nonzero.
+There is no interchange of localization with an infinite product.
+
+\term{Torsion}
+Let $U_n,V_n$ be the sets of $k\ge0$ for which $n-2k$ is
+respectively $0,2$ modulo four. The preceding argument gives
+\[
+ d_n\colon Y_n\longrightarrow
+ \bigoplus_{k\in U_n}\Z\ \oplus\ \prod_{k\in V_n}\F_2 .
+\]
+Extend the coordinate basis of $\bigoplus_{V_n}\F_2$ to a
+vector space basis of $\prod_{V_n}\F_2$ and kill the added
+basis vectors. The resulting projection $q_n$ takes values
+in the direct sum and fixes every finitely supported vector.
+Set $r_n=(1\oplus q_n)d_n$, using \eqref{coordinates} to
+identify its target with $X_n$. For $v=(v_k)\in X_n$ the
+tuple $d_n A_{H,n}(v)$ is precisely $(v_k)$. Its torsion part
+is already finitely supported, so $r_n A_{H,n}=1$. For odd
+$n$ the source $X_n$ is zero. The choice of $q_n$ is made
+on abelian groups only.
+
+\term{Passage to $F$}
+Use the internal compression $C$ of Section~\ref{recover} and set
+\[
+        \Psi\colon F\longrightarrow\Z^2\times H,\qquad
+                      g\longmapsto(\pi(g),C(g)).
+\]
+It gives a map from the extension of $\Z^2$ by $H$ defined by
+$\pi$ to the product extension, over the identity on $\Z^2$.
+On kernels it is $C|_H$. By Lemma~\ref{compression} the fiber
+map induces an isomorphism on $E$-homology in all degrees.
+Filter the two classifying-space fibrations by preimages of
+the skeleta of $\T^2$. Over each characteristic disk the
+pullbacks are fiber homotopy trivial. By excision the relative
+map for each $p$-cell is the map on $X_{n-p}(H)$ up to
+transport isomorphisms. Induction on the three skeleta using
+the exact sequences of pairs proves that $X_n(\Psi)$ is an
+isomorphism. This argument requires no boundedness of $E$.
+
+By Lemma~\ref{product} assembly for $\Z^2\times H$ admits
+the retraction $r_n^P=r_n\oplus r_{n-1}^{\oplus2}\oplus r_{n-2}$
+in torus coordinates. Thus we may take
+\[
+ r_{F,n}=X_n(\Psi)^{-1}\, r_n^P\, L_n(\Z\Psi).
+\]
+Indeed, naturality gives
+$r_{F,n}A_{F,n}=X_n(\Psi)^{-1}r_n^P A_{\Z^2\times H,n}X_n(\Psi)=1$.
+\end{proof}
+
+\input{references}
+\end{document}
