@@ -11,14 +11,14 @@ Eleven research drafts on assembly maps in algebraic K-theory and quadratic L-th
 | M01 | [Cyclic detection and abelian retractions in low-degree integral assembly](papers/M01/M01-Low-Degree-Integral-Assembly.pdf) | 15 | [TeX](papers/M01/main.tex) · [References](papers/M01/references.tex) |
 | M02 | [Integral algebraic K-assembly for tree actions and three-dimensional Poincaré duality groups](papers/M02/M02-Tree-Actions-and-Poincare-Duality.pdf) | 32 | [TeX](papers/M02/main.tex) · [References](papers/M02/references.tex) |
 | M03 | [Algebraic K-theory of signed Higman groups and groups acting on trees](papers/M03/M03-Signed-Higman-Groups.pdf) | 32 | [TeX](papers/M03/main.tex) · [References](papers/M03/references.tex) |
-| M04 | [Integral Dennis traces, local orbit tests and delayed cancellation in algebraic K-theory](papers/M04/M04-Dennis-Traces-and-Delayed-Cancellation.pdf) | 26 | [TeX](papers/M04/main.tex) · [References](papers/M04/references.tex) |
+| M04 | [Integral Dennis traces, local orbit tests and delayed cancellation in algebraic K-theory](papers/M04/M04-Dennis-Traces-and-Delayed-Cancellation.pdf) | 30 | [TeX](papers/M04/main.tex) · [References](papers/M04/references.tex) |
 
 ## Quadratic L-theory and related assembly problems
 
 | ID | Manuscript (PDF) | Pages | Source |
 |:---|:---|---:|:---|
 | M05 | [Integral injectivity of quadratic assembly in cohomological dimension two](papers/M05/M05-Quadratic-Assembly-in-Dimension-Two.pdf) | 18 | [TeX](papers/M05/main.tex) · [References](papers/M05/references.tex) |
-| M06 | [One-degree tests and a single ring for ultimate quadratic assembly](papers/M06/M06-One-Degree-Tests.pdf) | 13 | [TeX](papers/M06/main.tex) · [References](papers/M06/references.tex) |
+| M06 | [One-degree tests and a single ring for ultimate quadratic assembly](papers/M06/M06-One-Degree-Tests.pdf) | 17 | [TeX](papers/M06/main.tex) · [References](papers/M06/references.tex) |
 | M07 | [Periodic axes and integral quadratic assembly for groups acting on trees](papers/M07/M07-Periodic-Axes-and-Quadratic-Assembly.pdf) | 16 | [TeX](papers/M07/main.tex) · [References](papers/M07/references.tex) |
 | M08 | [First returns and graph assembly for Karoubi L-theory](papers/M08/M08-First-Returns-and-Graph-Assembly.pdf) | 13 | [TeX](papers/M08/main.tex) · [References](papers/M08/references.tex) |
 | M09 | [Finite covers and relations in integral quadratic assembly](papers/M09/M09-Finite-Covers-and-Relations.pdf) | 19 | [TeX](papers/M09/main.tex) · [References](papers/M09/references.tex) |
@@ -28,13 +28,13 @@ Eleven research drafts on assembly maps in algebraic K-theory and quadratic L-th
 ## Reading guide
 
 - **Tree actions.** M02 studies integral K-assembly for low-dimensional stabilizers and abstract Poincaré duality groups. M03 studies K-theory with additive coefficients. M07 treats quadratic L-theory with finite wreath products for locally nilpotent vertex groups. Its separate relative result for locally virtually cyclic edges concerns ordinary assembly. M10 examines relations between axes.
-- **Detection and reduction.** M01 distinguishes low-degree group retractions for torsion-free groups from detection modulo 16 for arbitrary groups. M04 uses Dennis traces. M05 studies integral injectivity in cohomological dimension at most two. M06 compares tests for assembly, and M09 studies transfers along finite covers.
+- **Detection and reduction.** M01 distinguishes low-degree group retractions for torsion-free groups from detection modulo 16 for arbitrary groups. M04 gives a Dennis trace criterion with local orbit tests and describes arbitrarily long delays in trace cancellation for a fixed group and ring. M05 studies integral injectivity in cohomological dimension at most two. M06 reduces universal quadratic assembly to finite generation of the cokernel of one degree-zero map. It gives a separate kernel test for injectivity. M09 studies transfers along finite covers.
 - **Thompson’s group F.** M11 states that integral quadratic L-theory assembly for F and its commutator subgroup F′ has a left inverse as a homomorphism of abelian groups in every degree. The proof uses the two one-sided slopes at each dyadic point to recover an inserted torus class. The claim uses the integral group ring with its standard involution and makes no assertion of surjectivity or a retraction of spectra.
 - **Graph assembly.** M08 concerns local systems of Poincaré ∞-categories on graphs. Its assembly map is indexed by a space. A comparison with assembly for a family of subgroups would require a separate argument.
 
 ## Research process
 
-Generative AI was used extensively in developing candidate arguments, drafting the manuscripts, checking references and reviewing proofs. This disclosure covers all eleven manuscripts. The LaTeX source for M11 was reconstructed and revised from the original eight-page PDF. M01, M02, M03, M05, M07, M08 and M11 include more detailed provisional methodology statements. The human contributions and complete tool history have yet to be confirmed. Neither repeated AI review nor finite computational checks establish mathematical correctness or priority.
+Generative AI was used extensively in developing candidate arguments, drafting the manuscripts, checking references and reviewing proofs. This disclosure covers all eleven manuscripts. The LaTeX source for M11 was reconstructed and revised from the original eight-page PDF. M01 through M08 and M11 include more detailed provisional methodology statements. The human contributions and complete tool history have yet to be confirmed. Neither repeated AI review nor finite computational checks establish mathematical correctness or priority.
 
 ## Building a manuscript
 
