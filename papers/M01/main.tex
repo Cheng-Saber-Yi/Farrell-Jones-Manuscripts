@@ -1,0 +1,724 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\K}{\widehat K}
+\title[Low-degree integral assembly]{Cyclic detection and abelian retractions in low-degree integral assembly}
+\date{}
+\raggedbottom\emergencystretch=1.6em
+\begin{document}
+\begin{abstract}
+We study integral algebraic $K$-theory assembly for torsion-free groups. A secondary class for the cyclic group of order sixteen survives modulo sixteen in the $2$-completed theory over $\Z$. Its image in the $2$-completed theory over $\Z_2$ vanishes. We use the first three restriction stages of topological Hochschild homology to detect this class. A comparison with a quotient of the third Postnikov section of $K(\Z)$ then gives group retractions through degree four.
+\end{abstract}
+\maketitle
+\section{Introduction}
+\begin{thm}\label{main}
+For every torsion-free discrete group $G$ and every $n\le4$, the homomorphism
+\[
+ H_n(BG;K(\Z))\longrightarrow K_n(\Z[G])
+\]
+is split injective as a homomorphism of abelian groups. The same holds for assembly from virtually cyclic subgroups.
+\end{thm}
+We use nonconnective algebraic $K$-theory. No finite generation or finiteness condition on a model for $BG$ is imposed. The retractions may depend on choices. We make no assertion of a retraction of spectra. For the use of trace methods in assembly see \cite{LR}. Our argument separates the comparison on the lower Postnikov layers from an integral detection problem on the top layer. The latter requires the divisibility test in Proposition~\ref{height}. Sections 2--6 concern the prime two. Section 7 returns to integral assembly.
+\section{The coefficient fiber}
+All hats denote derived $2$-completion of spectra. Set $R=\Z[C_{16}]$
+and write $t$ for the standard generator. For a finite free $\Z$-algebra $B$ put
+\[
+ B_2=B\otimes\Z_2,\qquad F(B)=\operatorname{fib}(\K(B)\to\K(B_2)).
+\]
+The groups of $F(B)$ and all arrows below are understood at $2$.
+\begin{prop}
+For every generator $u$ of $K_3(\Z)=\Z/48$,
+\[
+ \eta^3=24u,\qquad x=\eta^3[t]=8u[t]=u[t^8]\in K_4(R).
+\]
+Thus $x\ne0$ exactly when $u[t]$ has order $16$. The image of $x$
+vanishes in $\pi_4\K(R_2)$ and in the integral $K_4$ of the normalization.
+\end{prop}
+\begin{proof}
+At $2$ the stable relation is $\eta^3=4\nu$, with $2\lambda=\nu$
+in the target for a generator $\lambda$ by \cite[p.~25]{H}. This gives the
+unique element of order two, as $\eta$ is killed by two integrally.
+Now $16[t]=0$ and the local image of $\lambda$ has order eight
+\cite[proof of Theorem 18]{H}. In each cyclotomic factor $t^8$ is a sign,
+so the product there comes from $K_4(\Z)=0$.
+\end{proof}
+\begin{prop}
+The map $\eta:\pi_3 F(\Z)\to\pi_4 F(\Z)$ is the nonzero map
+$\Z/16\to\Z/2$. For any lift $y$ of $\eta^3$ one has
+$\eta y=\partial\tau$, where $\tau$ is the unique element of order
+two in $\pi_5\K(\Z_2)$.
+\end{prop}
+\begin{proof}
+For clarity let $U$ denote the fiber of the completed trace
+on $\Z$. Use Rognes's trace fiber sequence
+\cite[Corollary 1.8 and Theorem 3.13]{R}
+\[
+\Sigma^3ko\longrightarrow U\longrightarrow\Sigma^{-2}ku
+ \xrightarrow{\delta}\Sigma^4ko .
+\]
+The comparison $F(\Z)\to U$ is an isomorphism on positive
+homotopy groups by the
+connective comparison with $TC(\Z)$ for the complete local ring, using also \cite[Theorem A]{C} and the calculation for the residue field. For the comparison of the two base rings one uses the equivalence on completed $\mathrm{THH}$, hence on all restriction stages by the norm triangles and on their limits. This equivalence follows already by smashing the cyclic tensors with the mod two Moore spectrum, since $\Z\to\Z_2$ is a mod two equivalence. On $\pi_4$, the connecting
+map is computed in periodic theory since both covers are isomorphisms
+in the indicated degrees. It sends $\beta^3$ to
+$r\beta^{-2}(\psi^3-1)\beta^{-1}\beta^3=16$,
+as realification doubles rank. Since $\pi_5\Sigma^{-2}ku=0$, the
+inclusion of $\Sigma^3ko$ induces reduction modulo $16$ on $\pi_3$
+and an isomorphism on $\pi_4$. The Hopf action follows by naturality.
+The map to $\pi_3\K(\Z)$ has image of order two by the local order
+calculation, so every such lift is odd. Finally \cite[Lemma 17]{H} identifies
+the local degree-five group as $\Z_2\kappa\oplus(\Z/2)\tau$ with
+global image $\Z_2\kappa$. Exactness proves the assertion.
+In particular the order-eight assertion here concerns only
+the image of the global generator. Nothing in this computation
+requires the whole local third group to be cyclic.
+\end{proof}
+
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\HH}{H\Z_2}
+\newcommand{\Sq}{\mathrm{Sq}}
+\newcommand{\TC}{\mathrm{TC}}
+\newcommand{\TR}{\mathrm{TR}}
+\section{Detecting the secondary class}
+
+All spectra in the finite calculation are now completed at two.
+From now on let $T=\TC(\Z)$ and let $X,E,P$ be $\TR^n(\Z;2)$ for $n=1,2,3$
+respectively, so $X=\mathrm{THH}(\Z)$. A subscript $A$ means replacing
+$\Z$ by $\Z[A]$. Take $A=C_{16}$ and let $\Delta$ be evaluation at
+$-1$ minus evaluation at $1$. We will prove
+\[
+                 \Delta\pi_5 T_A\subset 2\pi_5 T.                 \tag{1}
+\]
+Indeed the image of $y$ in the coefficient trace fiber still has
+nonzero product with $\eta$ by Proposition 2.2. If $x$ vanished after
+completion then, in the trace fiber for $\Z[A]$, the product of this
+image with $[t]$ would be the boundary of some $z\in\pi_5T_A$.
+The trace fiber is a module over the source by
+multiplicativity of trace \cite[Theorem 7.4]{BGT}.
+The difference of the two evaluations on $[t]$ is
+$[-1]=\eta$ in degree one. Naturality therefore gives
+$\partial\Delta z=\pm\eta y$ in the coefficient
+trace fiber, impossible by (1) and Proposition 2.2.
+
+\subsubsection*{Coefficient check.}
+By \cite[Theorem 18]{H} the positive even groups through six vanish, and
+\[
+\begin{array}{c|ccc}
+ &X&E&P\\ \hline
+\pi_1&0&\Z/2&\Z/2\oplus\Z/4\\
+\pi_3&\Z/2&\Z/8&(\Z/8)^2\\
+\pi_5&0&\Z/2\{\kappa\}&\Z/4\{\kappa\}\oplus\Z/2\{\xi_{5,2}\}.
+\end{array}
+\]
+In the final paragraph of the proof of that theorem
+the spherical class mapping to $4\kappa+\tau$ by Lemma 17 traces to a
+unit multiple of the compatible sum of the $\xi_{5,s}$ for $2\le s<n$.
+Map to $\Z$ and take $n=3$. Since $4\kappa=0$ there, the image of
+$\tau$ is exactly $\xi_{5,2}$. The class $\kappa$ is itself the
+coefficient trace generator by construction. Thus
+\[
+             \pi_5T\longrightarrow\pi_5P
+ \quad\text{is onto and induces an isomorphism modulo two}.       \tag{2}
+\]
+Here we use the connective comparison for $T$ and the completion
+comparison for $\TR$ as in \cite[proof of Theorem 18]{H}. In particular
+restriction $R$ and Frobenius $F$ agree on $\pi_5P$ and surject onto
+$\pi_5E$, since they agree on $T$ and $\kappa$ survives at stage two.
+
+
+\subsection{Circle action and labels}
+For finite cyclic $A$ use the cyclic bar description
+$X_A(g)=X\wedge(LBA)_{g+}$ with $g$ the total label, written additively.
+The norm sequences on this label are
+\[\begin{gathered}
+ (X_A(g))_{hC_2}\to E_A(g)\xrightarrow{R}\bigoplus_{2h=g} X_A(h),
+ \\
+ (X_A(g))_{hC_4}\to P_A(g)\xrightarrow{R}\bigoplus_{2h=g} E_A(h).\end{gathered}
+\]
+We recall the model specifying these arrows. Split the
+cyclic word before fixed points by its total group label.
+The coefficient factors give the genuine Hochschild spectrum
+of $\Z$, with the cyclic set of group labels as a smash
+factor. This is the cyclic nerve description
+\cite[Lemma 6.4 and Theorem 6.10]{LR} and the fixed point
+construction of \cite[Section 3]{LR2}. On subdivision,
+a fixed word is a repetition of its shorter word.
+The loop comparison respects this description: on every
+finite subgroup its fixed-space comparison is the ordinary
+cyclic comparison on the shorter loops. We use the
+fundamental norm sequence for categorical fixed points.
+Its restriction arrow passes through geometric fixed
+points, so the long label above a short label $h$ is $2h$.
+In contrast, Frobenius forgets fixed points and keeps the
+long label. Compare \cite[II.4.6 and IV.3.1--2]{NS}.
+For $z\in\pi_5T_A$ let $z_i$
+be its stages and $b_g$ the augmentation of $z_2(g)$. Applying (2)
+to the augmentation of $z_3(g)$ gives $b_g=\sum_{2h=g}b_h$.
+Iterating four times leaves only $b_0$ for $A=C_{16}$.
+
+\subsubsection*{The first invariant.}
+As a spectrum with circle action, $\tau_{\le5}X$ is the fiber of
+\[
+            \HH\xrightarrow{c\Sq^2\rho}\Sigma^4H\F ,             \tag{3}
+\]
+where $c$ is the mod two Euler class and $\rho$ is reduction.
+Both individual layers have trivial action since their automorphisms
+are discrete. By the K\"unneth formula for maps from
+$B S^1_+\wedge\HH$ to $\Sigma^4 H\F$ the invariant has only a
+constant part, a multiple of $c\Sq^2\rho$, and a multiple of $c^2\rho$.
+The underlying $\HH$-algebra unit splits the rank nonequivariantly.
+The equivariant sphere unit excludes $c^2\rho$. A zero invariant
+would give order eight for $\pi_5 X_{hC_4}$ from $H_5(BC_4;\Z_2)$
+and $H_2(BC_4;\F)$. Its order is four by (2), $\pi_6 E=0$ and
+the norm sequence. This proves (3).
+
+The sphere unit detects $\eta$ in $E$. Otherwise it would vanish
+also in $X^{hC_2}$, so that the equivariant unit extended over the
+stable cone of $\eta$. Its rank class on the cone is unique and has
+nonzero $\Sq^2$ by Hopf invariant one. Multiplying by $c|_{BC_2}$
+contradicts (3).
+
+\subsubsection*{Odd labels.}
+There is no root. The space of homotopy orbits of the loop component
+under half rotation has group
+$\langle t,r\mid mt=0,\ 2r=gt,\ [t,r]=0\rangle=C_{2m}$
+for odd $g$ and $m=2,4,16$. Indeed the fiber and base are aspherical
+and two half rotations trace the loop. As $g$ is odd it
+is invertible modulo $m$, so $r$ generates and has order $2m$.
+The quotient in $m$ sends the half-rotation generator to
+the corresponding generator. Coefficients are pulled back
+from the rotation quotient. At $m=2$ the character has weight two on
+$C_4$, killing $c$ modulo two. Pull this splitting back to $C_{32}$.
+Thus passage to $C_2$ on labels gives zero in degree five, as both
+$H_5(-;\Z_2)$ and $H_2(-;\F)$ vanish under this quotient map on
+homology. Here and below a splitting chosen over the
+smaller base is pulled back before computing the map, so
+the two zero diagonal maps leave no undetermined off-diagonal
+term. Higher layers cannot enter this degree.
+
+\section{Even labels and possible filtration changes}
+Fix $2h=g$ in $C_{16}$. Both roots coincide at $h'$ in $C_8$.
+After quotienting, $z_2(g)$ therefore lifts along
+\[
+ E\wedge(BC_8)_+\longrightarrow E_{C_8}(0)
+                \xrightarrow{\cdot[h']} E_{C_8}(2h').
+\]
+Here brackets denote the degree-zero repeated loop, with restriction
+the shorter loop. In the norm sequence the map on left terms is an
+equivalence by constant loops and translation by a fixed double loop
+(an underlying equivalence of rotation spaces). On right terms it is
+inclusion of the chosen root. Hence the cofiber is the other root,
+on which the original class projects to zero. Augmentation of the lift
+is $b_g$, so only the untranslated $g=0$ needs a constant lift to $P$.
+
+Let $u$ denote the reduced part. We show that its image on $BC_2$
+comes from stable homotopy via the unit. For $n\mid m$ the quotient
+on the homology of cyclic groups in degrees $2j+1,2j>0$ with trivial coefficients
+$B$ is respectively $(m/n)^j$ on $B/mB\to B/nB$ and $(m/n)^j$ on
+$B[m]\to B[n]$, by comparison of the periodic resolutions.
+
+In the reduced skeletal sequence for $E$ the only possible space
+degrees in total five are $5,4,2$. In degree five the rank basis is
+$1,V(1)$ by the norm sequence. The second lifts through
+$\HH\to X\to E$ using transfer, and its homology maps to zero
+on $BC_2$. The unit row has $d_2$ dual to $\Sq^2$ after reduction
+by the sphere invariant and detection of $\eta$. On
+$\Lambda(a)\otimes\F[b]=H^*(BC_8;\F)$ with $|a|=1, |b|=2$,
+$\Sq^2(ab)=ab^2$. Only even multiples survive. All are realized:
+take the circle bundle of $L^8$ on $S^2\times S^2$, where $c_1L$
+is the sum of the two generators. Its tangent bundle is stably trivial.
+The cover by the circle bundle of $L$ classifies a map to $BC_8$.
+Pairing the mod eight cover class with the square of the integral
+character class gives $\int c_1(L)^2=2$ by fiber integration.
+Indeed the character line on the total space is the pullback
+of $L$ up to conjugation, and the cover restricts on the
+circle fibre to the degree-eight cover. The same argument
+with fourth powers and reduction modulo four will be used
+in Section~\ref{moore}.
+This pairing is primitive on the standard lens space. Pontryagin--Thom
+therefore gives twice a generator up to sign, controlling all later
+differentials on the unit row.
+
+Subtract these lifts to obtain $u'$ of rank zero. Its restriction to
+$X$ vanishes: the $\Sigma^3H\F$ component in the underlying splitting
+of (3) is zero already for $u$, since both original roots pass through
+$H_2(BC_{16};\F)\to H_2(BC_8;\F)$, which is zero. Translation acts
+by identity on the based evaluation model up to homotopy. The framed
+classes restrict through rank and $RV=0$. The rank component vanishes
+for $u'$ by construction.
+
+\subsection{The remaining two filtrations}
+Put $Y=X_{hC_2}$ and use a superscript $+$ for the positive cover.
+The class $u'$ lifts with $Y^+$ coefficients by the triangle
+$Y^+\to E^+\to X^+$, since $X^+\to X$ splits nonequivariantly.
+The triangle follows by surjectivity on rank. The norm sequence and
+projection to ordinary homology give
+\[
+  \pi_1Y=\F,\qquad \pi_2Y=\pi_4Y=0,\qquad M=\pi_3Y=\Z/4.
+\]
+Indeed the projection is an isomorphism below three and onto in
+degree three, and $M$ is the kernel of $\Z/8\to\Z/2$.
+There is a map $Y^+\to\Sigma^3H\F$ inducing reduction on $M$,
+by composing that projection with the ordinary degree-three mod two
+class on $BC_2$.
+
+Only space degrees four and two remain. Passage from $C_8$ to $C_4$
+kills $H_4(-;\F)$, forcing filtration two. Under the displayed
+projection it also kills $H_2(-;\F)$. Filtration two is a quotient
+of $H_2(BC_4;M)=M$ with no outgoing differential, since the
+sequence is reduced. Even if $d_3$ from $(5,1)$ contributes, every
+representative reduces to zero by naturality into the one-row
+sequence. Thus it lies in $2M$. Passage from $C_4$ to $C_2$ doubles
+the representative and kills it. No lower filtration survives.
+This handles the extension without needing a splitting of the
+skeletal filtration. More explicitly, in the cyclic resolution
+$H_2(BC_m;M)=M[m]$. The representative in $M[4]$ maps
+under reduction to $H_2(BC_4;\F)$ by the coefficient map.
+Every incoming boundary is killed under this map, as the
+target spectral sequence has one row. The quotient of
+groups $C_4\to C_2$ acts on this representative by
+$M[4]\xrightarrow{2}M[2]$, hence kills $2M$.
+
+\subsubsection*{Lifting to stage three.}
+Let $q:C_{16}\to C_2$. The preceding argument gives a lift of
+$q_*z_2$ under $R$ to $\ell\in\pi_5P_{C_2}$ with equal evaluations.
+Indeed the constant component lifts by (2). Each reduced sphere class
+lifts by the sphere unit on constant loops at stage three. Both
+evaluations of this last class factor through $K_5(\Z)^\wedge_2$
+by naturality of assembly and trace, hence vanish since the reduced
+stable group is finite and the target torsion-free. The compatibility
+here follows from the cyclic nerve model of the trace on the family
+of rank-one free modules, sending each object to its identity loop
+with all repetitions. Multiplication by the corresponding fourfold
+loop before restriction preserves these zeros. Thus
+$q_*z_3-\ell$ is a norm from $(X_{C_2})_{hC_4}$.
+
+
+\section{Norm ambiguity and conclusion}
+On the nonidentity label the sum of the two evaluations
+vanishes circle-equivariantly on $X_{C_2}$. The sum is
+the regular transfer by additivity \cite[Theorem 10.8]{BM},
+using the sign submodule of the regular lattice with trivial
+quotient.
+The two evaluation functors on a
+perfect complex of right $\Z[C_2]$-modules are obtained
+by derived tensor product with the submodule and the
+quotient of the regular left module. Their values are
+perfect over $\Z$ by checking a free generator. The
+additivity equivalence is circle-equivariant. For the
+regular module the cyclic trace on a tuple of permutation
+matrices sums over indices $i_0,\ldots,i_s,i_0$; a summand
+requires their product to fix $i_0$. This vanishing takes
+place on the cyclic object, before passage to orbits. Thus the
+difference is twice a map on this label.
+On the identity component use the constant-loop equivalence
+$X\wedge(BC_2)_+$. The difference is $X$-linear, determined by a
+circle-equivariant map $f:(BC_2)_+\to X$ zero on the basepoint.
+It is null nonequivariantly: the sum comes from the regular
+representation over the sphere by scalar extension and thus on the
+sphere unit factors through $\mathbb S\to\HH\to X$ after forgetting
+rotation. The positive evaluation is collapse times the unit.
+The reduced rank group in degree zero vanishes.
+
+The equivariant rank nullhomotopy is unique up to homotopy by
+vanishing of negative ordinary cohomology. Hence through degree five
+$f$ lifts to a class in $H^3(BS^1\times BC_2;\F)$ vanishing on
+both axes, necessarily $\epsilon c d$ with $d$ the degree-one class
+of the second factor. The action on this upper layer uses only rank,
+since two positive layers have connectivity six. Consequently the
+difference on homotopy orbits sends a class of rank
+$h\in H_5(BC_4\times BC_2;\Z_2)$ through cap product with
+$\epsilon c d$ after reduction, then projection to $H_2(BC_4;\F)$.
+But (3) forces
+\[
+ 0=\langle\Sq^2(cd),\rho h\rangle=\langle c^2d,\rho h\rangle .
+\]
+Indeed the constant operation acts first on homology, then cap with
+$c$, and the conjugate of $\Sq^2$ is $\Sq^2$. The Cartan cross term
+vanishes since $c$ lifts integrally. This is exactly the pairing of
+the proposed output with the degree-two generator up to $\epsilon$.
+The output is zero. Norm naturality and (2) now prove (1), hence
+\[
+       \boxed{\eta^3[t]\ne0\ \text{in }\pi_4\widehat K(\Z[C_{16}])}.
+\]
+This implies integral nonvanishing. The separate low-degree assembly
+comparison is not assumed in this proof.
+
+\section{A Moore coefficient test}\label{moore}
+For a spectrum $V$ let $V/m$ denote the cofiber of multiplication by $m$.
+We claim that the composite
+\[
+ \pi_5(T_A/16)\xrightarrow{\Delta}\pi_5(T/16)
+          \longrightarrow\pi_5(T/2)\longrightarrow\pi_5(P/2)
+\]
+is zero. Only reductions of the specified inputs are at issue. In particular the integral norm argument above will be used only on integral lifts.
+
+\subsection{Selected loop components}
+Write $L_m(g)$ for the component of loops of label $g$
+in $BC_m$, using additive notation. For $N=2,4$ put
+$m=16/N$, let $q_m$ be reduction of labels, and set
+$d=\gcd(g,N)$, including $d=N$ at $g=0$.
+Use the following pullback of $C_N$-spaces with paths in
+the lower right corner:
+\[
+\begin{array}{ccc}
+ Z_N(g)&\longrightarrow&L_m(g/d)\\
+ \downarrow&&\downarrow\scriptstyle{\mathrm{rep}_d}\\
+ L_{16}(g)&\xrightarrow{q_m}&L_m(q_mg).
+\end{array}
+\]
+The top right space carries the residual rotation action
+through $C_N/C_d$. Its displayed label is independent of
+the integer representative of $g$. For $j\mid N$ the
+$C_j$-fixed source in the lower left has components indexed
+by $ja=g$ in $C_{16}$. If $j$ does not divide $d$ there
+are no such components. Otherwise every solution has
+\[
+       a=g/j\pmod {16/j},\qquad
+       q_ma=(d/j)(g/d)\pmod m .
+\]
+On the fixed space in the top right, repetition thus lands
+in the one required component of shorter loops in the
+bottom right. It is an equivalence onto that component:
+evaluation at zero commutes with repetition and identifies
+each component with the classifying space of the cyclic
+centralizer. Taking fixed points of the path pullback
+proves that its left arrow is an equivalence for every
+subgroup of $C_N$. We may invert it after smashing with
+the coefficient spectrum and taking genuine fixed points.
+We call the spectrum obtained from the upper right the
+selected term.
+
+Here is the compatibility needed for restriction. Let $N=4$
+and $g$ be even. At $C_2$-fixed points, read the shorter
+loop along the entire path in the pullback. For a root
+$2h=g$ the resulting diagram has lower row
+$L_{16}(h)\to L_4(q_4 h)$ and right arrow repetition by
+$d/2$. Its upper label is $g/d$ modulo four, since
+$\gcd(h,2)=d/2$ and $h/(d/2)=g/d$ modulo four.
+On the other hand the diagram for $N=2$ and $h$, reduced
+from $C_8$ to $C_4$ on the right, maps into this very
+diagram by applying reduction to the path. The projections
+of both path pullbacks to $L_{16}(h)$ are equivalences
+on all residual fixed spaces, by the same argument.
+Thus the inverses agree through this common comparison.
+Geometric fixed points of a suspension spectrum take fixed
+spaces, so passing to the restriction map and summing over
+the two short labels gives the comparison inside the
+selected term. No monomorphism of the selected term into
+the full fixed-point group is used.
+
+At an even label of the second stage the selected term is $E\wedge (BC_8)_+$. At the third stage a label divisible by four gives $P\wedge(BC_4)_+$. These identifications use trivial action on the repetitions, with the indicated loop translation. At a label divisible by two but not four the selected term is the residual half-rotation homotopy orbit spectrum with coefficient $E$ and odd short loop component over $BC_4$. Indeed take categorical $C_2$-fixed points first, as the repeated space is inflated from the quotient. The remaining action on the space is free, so the norm identifies categorical fixed points with homotopy orbits. Both assertions follow on orbit cells and then by the cellular filtration. The base of this last homology sequence is $BC_8$ by the half-rotation computation. Monodromy on coefficient groups is trivial since the residual action extends to the circle.
+
+\begin{lemma}
+For all three selected terms just listed, eight kills the fourth homotopy group. In degree five any class with Moore coefficients modulo sixteen reduces modulo two to the reduction of an integral class.
+\end{lemma}
+\begin{proof}
+Here integral means before Moore reduction, still at the prime two.
+The coefficient groups in degrees $1,3$ for $E$ are
+$\Z/2,\Z/8$ and for $P$ are
+$\Z/2\oplus\Z/4,(\Z/8)^2$ by \cite[Theorem 18]{H}.
+The residual case uses $E$. Positive even coefficient
+groups through four vanish, and the rank is free over
+$\Z_2$. Thus the only positions in total degree four
+are $(1,3)$ and $(3,1)$. The first has exponent dividing
+eight. For the second, let the base be $BC_m$. A framed
+three-dimensional lens space mapping to $BC_m$ represents
+a generator of $H_3(BC_m;\Z)$. Its product with each
+first-degree coefficient $a$ realizes the corresponding
+generator with coefficients: $H_3(BC_m;\pi_1)=\pi_1/m\pi_1$.
+In the residual case use the equivariant unit from the
+constant sphere and multiply by $\eta$, which generates
+$\pi_1 E$ as shown above. These representatives are killed
+by four already before passing to the associated graded.
+Subtracting such a representative leaves filtration one,
+so eight kills the whole group. Finally use the diagram
+of multiplication maps from $16$ to $2$, with left
+vertical multiplication by eight and right vertical the
+identity. The connecting class of any reduction in degree
+five is eight times its previous connecting class in
+degree four, hence zero. Exactness gives the asserted lift.
+\end{proof}
+
+\subsection{Restriction after lifting}
+Let $z$ be an input for the claim and $z_i$ its stages. The augmentation calculation for $b_g$ holds for these coefficients too, since $\pi_4P=\pi_4E=0$. Thus $b_g=0$ unless $g=0$. Odd long labels at the third stage are norms, and after projecting to $C_2$ their differences vanish on reduction to $\pi_5(P/2)$ by the regular representation argument of the preceding section. This group has exponent two.
+
+For $g\equiv 2\bmod 4$ take an integral lift of the selected third-stage term after reduction modulo two. Its restriction at $C_4$ goes to the odd component of the second stage. Passage to $C_2$ kills this integral fifth group. Indeed the half-rotation bases are $BC_8$ and $BC_4$, the coefficient splitting on the latter pulls back, and the multipliers on ordinary fifth and mod two second homology are four and two respectively. Thus the projected lift is an integral norm at $C_2$.
+
+For clarity, write $s_h$ for an integral lift of the
+reduction of the selected second-stage class at the even
+label $h$ and $p_g$ for the analogous third-stage lift at
+$4\mid g$. The compatibility just proved gives, in the
+selected target,
+\[
+ R p_g-(q_4)_*\!\!\sum_{2h=g}s_h=2w,
+ \qquad w\in\pi_5(E\wedge (BC_4)_+).
+\]
+Here $(q_4)_*$ on the sum uses $C_8\to C_4$ with the
+same shorter-loop coordinate at both roots. This equality
+uses only the kernel description in the Moore exact
+sequence. The choices of integral lifts need not form
+a compatible inverse system.
+
+Each $s_h$ has zero upper component upon restriction to $X$.
+In fact this component is detected after reduction modulo two, using the retraction of $(H\F)/2$ to its bottom summand. Before lifting it comes from the quotient $BC_{16}\to BC_8$ on second homology with $\F$ coefficients, which is zero. Thus the preceding integral filtration argument applies to each lift.
+
+We also control the error of twice a class over $BC_4$. Its constant term vanishes. Remove the $V(1)$ rank and the unit rank as before, using the fourth power of the line bundle for the framed circle bundle. The transfer rank dies on projection to $BC_2$ and the other lift is spherical. The remainder before doubling has filtration at most four. Its projection has filtration at most two, since the map on fourth homology with $\F$ coefficients is zero. This last filtration is killed by two, being a quotient of $H_2(BC_2;\Z/8)$. Thus the error contributes only spherical terms after projection.
+
+More precisely, the constant term of $2w$ is zero because
+$\pi_5 E$ has exponent two. The augmentation of each $s_h$
+is determined integrally by its reduction, for the same
+reason. Thus the sum of the lifted second-stage terms can have a
+nonzero augmentation only from $h=0$, which forces $g=0$.
+The remaining restriction at $C_2$ consequently has the lifts with equal evaluations constructed above, using the corresponding loop translations. A constant term is needed only at original label zero, where the translation is trivial. Subtraction leaves an integral norm. The integral norm computation proves the claim.
+
+\begin{prop}\label{height}
+The class $x$ is outside $16\pi_4\K(\Z[A])$.
+\end{prop}
+\begin{proof}
+If it were a multiple of sixteen, the reduction of $y[t]$ in the trace fiber modulo sixteen would be the boundary of some $z\in\pi_5(T_A/16)$. Taking the difference and reducing modulo two gives the nonzero reduction of $\eta y$ as boundary. But $\pi_4T=\Z/8$ by \cite[Lemma 5.1]{R1}, so the reduced difference is the reduction of an integral class. On such reductions $\pi_5(T/2)\to\pi_5(P/2)$ is injective by (2), contradicting the claim. This proves the assertion, and in particular $x\notin16K_4(\Z[A])$.
+\end{proof}
+
+\section{The integral comparison}
+Let $K=K(\Z)$, $L=\tau_{\le4}K=\tau_{\le3}K$, and set
+\[
+ D=\operatorname{cofib}\bigl(\Sigma^3 H\mathbb F_2
+   \xrightarrow{\,1\mapsto24\,}\Sigma^3 H(\Z/48)\to L\bigr).
+\]
+We use the standard low integral groups
+$\Z,\Z/2,\Z/2,\Z/48,0,\Z$ in degrees zero through five. For the last two groups see \cite{R4,EGS}.
+Write $X=\Sigma^\infty BG$ reduced for a discrete torsion-free $G$.
+
+\begin{prop}
+The projection $X\wedge K\to X\wedge D$ factors through free
+integral assembly with connective target. On homotopy this assertion also applies with the
+basepoint restored.
+\end{prop}
+\begin{proof}
+Write $T_p=TC(\Z)^\wedge_p$. First factor $K^\wedge_p\to D^\wedge_p$
+over $T_p$ for $p=2,3$. At three, \cite[Theorem 2.6]{B} identifies a common
+$j$ summand with identity map. Its connective groups through four
+are exactly those required (the degree-three group is the cokernel
+of $2^2-1$ on $\Z_3$). Project to it and then map to $D^\wedge_3$
+by its inclusion in $K^\wedge_3$. The other connective summands
+have zero truncation through degree four.
+
+At two let $U=\operatorname{fib}(K^\wedge_2\to T_2)$, with structure
+map $f$. Use \cite[Corollary 1.8, Theorem 3.13, Proposition 4.3]{R}
+\[
+ \Sigma^3ko\to U\to\Sigma^{-2}ku\xrightarrow{\delta}\Sigma^4ko,
+ \qquad \delta^*=0\quad\text{modulo two}.
+\]
+Write $k=\mathbb F_2$. The mod two cohomology of $ku$ is
+$\mathcal A/(\mathcal A Sq^1+\mathcal A Sq^3)$.
+In degrees $3,4,5$ it has basis respectively empty, $Sq^4$, empty
+(the degree-five operation $Sq^5$ reduces using $Sq^2Sq^3$).
+Thus $H^1(U;k)=0$, $H^2(U;k)=k\{Sq^4 e\}$ for the bottom class
+$e$, and restriction to $\Sigma^3ko$ in degree three is an isomorphism.
+Restriction is injective also for $\Z/16$, since $H^5(ku;\Z/16)=0$
+by induction on the exponent.
+
+Rank factors through the trace by the underlying Hochschild rank.
+Lift $f$ to the positive cover and then to the degree-two cover
+using $H^1(U;k)=0$. To exclude $Sq^4e$ in degree two take
+$t_0\in\pi_{-1}T_2$ whose boundary generates $\pi_{-2}U$.
+We have $\nu t_0=0$ since $\nu$ is even in $\pi_3 K^\wedge_2$ and
+$\pi_2T_2=\Z/2$ by \cite[Lemma 5.1]{R1}. Thus on
+$C=\operatorname{cofib}(\nu:S^1\to S^{-2})$ there is a map
+$C\to U$ through $\Sigma^{-1}T_2$ detecting the bottom generator.
+Its composite to $K^\wedge_2$ vanishes and remains null in the
+degree-two cover: $\Sigma C$ has cells in degrees $-1,3$ so admits
+no maps to the first Postnikov section. Yet $Sq^4e$ pulls back
+nontrivially by Hopf invariant one. This proves the lift to degree
+three. Its projection to $\Sigma^3H(\Z/16)$ restricts on $\Sigma^3ko$
+to $1\mapsto8$ by the local order computation of Section 2.
+By the restriction calculation it therefore factors through
+$\Sigma^3Hk$. The composite to $D^\wedge_2$ vanishes, as required
+by the cofiber universal property.
+
+We detail the assembly step to specify compatibility for infinite
+groups. In the cyclic nerve the identity component is equivalent by
+constant loops to $BG$ with trivial circle action. Repetition preserves
+it and its complement because $g^p=1$ implies $g=1$. The binary
+decomposition therefore splits in $p$-typical cyclotomic spectra.
+On the identity part the cyclotomic structure is the colimit of
+the coefficient object over $BG$: the constant-loop map is compatible
+with repetition and is an equivalence on underlying spectra.
+This can also be seen by taking the assembly diagram of one-object
+groupoids. The inclusion of the trivial group has automorphisms $g$,
+and its induced family of identity cyclic words gives the constant
+loops with simplices parameterized by the successive automorphisms.
+The cyclic nerve equivalence with free loops identifies evaluation
+with the identity on this family. This description is natural for
+forgetting to ordinary Hochschild chains.
+
+By \cite[Theorem 2.7]{C} $TC/p$ preserves colimits on connective
+cyclotomic spectra. Induction by coefficient triangles gives the same
+for $p^r$, then inverse limit gives $(BG_+\wedge T_p)^\wedge_p$
+for the identity block, with suspension spectra implicit. The same
+statement uses only the $p$-typical structure after completion.
+Naturality on the groupoid diagram identifies the composite with
+assembly as the coefficient trace smashed with $BG_+$ and completed.
+For integral rank, use the ordinary Dennis trace projected to the
+identity component of the integral cyclic bar chains.
+
+Put $W=\Sigma^\infty_+ BG$. Form the square
+\[
+\begin{array}{ccc}
+ W\wedge D &\to& \prod_{p=2,3}(W\wedge D^\wedge_p)^\wedge_p\\
+ \downarrow &&\downarrow\\
+ W\wedge H\Z &\to& \prod_{p=2,3}(W\wedge H\Z_p)^\wedge_p .
+\end{array}
+\]
+This is cartesian by the finite Postnikov filtration of the rank
+fiber, whose layers have bounded exponent supported at two and three.
+Smashing with $W$ preserves those exponent bounds on individual
+layers, so no finite type assumption is necessary.
+The local rank maps from $T_p$ agree with Hochschild rank:
+both agree on the connective cover by $\pi_0$, and the only negative
+layer is $\Sigma^{-1}H\Z_p$ with
+$[H\Z_p,\Sigma H\Z_p]=0$ in complete spectra (complete the source
+$H\Z$, then use the free degree-zero group). Choose these comparisons
+on coefficients. Their pullbacks to $K^\wedge_p$ are unambiguous up
+to homotopy since $[\Sigma K^\wedge_p,H\Z_p]=0$. The groupoid
+description above transports this compatibility over $BG$.
+More precisely use the underlying map from the identity
+block of topological Hochschild homology and its rank map
+to ordinary Hochschild chains to compare both routes from
+the target of assembly. On the source the comparison pulls
+back to the colimit of the coefficient comparison on the
+free-orbit diagram, followed by completion. Hence it agrees
+with the chosen coefficient homotopy on that diagram.
+No uniqueness claim for arbitrary homotopies after smashing
+with the infinite complex $BG_+$ is required.
+The pullback now gives the claimed factorization. Connective
+assembly suffices in nonnegative degrees, since the map from the
+connective cover to the target is then an isomorphism on groups.
+\end{proof}
+
+\begin{prop}
+Integral assembly is injective
+for $n\le4$. In degree five the kernel is contained in the image of
+$H_2(BG;\mathbb F_2)$ by the indicated coefficient inclusion.
+\end{prop}
+\begin{proof}
+The constant summand splits by augmentation. Since $X$ has bottom
+degree one, $X\wedge K\to X\wedge L$ is an isomorphism through
+degree five. Exactness puts the kernel in the image of
+$\widetilde H_{n-3}(BG;\mathbb F_2)$. This statement does not
+identify that image with its domain. In degree four write
+$A=G_{\rm ab}$ and represent a preimage by $v\in A$.
+Nonzero image forces $24v\ne0$ in $A/48A$, hence $8v\ne0$
+in $A/16A$. Extend a character nonzero on $8v$ to all of
+$A/16A$ by injectivity of $\mathbb Q/\Z$. Its image lies in
+$C_{16}$ and $v$ maps to an odd power. By naturality from the
+circle, assembly of the class maps to that odd multiple of
+$\eta^3[t]$, nonzero by Section 5. This contradiction proves the claim.
+For torsion-free groups, regularity and Bass--Heller--Swan on infinite
+cyclic subgroups identify free and virtually cyclic sources by
+transitivity. Negative source groups vanish.
+\end{proof}
+
+\subsection{Splitting the degree-six obstruction}
+Let $L'=\tau_{\le5}K$ and $B=\operatorname{fib}(L'\to D)$.
+\begin{prop}
+There is an equivalence
+$B\simeq\Sigma^5H\Z\vee\Sigma^3H\mathbb F_2$.
+Consequently the degree-six kernel is contained in the image of
+\[
+ H_1(G;\Z)\oplus H_3(G;\mathbb F_2)
+       \longrightarrow \pi_6(X\wedge L')=\pi_6(X\wedge K).
+\]
+\end{prop}
+\begin{proof}
+Pull back the triangle with fiber $\Sigma^5H\Z$ over
+$\Sigma^3H\mathbb F_2\to L$. Its connecting map desuspends to
+\[
+ H\mathbb F_2\xrightarrow{i}H(\Z/48)\xrightarrow{a}\Sigma^3 H\Z,
+ \qquad i(1)=24 .
+\]
+The first arrow factors through $H(\Z/4)$ by $1\mapsto2$ then
+$1\mapsto12$. For every map $b:H(\Z/4)\to\Sigma^3H\Z$,
+$b$ is determined by its restriction to $H\Z$, which if nonzero is
+$\beta Sq^2\rho$, with $\beta$ the integral Bockstein.
+More precisely, the unique nonzero possibility is
+$\beta Sq^2 r$ for $r:H(\Z/4)\to H\mathbb F_2$ reduction.
+Indeed the cofiber sequence for multiplication by four injects
+this mapping group into $[H\Z,\Sigma^3H\Z]$ because
+$[H\Z,\Sigma^2H\Z]=0$. The latter degree-three group is $\Z/2$
+generated by $\beta Sq^2\rho$. To recall the low calculation, the
+integral homology of $H\Z$ has $H_1=0,H_2=\Z/2$ by the Hurewicz
+theorem applied to the cofiber of the sphere unit, and $H_3$ is
+torsion by rationalization. Universal coefficients give the two
+groups. Reduction of the proposed generator is $Sq^3\rho\ne0$.
+Hence $bi'$ vanishes for $i'(1)=2$, proving the splitting.
+Now use Proposition 7.1, exactness and connectivity of $X$.
+\end{proof}
+This splitting makes no independence assertion about the two images
+after assembly. It also does not exclude differentials into either
+image in the source. In degrees at most five the use of a fiber
+sequence avoids any assumption that associated graded groups split.
+
+
+\section{Retractions}
+\begin{lemma}
+Let $f:B\to Z$ and $p:B\to D$ be homomorphisms
+of abelian groups. Suppose $p$ is onto and
+$p=v f$ for some $v:Z\to D$. Write $K=\ker p$.
+Assume
+\[
+        2K=0,\quad K\subseteq8B,\quad
+        K\xrightarrow{f}Z\longrightarrow Z/16Z
+                                   \text{ is injective}.         \tag{4}\label{conditions}
+\]
+Then $f$ admits a retraction.
+\end{lemma}
+\begin{proof}
+Choose a basis $(k_i)_{i\in I}$ of $K$ over
+$\mathbb F_2$ and $b_i\in B$ with $8b_i=k_i$. Then
+$16b_i=0$. Let $R=\Z/16$, $P=R^{(I)}$. We
+have a homomorphism $l:P\to B$ taking the
+$i$th basis vector to $b_i$.
+
+
+The $R$-module $P$ is injective, including for
+infinite $I$. Here is a direct proof. A map
+from an ideal $(2^t)$ to $P$ sends $2^t$ to
+a vector killed by $2^{4-t}$, hence to $2^t$
+times another vector of finite support, and so
+extends to $R$. To extend over a submodule
+$M\subseteq N$, take a maximal extension by
+the union of chains. If $x$ lies outside its
+domain $M'$, apply the ideal assertion to
+$\{a:ax\in M'\}$ and the values on $ax$.
+The value at $1$ of the ideal extension gives
+a consistent image of $x$, a contradiction.
+
+By (\ref{conditions}), sending $f(k_i)\bmod16Z$ to $8e_i$
+defines an $R$-linear map on the indicated
+submodule of $Z/16Z$. Extend to $Z/16Z$ with
+values in $P$, then compose with $l$. The
+resulting map $L:Z\to B$ satisfies $Lf|_K=1$.
+Now $1-Lf$ vanishes on $K$ and so descends
+to $u:D\to B$ with $u p=1-Lf$. Then
+\[
+                          (L+u v) f=1 .
+\]
+This supplies the required retraction.
+\end{proof}
+The lemma does not require $K$ to be pure in
+$B$. Indeed a nonzero $K$ in (\ref{conditions}) cannot be pure
+there. A general assertion that purity alone
+implies splitting would not justify this argument.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+On the reduced source take $B=\pi_n(X\wedge K)$ and $D'=\pi_n(X\wedge D)$. For $0\le n\le4$ the comparison $p:B\to D'$ is onto by the vanishing of reduced homology in degree $n-4$. It factors through the reduced assembly $f$ by Proposition 7.1, projecting the output back to the reduced summand. Its kernel is killed by two and can be nonzero only in degree four. There every element is a circle class with coefficient $24U$ for a generator $U$ of $K_3(\Z)$, hence is in $8B$. The character constructed above takes the assembly of each nonzero such element to an odd multiple of $x$. Proposition~\ref{height} therefore gives injectivity of the kernel into the quotient of the target by sixteen. Apply the lemma. Restrict the resulting left inverse to the augmentation kernel and restore the constant summand by augmentation. Negative degrees have zero source. The virtually cyclic comparison was proved in Section 7.
+\end{proof}
+\input{references}
+\end{document}
