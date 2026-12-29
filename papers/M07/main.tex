@@ -19,13 +19,14 @@
 \newcommand{\GL}{\mathrm{GL}}
 \setlength{\emergencystretch}{2em}
 \title[Quadratic assembly for groups acting on trees]{Periodic axes and integral quadratic assembly for groups acting on trees}
+\subjclass[2020]{Primary 20E08, Secondary 19G24, 20F18}
+\keywords{Farrell--Jones conjecture, quadratic $L$-theory, Bass--Serre tree, nilpotent groups}
 \date{}
 \begin{document}
 \begin{abstract}
 We give a periodic-axis criterion for
 tree actions with a bounded rank on finite
-segment stabilizers. A stopping construction
-at the first change of rank gives a cover
+segment stabilizers. A stopping rule for finite paths gives a cover
 of uniformly bounded multiplicity even
 when the action on the edge set is not
 proper. On a periodic axis, isolators
@@ -45,6 +46,7 @@ For locally virtually cyclic edges we also prove a relative theorem
 with arbitrary vertex stabilizers.
 \end{abstract}
 \maketitle
+\raggedbottom
 \section{Main statements}
 
 There are two difficulties with applying a transfer theorem to a tree.
@@ -54,8 +56,13 @@ by recording the ranks of stabilizers and the actual returns of finite
 paths. For the second we verify the hypotheses of the wreath product
 transfer before changing the family. Theorems of Gandini, Meinert
 and R\"uping \cite{GMR} and Wu \cite{Wu} cover graphs with abelian
-and virtually cyclic vertex groups, respectively. Our nilpotent result
-allows arbitrary injective edge maps. Section 11 gives a separate
+and virtually cyclic vertex groups, respectively. Roushon \cite[Theorem 1.4(A,B)]{Rou} treated
+polycyclic groups under an intersection condition and finitely
+generated nilpotent groups under subgroup separability of the
+fundamental group. We impose neither condition. We use a bounded
+rank on finite segments in place of the finiteness hypothesis on
+long segment stabilizers in \cite[Theorem A]{K}. This change
+requires a further test on periodic axes, verified in Section 9. Section 11 gives a separate
 relative argument when only the edge groups are locally virtually cyclic.
 
 Let $\jw(G)$ mean that for every finite
@@ -83,6 +90,34 @@ finitely generated subgroup is nilpotent.
 All graphs of groups use injective edge
 maps. There is no finite-image restriction on
 the group action on the coefficients.
+
+\paragraph{An example outside the separation hypotheses.}
+Let $H$ be the integral Heisenberg group with generators $x,y$
+and central commutator $z=[x,y]$ of infinite order. Use a single
+loop with edge group $\Z^2$ and form
+\[
+     \Gamma=\langle H,t\mid txt^{-1}=y,\quad
+                                   tz^2t^{-1}=z^3\rangle .
+\]
+The two incident images $A=\langle x,z^2\rangle$ and
+$B=\langle y,z^3\rangle$ are free abelian of rank two, as seen
+by projection to $H/\langle z\rangle$ and then restriction to
+the center. They intersect in $\langle z^6\rangle$.
+A normal subgroup of $\Gamma$ contained in $A$ lies also in
+$tAt^{-1}=B$, so cannot have finite index in $A$. Thus the
+intersection condition already fails on this loop.
+
+In a finite quotient, if $z$ has order $d$, conjugacy gives
+$\gcd(d,2)=\gcd(d,3)=1$. Hence $t$ normalizes the image of
+$\langle z\rangle$ and $[tzt^{-1},z]$ dies. This word is
+nontrivial by the HNN normal form, since $z^{\pm1}$ lies in
+neither incident image. Thus $\Gamma$ is not residually finite
+and in particular is not subgroup separable. Yet every element
+commensurates $\langle z\rangle$, as is seen on the generators.
+Each edge stabilizer contains a finite-index subgroup of
+$\langle z\rangle$, so every finite segment has infinite
+stabilizer. The edge has rank two, beyond the scope of Section 11.
+Theorem~\ref{nil} applies with all finite wreath products.
 
 We prove the following stronger assertion.
 A group has unique roots if $x^m=y^m$
@@ -129,6 +164,18 @@ star at a lift of a vertex by cosets
 of incident edge subgroups. In a tree
 $G_I$ denotes the pointwise stabilizer of
 a segment $I$.
+
+\paragraph{Methodology (draft for author confirmation).}
+Generative AI was used extensively in developing the cover,
+axis and cylinder arguments, drafting the paper, checking
+references and reviewing proofs. Project records identify
+OpenAI Codex (\texttt{gpt-6.3-astra}) for part of the earlier work
+and Codex (GPT-6) for this revision. Python tests of finite paths
+and arithmetic examples are retained with the working files.
+The proofs do not depend on these tests. The AI reviews shared
+context. No formal verification was performed. Human contributions,
+independent human verification and the full tool history await
+confirmation.
 
 \section{Assembly tools and the criterion}
 We use the subgroup and product theorems
@@ -203,7 +250,9 @@ of the edges of its axis in order we have
 \]
 Here $[-p,p]$ denotes the consecutive
 edges with these indices. The proof below
-proves the theorem with this weaker input.
+proves the theorem with this weaker input. Indeed (1) implies
+(2) with $p=0$. A bound on the translation length is used to
+choose the segment before the particular return is known.
 
 \section{A bracket shared by the starting points}
 First let $G$ and $T$ be countable. Use
@@ -320,7 +369,11 @@ Thus the portion up to the last start
 is allowed, since $A_{l+2}\subseteq K_n$.
 Thereafter the computed states and decisions
 are identical at common vertices, even
-if a further rank drop occurs. Consequently
+if a further rank drop occurs. More explicitly, at a common
+terminal vertex the suffix from the first endpoint of $A_l$ is
+already eligible for the rank inequality. The shortest eligible
+suffix therefore starts no earlier, independently of the choice
+of $s$. This applies to the candidate for a rejected step as well. Consequently
 all $s$ stop together, or all follow
 infinite accepted paths sharing a tail
 of actual states. A common stop gives width.
@@ -362,7 +415,9 @@ the edges $[-p,p]$ by the same iteration
 in both directions. For every return $w$
 of shift $j$, $g^{-j/q}w$ fixes these edges,
 since the intermediate shifts have magnitude
-at most $b$. Use $K_W=\langle G_{[-p,p]},g\rangle$
+at most $b$. Here a negative shift is the inverse of a positive
+one, and for shift zero the entire window is fixed. No simultaneous
+choice of compatible returns is needed. Use $K_W=\langle G_{[-p,p]},g\rangle$
 from (2).
 
 Label the occurrence $hW$ by the window
@@ -403,7 +458,13 @@ the test intervals are on the common
 tail. The tested indices differ there
 by at most $R$. One mark near the
 identity path index supplies the same
-label to all. This proves width.
+label to all. To check the endpoints, let $t_s$ be the distance
+from $v(s,\xi)$ to the last start, so $0\le t_s\le R$.
+In coordinates beginning at that start the tests have centres
+$k-t_s$. Each interval of radius $Q$ is contained in the common
+tail. For a mark within $2R$ of $k-t_1$, its distance from
+every $k-t_s$ is at most $3R$, and all data needed to decide
+that mark agree in those intervals. This proves width.
 
 \section{Transfer and variants}
 The multiplicity on $G\times D$ is at most
@@ -427,9 +488,9 @@ corresponding original sets since otherwise
 its distance $t$ would satisfy $t<t/3$.
 The enlargements restrict to the original
 sets since these are relatively open. This preserves
-the nerve and stabilizers. Include $G$
-times the open edge interiors, adding
-one to the multiplicity. Width at $S$
+the nerve and stabilizers. For each edge $e$ include one set
+$G\times e^\circ$. Its stabilizer is $G_e$, a subgroup of
+a vertex stabilizer. This adds one to the multiplicity. Width at $S$
 and compactness retain finitely many
 orbits if needed. Indeed take a finite
 subcover by the open sets of $\xi$ such
@@ -459,6 +520,8 @@ as in the proof of \cite[Theorem 1.8]{K}. For the transfer test with a symmetric
  (h,x)\longmapsto (h a^{-1}b,b^{-1}a x),\qquad a,b\in S.
 \]
 In diagonal coordinates the second component $hx$ is unchanged. All first coordinates after at most $|S|$ moves lie in $h S^{2|S|+2}$. The multiplicity bound has not changed.
+In particular the integer for transfer reducibility can be
+taken to be $n+4(r+1)^2$, independently of the test set.
 Use \cite[Theorem 5.1(i)]{BR} on this input. The wreath family contains $\VC$
 and consists of groups with finite-index
 subgroups isomorphic to subgroups of finite
@@ -619,11 +682,9 @@ rational abelianizations as translations
 and stable letters to these linear
 automorphisms. For the original circle
 the subgroup generated by the linear
-parts is cyclic. In general use \cite{R} and
-the embedding of a finite wreath of
-a rational linear group into a rational
-linear group via block permutations to
-obtain $\jw$ for the target.
+parts is cyclic. In general embed the target in
+$\GL_{1+\dim P}(\Q)$ by affine matrices and use
+\cite[Theorem 8.13]{R}, including its finite wreath conclusion.
 
 By Section 2 we may replace this target by
 the image of the homomorphism. In the
@@ -637,7 +698,10 @@ at most one. This applies to all
 conjugates. The new vertex and edge
 stabilizers are still finitely generated
 nilpotent, and the new edge inclusions
-still have finite index by intersection.
+still have finite index by intersection. Indeed, for any
+subgroup $M$ and adjacent stabilizers $E\le V$ the coset map
+$(M\cap V)/(M\cap E)\to V/E$ is injective. Thus all new
+vertex groups have the same, strictly smaller, Hirsch length.
 The quotient graph may be infinite,
 which is why the induction is for
 arbitrary graphs. Induction gives $\jw$
@@ -738,8 +802,11 @@ edge, a contradiction.
 Use the finite circle of the $L_i$ and
 $B_i$ modulo $m$, with the last edge
 included at $v_0$ by $a\mapsto g^{-1}ag$.
-Send the stable letter to $g$ with the
-corresponding presentation. This gives
+With $a\in B_{m-1}$ write the closing relation
+$t(g^{-1}ag)t^{-1}=a$, placing the two entries in the copies of
+$L_0$ and $L_{m-1}$, respectively. Send $t$ to $g$.
+At the lift of the initial vertex the incoming edge is
+$g^{-1}e_{m-1}=e_{-1}$. This gives
 an injection into $G$. At each vertex
 the two sets of adjacent cosets separately
 embed by (5), and their images are disjoint
@@ -783,7 +850,9 @@ tree. The connected graph $X=C\backslash T$
 has free fundamental group which is a
 quotient of $C$ by killing vertex groups
 in the Bass--Serre presentation of $C$.
-Its rank is finite by hypothesis.
+Its rank is finite by hypothesis. In fact the argument
+only needs $b_1(C\backslash T)<\infty$ for this particular
+action, with no bound on the other free quotients of $C$.
 The induced action of $B/C$ on $X$ has
 vertex stabilizers
 $B_v/(B_v\cap C)$, using a lift $v$.
@@ -814,6 +883,15 @@ a quotient onto such a free group would
 split by lifting a free generating set,
 which is impossible. This proves Theorem
 \ref{quot}.
+
+For the distinction, let $B=G=\langle a\rangle*\langle b\rangle$
+with two infinite cyclic factors, and let $C$ be the kernel
+of the retraction killing $a$. The quotient graph $C\backslash T$
+has one vertex of the $b$-type, with one edge to a distinct
+$a$-type vertex for each $b^j$, $j\in\Z$. It is a tree. The
+vertex groups of the $a$-type are $b^j\langle a\rangle b^{-j}$,
+the central vertex group and edge groups are trivial, and
+$C$ is free of infinite rank.
 
 \paragraph{What is still required in other cases.}
 The rank argument for the cover only
@@ -869,7 +947,10 @@ Use the second family comparison. In this step it would be unjustified to assume
 
 \subsection{An individual cylinder}
 
-Assume now that the original edge groups are virtually cyclic. Put two infinite-stabilizer edges together when the intersection of their stabilizers is infinite, equivalently when those stabilizers are commensurable. Each finite-stabilizer edge forms a separate singleton. Each class is a subtree: the common subgroup fixes the connecting path and is of finite index in the stabilizers of every intervening edge.
+Assume now that the original edge groups are virtually cyclic.
+We use the commensurability relation of the tree of cylinders
+\cite[Sections 3.1 and 4]{GL}. We retain all old vertices in the
+incidence tree, including leaves, and treat finite edges separately. Put two infinite-stabilizer edges together when the intersection of their stabilizers is infinite, equivalently when those stabilizers are commensurable. Each finite-stabilizer edge forms a separate singleton. Each class is a subtree: the common subgroup fixes the connecting path and is of finite index in the stabilizers of every intervening edge.
 
 For an infinite-stabilizer class $Y$, choose an infinite order element $z$ in one of its edge stabilizers. The setwise stabilizer $C$ of $Y$ is exactly $\Comm_G\ang z$. Indeed the edge subgroup contains $\ang z$ with finite index and an element moving the chosen edge into $Y$ preserves the whole class. For $u\in C$ use
 \[
@@ -880,6 +961,16 @@ Comparing on common multiples of the exponents proves independence of the choice
 Let $D\le C^0$ be finitely generated. Choose a common multiple $m>0$ so every generator normalizes $Z=\ang{z^m}$, possibly by inversion. Put $H=\ang{D,Z}$. Then $Z\triangleleft H$, and the fixed subtree $T^Z$ contains the original edge and is $H$-invariant. Each of its edge stabilizers in $H$ contains $Z$ with finite index. The quotient argument of Section 11.2 gives assembly of $H$ over $\FamT|_H$, and restriction gives it for $D$. This uses only a common power on each finitely generated test. There need not be a common power throughout the cylinder.
 
 Take directed unions to obtain the same conclusion for $C^0$ and hence for all its subgroups. Apply the second comparison of Section 11.1 to the family of subgroups of $C^0$. Thus $C$ assembles over $\FamT|_C$, including the case of nontrivial positive rational modulus. This is where the relative formulation avoids a separate hypothesis on normal quotients.
+The common power depends on the finite list. For example, in
+$\langle z,t\mid tz^2t^{-1}=z^3\rangle$, the elements
+$t^j z t^{-j}$, $j\ge 1$, have modulus one and commute with
+$z^{3^j}$. No single $\langle z^m\rangle$ with $m>0$ is
+normalized by all of them. Write $m=3^k u$ with $3\nmid u$
+and take $j=k+1$. In
+$(t^j z t^{-j})z^m(t^j z^{-1}t^{-j})$, reducing the middle
+$k$ pairs leaves $t^{-1} z^{2^k u} t$. The adjacent occurrences
+of $tzt^{-1}$ and $tz^{-1}t^{-1}$ also admit no reduction,
+so the word is outside $\langle z\rangle$ by normal form.
 
 \subsection{Passage to the entire tree}
 
@@ -899,7 +990,10 @@ For instance one may use the additive group $\Q$ as an edge with two injective i
 More generally let $p:E\to G$ be any homomorphism with the tree action just treated on $G$. Assume the inverse image of each vertex stabilizer and of each virtually cyclic subgroup of $G$ has $\Lo$. Then $E$ has $\Lo$. Pull back the assembled family and use the second comparison. One may omit virtually cyclic subgroups fixing a vertex from the second test. For a normal solvable kernel the nonelliptic virtually cyclic preimages are automatically virtually solvable. This allows edges with a fixed normal solvable subgroup whose quotient edges are locally virtually cyclic, provided the vertex groups upstairs have $\Lo$.
 
 \paragraph{Scope.}
-Theorem~\ref{main} is an ordinary full isomorphism result with arbitrary coefficients. It does not imply closure of the finite-wreath version under all these tree constructions. In particular the reduction using $\lambda$ has a torsion-free quotient. Permuting several copies can create a dihedral direction, which the type I argument does not handle.
+Theorem~\ref{main} is an ordinary full isomorphism result with arbitrary coefficients. It does not imply closure of the finite-wreath version under all these tree constructions. In particular the reduction using $\lambda$ has a torsion-free quotient. Permuting several copies can create a dihedral direction, which the type I argument does not handle. Indeed in
+$\Z^2\rtimes C_2$, the interchange of the factors inverts the
+translation $(1,-1)$ and together they generate an infinite
+dihedral subgroup.
 
 \input{references}
 \end{document}
