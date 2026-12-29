@@ -1,0 +1,1025 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\Hc}{\mathcal H}
+\newcommand{\Icy}{\mathrm{VCyc}_{\mathrm I}}
+\newcommand{\ch}{^{\vee}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\E}{\mathcal E}
+\newcommand{\I}{\mathcal I}
+\newcommand{\J}{\mathcal J}
+\newcommand{\U}{\mathcal U}
+\newcommand{\R}{\mathcal R}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Lsp}{\mathbf L^{\langle-\infty\rangle}}
+\newcommand{\HH}{\mathbf H}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\cof}{\operatorname{cofib}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Fin}{\mathrm{Fin}}
+\newcommand{\VC}{\mathrm{VCyc}}
+\newcommand{\Arf}{\operatorname{Arf}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+
+\title[Finite covers and quadratic assembly]{Finite covers and relations in integral quadratic assembly}
+\date{}
+\begin{document}
+\begin{abstract}
+We study finite-set transfers on the source, target and cofiber of quadratic assembly.
+For a product of the infinite dihedral group with a torsion-free group we characterize families of finite sets detecting all source classes at two.
+A coefficient built from two infinite tails has no equivariant additive section in our example, yet its assembly cofiber is determined by the kernel of a dihedral quotient. We give a criterion for retaining a prescribed character under localization. We also show that local nilpotence after transport suffices for quotient invariance and give an order-two obstruction to testing this before transport.
+\end{abstract}
+\maketitle
+Let $G$ be any discrete group and $\A$ a small additive category with
+a right action and compatible involution as in [CP, Def.~4.22].
+Use the full virtually cyclic family and integral ultimate lower
+quadratic theory. Write
+\[
+ X_G(\A)=\HH^G(E_{\VC}G;\Lsp_\A),\quad
+ Y_G(\A)=\Lsp(\A\rtimes G),\]\[ T_G(\A)=\cof(\mu:X_G\to Y_G).
+\]
+Subscripts $n$ on spectra denote homotopy in any integer degree. All
+spectrum constructions are derived.
+
+\textbf{Results.} For a homomorphism $p:G\to D_\infty$ let $P$ be
+the integral operation in (1), and write $e=P/15$ at the prime two.
+\begin{itemize}
+\item Sections 1--3 develop the character and transfer arguments.
+Section 4 gives a criterion for arbitrary relations within component
+stabilizers. Section 5 passes a point character through a Karoubi
+quotient. It specifies which boundary must be controlled for an
+extension to agree with a prescribed character on the ideal.
+\item Sections 6--7 give a nonsplit coefficient with bidirectional
+crossings. For $p$ onto, the entire defect spectrum for this coefficient
+is the defect of the kernel with its actual restricted coefficient.
+On the defect, the two transfers followed by return act by 3 and 5.
+Both $e\ker\mu_n$ and $e\cok\mu_n$ vanish without any conjecture for
+the kernel, and local extendibility implies global extendibility. The surviving source summand can be nonzero.
+\item Sections 8--10 give a second criterion by solving an isometry
+equation without halving. A path category shows that before transport
+even nilpotence on every finite block can lose a genuine order-two
+class after transport. The component stabilizers still determine assembly.
+\end{itemize}
+
+Sections 11 and 12 prove the detection criterion and describe a missed character on the whole overlap diagram. A missed class can have nonzero assembly image.
+\section{Character extension with a specified comparison}
+Put $I=\Q/\Z$. It is injective: to extend over one generator choose
+a root of the value of its least positive multiple in the subgroup,
+or any value if there is none. This solves all relations on that
+generator since the set of coefficients is an ideal of $\Z$.
+Maximal extension finishes the proof. A nonzero cyclic subgroup
+admits a character detecting its generator. Thus $(-)^\vee=\Hom(-,I)$
+is exact and detects zero. Finite-order characters alone fail on $\Q$.
+There are exact sequences
+\[
+ 0\longrightarrow\cok\mu_n\longrightarrow T_n
+ \xrightarrow{\delta}\ker\mu_{n-1}\longrightarrow0,\]\[
+ 0\to(\cok\mu_n)^\vee\to Y_n^\vee\to X_n^\vee
+ \to(\ker\mu_n)^\vee\to0 .
+\]
+The obstruction for $\chi$ is $\chi\delta$ on $T_{n+1}$, evaluated
+on a representative $(x,\gamma:\mu x\simeq0)$ by $\chi(x)$ with
+the fiber projection convention. A change of path adds the image
+of a point loop, irrelevant to this value. Only after vanishing
+does the formula on $\im\mu_n$ define a character which can be
+extended. Uniqueness for the zero character alone tests surjectivity.
+Individual existence does not give an additive section: doubling on
+$I$ is onto and has no section on its elements of order two.
+
+For clarity, a Brown--Comenetz object $J$ can be built from a wedge
+of shifted spheres, one for every character on the zeroth homotopy
+of each shifted sphere. Use the corresponding character on the wedge.
+At each stage kill, by one cofiber, all shifted sphere maps pulling
+the character back to zero. Exactness shows it descends to the image
+in the new $\pi_0$, then extend it there. In the sequential colimit
+compactness of spheres gives $[W,J]=(\pi_0W)^\vee$ on every shifted
+sphere. The tests for all shifts together form a localizing class
+by the long exact sequences and the wedge property, giving the formula
+for every spectrum.
+
+The source is the homotopy colimit of the orbit spectra on the full
+family: the simplicial replacement of the orbit sets has fixed sets
+the nerves of undercategories, empty outside and with an initial
+object inside. Mapping into $\Sigma^nJ$ thus gives a homotopy limit.
+A string of $k$ arrows specifies a $k$-simplex over its first object.
+Face zero pulls back by the first arrow, inner faces compose, and
+the last face drops the final arrow. Extension asks for a point
+character and a path in this entire space. In other words the two points must have the same image in
+$\pi_0$ of the \emph{homotopy limit}. Evaluation in the product of
+the $\pi_0$ of the separate terms need not detect that condition. No choice of all the higher paths is
+deduced from a tuple of local group equalities.
+
+\section{Transport and two coherence checks}
+For a $G$-set $V$ use finite lists of $(v,A)$ with arrows given by
+finite sums of $A\to R_g A'$ for $gv=v'$. Here $R_gR_h=R_{hg}$.
+Following this component by label $h$ applies $R_g$ to the second
+arrow and uses $hg$. Duality reverses the label and applies
+$R_{g^{-1}}$ to the dual, retaining the bidual maps. By [CP, (9.2),
+(9.3), Ex.~11.2] this computes homology on discrete sets. Indeed the
+canonical cocone over orbit maps into $V$ gives the equivalence on
+orbits by the terminal object and on disjoint unions by wedges.
+
+For finite labels $S$, put $X(S)=\HH^G(E_{\VC}G\times S)$ and
+$Y(S)=\HH^G(S)$, suppressing coefficients. Push along a map of
+labels by relabeling. Pull by copying an entry over the fiber and a
+$g$-arrow starting at $s$ to one ending at $gs$. This commutes with
+all orbit maps in the other variable and with the collapse itself.
+The bijections giving composition and cartesian base change are
+isometric permutations natural in that variable. To identify the maps
+in the homotopy category of diagrams use the category of isomorphisms
+with commuting squares as morphisms and dual the inverse of the dual.
+A unitary transformation gives a functor to this category by
+using its components as objects. Unitarity is exactly the condition
+intertwining the inverse dual. The diagonal is an equivalence with involution. Both evaluations
+invert it after localization. In particular these relations hold on
+the assembly \emph{arrow}, hence on $T$, including the connecting map.
+For $S=G/H$ take the fiber over $H$ to identify the theory with
+that of $H$ with restricted coefficients. This is a full subcategory
+reaching every object up to transport. The restricted family space
+has precisely the required fixed sets.
+
+\textbf{Quotient coordinates.} For $p:G\to Q$ use the induced coefficient
+of [CP, Thm.~11.3, Lems.~11.4, 11.6]. On a $Q$-set $W$ with extra
+label $u$, the transport comparison takes $(x,w,u)$ to $(xw,xu)$.
+Under $(q,g)$ the new triple is
+$(p(g)xq^{-1},qw,qu)$, sent to $(p(g)xw,p(g)xu)$.
+Thus the bijection on copying fibers is $u\mapsto xu$ at the
+source and $u'\mapsto p(g)xq^{-1}u'$ at the target. This proves
+transfer compatibility on the orbit diagram. It cannot be inferred
+just from an isomorphism of homology groups.
+
+\textbf{Free coordinates.} For $B\times K$ use a free left $K$-orbit
+and a $B$-set. The functor $(v,k,A)\mapsto(v,R_kA)$ sends a
+$(b,\ell)$-arrow $f$ to the $b$-arrow $R_k f$, with target
+$R_bR_{\ell k}A'$. The formula commutes with involution. It is an
+equivalence by the fiber at $1$. Right translation by $t$ gives
+$R_{kt}=R_tR_k$, exactly, also on a string of translations.
+
+Suppose $K$ torsion-free. For $V$ virtually cyclic with nontrivial
+image in $K$ this image is infinite cyclic and the kernel is finite.
+Indeed take the core of a finite-index infinite cyclic subgroup and
+average the integer left exponents in coset multiplication. With
+conjugation sign $\epsilon$ they satisfy
+$b(gh,j)=b(g,hj)+\epsilon(g)b(h,j)$, hence their average is a
+crossed translation coordinate. The resulting isometry action on
+the line has bounded denominators, finite kernel and cyclic or
+dihedral image. A torsion-free virtually cyclic group must therefore
+be trivial or cyclic. The kernel assertion follows by finite index.
+
+Inserting $EK$ as an extra factor in the source is an equivalence
+on homology: over a $V$-cell it is contractible with trivial action
+or the finite-family comparison of [BFL, Thm.~7.14]. The resulting
+space and $E_{\VC}B\times EK$ have the same fixed-set description.
+Using the free coordinates above on bar simplices now gives
+\[
+ X_{B\times K}(\A)\simeq X_B(\A|_B)_{hK}.
+\]
+For coefficients inflated from $B$ this is $X_B\wedge BK_+$.
+If $K$ is integrally acyclic its connected classifying space has
+contractible reduced suspension by Hurewicz and Whitehead. Thus the
+vertex inclusion $j$ is an equivalence. Forgetting $K$-labels on
+the point preserves composition and involution, with section $i$,
+and $\mu_Gj=i\mu_B$ by collapse. Hence
+$T_G\simeq T_B\vee\fib(Y_G\to Y_B)$ in this case. This particular
+forgetful argument fails on general coefficient actions.
+
+\section{Mark calculations}
+For a finite $G$-set $S$ let $r_S,u_S$ denote pull and push for
+$S\to *$, and $\tau_S=u_Sr_S$, also acting on other label sets
+by cartesian product. Base change gives multiplication by products
+of sets. Additivity follows by direct sums, since the sum functor
+on a pair of categories induces the fold on the finite wedge.
+The resulting operations commute with pull and push.
+For $D=D_\infty=\langle a,b\mid a^2=b^2=1\rangle$, write $r=ab$.
+Pull back $S_m=\Z/m$ with $aj=-j$, $bj=-j-1$ along $p:G\to D$. Set
+\[
+ P=(1-\tau_{S_3})(3-\tau_{S_3})(1-\tau_{S_5})(5-\tau_{S_5}),
+ \qquad e=P/15\quad\text{over }\Z_{(2)}.                      \tag{1}
+\]
+All subgroup fixed counts are $0,1,m$. First work in the order $30$ quotient of $D$ acting on the two
+sets. Marks there are injective by triangularity with nonzero
+diagonal $[N(H):H]$. The resulting identity pulls back along every
+$p$, even when its image is smaller. Thus $P^2=15P$ integrally.
+
+Over $S_m$ the stabilizer fixes a letter and all its subgroups do
+too, so the restriction of $P$ is the zero virtual set. Expansion
+gives $15-P$ in the ideal of the two sets. Consequently on each
+group $M=X_n,Y_n,T_n,\ker\mu_n,\cok\mu_n$ localized at 2,
+\[
+ eM=\ker(r_{S_3},r_{S_5}),\qquad
+ (1-e)M=\im u_{S_3}+\im u_{S_5}.
+\]
+For $X_n$ and $Y_n$ the images of the entire overlap realization are
+also the second group. Each cell stabilizer fixes a letter, so $P$
+lowers skeletal filtration and a power kills each class. The
+zero-simplices give the reverse inclusion. This argument uses only
+compactness of spheres on filtered colimits. Applying an idempotent to
+an exact sequence of groups commuting with it preserves exactness.
+This calculation takes place on groups.
+
+\textbf{General marks.} For completeness take finitely many finite covers
+with marks generating the unit ideal over a localization of $\Z$
+at each finite and type II virtually cyclic subgroup. Use the full
+family, or hyperelementary subgroups throughout by [BFL, Thm.~7.2]
+on every label stabilizer. For each of the finitely many mark vectors
+$v$ choose $c_v$ pairing to one and take
+$d=\prod_v(1-\sum_i c_{vi}\tau_{S_i})$. On finite orbits the restricted
+virtual set is zero. On type I orbits $d^2$ kills all homotopy groups by
+the two filtration steps of the line and [BFL, Thm.~7.14]. For type II
+pass to the common finite permutation image. The coefficients of all
+transitive sets with type II preimage stabilizer vanish by descending
+mark elimination: every overgroup of that stabilizer still has type II
+preimage. The remaining preimages are infinite since they have finite
+index, hence of type I. For such a stabilizer $J$ in the type II
+group $V$ write $r_J,u_J$ for the restriction and return.
+Its transitive set acts by $u_Jr_J$, and
+$d^2u_Jr_J=u_J(d|_J)^2r_J=0$. Summing with the coefficients of the
+restricted virtual set gives $d^3=0$ on the orbit groups of $V$. These arguments include all auxiliary finite labels by restriction to their stabilizers. In the type II step, restriction to a remaining stabilizer commutes with $d$ by base change. Each push after pull is therefore killed by two more applications of $d$.
+Thus $d^3$ lowers the skeletal filtration of the source, since each relative quotient is a wedge of shifted orbit spectra. The filtration is exhaustive by compactness of spheres, so $B=\sum_{j\ge0}d^j$ is
+elementwise finite and commutes with the operations. This works also
+on the kernel. Writing $1-d=\sum_i\tau_{S_i}b_i$, the augmented
+complex on ordered products with alternating push faces contracts by
+$\sum_i h_i b_i B$, where $h_i$ inserts $S_i$ in front by pullback.
+In detail, $\partial h_i+h_i\partial=\tau_{S_i}$ since all
+faces other than the initial one cancel in pairs by cartesian base
+change. The contracted endomorphism is then $(1-d)B=1$, also at
+the augmentation. Local character tests
+therefore generate the entire kernel test. On the point one needs
+local nilpotence independently, for example via surjectivity from
+the pulled-back quotient family with these marks over the quotient.
+Specifically one needs surjectivity in the degree under consideration from the homology of $p^*E_{\VC}Q$ on every product of labels, including the empty product, for the homomorphism $p:G\to Q$ giving those labels. The coordinate comparison in Section 2 transports $d$ on this family to the calculation over $Q$. Local nilpotence descends through the surjection.
+
+\section{Keeping the stabilizer after adding arrows}
+Suppose $\A$ is generated under finite lists by a set of objects called
+tags, with $G$ permuting tags by $g\cdot t=R_{g^{-1}}t$. A tag may
+carry a whole additive category of entries. Join tags admitting a
+nonzero morphism in either direction and join a tag to its dual.
+Use connected components $C$, the component stabilizer $H_C$, and
+the full additive coefficient $\A_C$ on that component. We require
+that the tag presentation be equivariant with duality; in particular
+distinct components have zero morphisms. All relations inside a
+component are retained.
+
+\begin{lem}\label{components}
+The full assembly arrow is equivalent to the wedge over component
+orbits of $\mu_{H_C}(\A_C)$. On each summand finite-label operations
+use the restricted $H_C$-sets.
+\end{lem}
+\begin{proof}
+On a $G$-set $V$, a $g$-entry into $R_gA'$ is zero unless $g$ takes
+the source component to the target component. The inclusion using
+only component $C$ is fully faithful from the $H_C$ transport category
+on $V|_{H_C}$. It reaches all entries in that component orbit by
+transport isomorphisms and finite lists. The equivalence is natural
+in $V$, including label permutations for finite pullbacks. Now apply
+[CP, Ex.~11.2], extend over cells and collapse. Restriction preserves
+the family model by fixed sets.
+\end{proof}
+
+\begin{prop}\label{small}
+If for each $C$ either
+\begin{itemize}
+\item $p(H_C)$ fixes an $S_3$ or $S_5$ letter, or is cyclic, or
+\item assembly for $H_C$ with $\A_C$ is an equivalence,
+\end{itemize}
+then $e\ker\mu_n=e\cok\mu_n=0$ for all $n$.
+\end{prop}
+\begin{proof}
+The fixed-letter case kills $P$ already on the component by marks.
+A finite cyclic image is trivial or a reflection, so assume an infinite
+cyclic image. On its source all finite and type II stabilizers map
+trivially into the cyclic group, since an infinite cyclic image of a
+virtually cyclic group would have finite kernel. Type I orbits are
+handled by the line as in Section 3. Thus $eX_n=0$. For the point use
+[CP, Thm.~11.3] for the map onto the cyclic image. Over that image
+the point is the full family, and [BFL, Thm.~7.14] replaces it by the
+line. The transfer comparison of Section 2 gives $P^2=0$ on point
+groups, hence $eY_n=0$. The last case is immediate.
+\end{proof}
+
+\section{Crossings through a filtered subcategory}
+Let $\I\subset\U$ be a full invariant additive subcategory closed
+under duality and giving a Karoubi filtration [Kar, Defs.~3.2--3.3].
+In particular every object has directed decompositions with an
+$\I$ summand catching any finite collection of arrows to or from
+$\I$ by projection and inclusion. Use direct-sum compatible
+decompositions and their duals. Let $\R=\U/\I$, or an equivariantly
+equivalent target of this quotient. The quotient kills the maps
+factoring through $\I$.
+
+\begin{lem}\label{loc}
+There is a cofiber sequence of assembly arrows for $\I,\U,\R$,
+and hence a cofiber sequence of defects
+\[
+ T_G(\I)\to T_G(\U)\to T_G(\R).
+ \tag{2}
+\]
+The resulting exact sequences commute with finite-label operations.
+\end{lem}
+\begin{proof}
+For each transport list decompose each entry. Given finitely many
+transport arrows, there are only finitely many components. For maps
+from an ideal entry to $R_gA$, apply $R_{g^{-1}}$ first to get a map
+to $A$ from an ideal object. For maps out of $A$ the translated
+target is already an ideal object. Choose common larger summands.
+Products of the directed decomposition systems on a finite list
+satisfy both factorization conditions and the sum condition. The
+transport subcategory is thus a Karoubi filtration with involution.
+
+The transport quotient maps fully and essentially surjectively to
+transport of the quotient, since components lift independently.
+Its kernel before passage to the quotient consists of matrices whose
+$g$-entries factor through ideal objects. An entry
+$A\to I\to R_g A'$ factors in transport through $I$ at the source
+label, putting $g$ on the second leg. Finite sums use finite lists.
+The converse follows by convolution and invariance. This gives
+the required equivalence naturally without any choice of simultaneous
+lifts as functors.
+
+Apply [BL, Thm.~5.1(ii)--(iii)] objectwise. The composite takes values
+in the full category of zero objects of the quotient, with the
+unique comparisons to zero. This gives the canonical null comparison
+in the localization sequence, natural under pushes and copies of
+lists. Thus the induced cofiber comparison is an equivalence in the
+orbit diagram. Homology, evaluation at the point and taking the
+cofiber of assembly all preserve cofiber sequences. This proves
+(2) including naturality with respect to the indicated finite labels.
+\end{proof}
+
+Write $i,q$ for the two arrows in each row and $\partial_X,\partial_Y$
+for their connecting maps. Use $X_I,X_U,X_R$ and similarly for $Y$,
+and $\mu_I,\mu_U,\mu_R$ for their vertical maps.
+\begin{thm}\label{cross}
+Suppose $\mu_R$ is an equivalence. Then $T_I\to T_U$ is an equivalence.
+There are integral formulas
+\begin{align}
+ \ker\mu_{U,n}&= i_X(\ker\mu_{I,n}),\nonumber\\
+ 0\to\cok\mu_{I,n}&\longrightarrow\cok\mu_{U,n}
+ \longrightarrow\ker\mu_{I,n-1}\cap\im\partial_X\to 0,
+ \tag{3}
+\end{align}
+where $\partial_X:X_{R,n}\to X_{I,n-1}$.
+A character $\chi$ on $X_{U,n}$ extends iff $\chi i_X$ extends.
+Every selected extension $\phi$ on $Y_{I,n}$ can be retained.
+\end{thm}
+\begin{proof}
+Use (2) and the natural defect sequences of Section 1. Under
+$T_I\simeq T_U$ the new boundary is $i_X\delta_I$. Its image gives
+the first identity. Its kernel contains $\ker\delta_I$ and the quotient
+maps by $\delta_I$ onto $\im\delta_I\cap\ker i_X$. This is (3).
+
+For an explicit character construction, $\phi$ must descend through
+$i_Y$. Its obstruction is $\phi\partial_Y$ on $Y_{R,n+1}$.
+Precomposing with $\mu_{R,n+1}$ gives
+$\chi i_X\partial_X=0$. Surjectivity therefore makes the descent
+possible. Extend from $\im i_Y$ to a character $\psi_0$ on $Y_{U,n}$.
+The difference $\chi-\psi_0\mu_U$ kills $\im i_X$ and hence defines a
+character $h$ on $\im q_X$. Define $h'(\mu_R z)=h(z)$ on
+$\mu_R(\im q_X)$ using injectivity in degree $n$. Extend to $Y_{R,n}$
+and put $\psi=\psi_0+h'q_Y$. Then $\psi\mu_U=\chi$ and
+$\psi i_Y=\phi$. Necessity is restriction.
+\end{proof}
+This proof of extension only needs the two adjacent one-sided
+hypotheses just used. Without them the first obstruction for the
+\emph{specified} $\phi$ is on $\cok\mu_{R,n+1}$. The second test,
+after a first extension, is $h|_{\ker\mu_R\cap\im q_X}=0$.
+Changing $\psi_0$ by a character vanishing on $\im i_Y$ changes
+$h$ by a pullback from the point quotient, hence leaves that test
+unchanged. The two conditions are jointly sufficient. Indeed the first
+gives a well-defined character on $\im i_Y$ and the second is
+exactly independence of the representative in the prescription
+$h'(\mu_R z)=h(z)$ for $z\in\im q_X$. Both extensions from subgroups
+then use injectivity of $I$.
+
+\textbf{Exact loss with only injectivity.}
+Suppose only that $\mu_{R,n}$ is injective. Then
+\[
+0\to\frac{\ker\mu_{I,n}}{\ker\mu_{I,n}\cap\im\partial_X}
+ \xrightarrow{i_X}\ker\mu_{U,n}
+ \longrightarrow
+ \frac{\im\partial_Y\cap\im\mu_{I,n}}{\mu_{I,n}(\im\partial_X)}
+ \to0 ,
+\]
+where both boundaries now start in degree $n+1$.
+Indeed a kernel class has zero quotient and equals $i_Xx$.
+Send it to $[\mu_I x]$. The point row puts this in the numerator.
+Changing the lift gives the displayed denominator. Every numerator
+element arises this way and a zero class permits subtraction of
+a source boundary to obtain $x$ in the ideal kernel. Thus even
+two local injections leave an explicit intersection to check.
+
+\section{A category with actual two-way crossings}
+Let $p:G\twoheadrightarrow D$ have kernel $N$. Fix a small additive
+$G$-category $\C$ with compatible duality and a second such category
+$\R$. For this construction take a $G$-equivariant additive functor
+$F:\R\to\C$ preserving zero and the duality data strictly. We can
+use finite lists with empty zero and concatenation for the explicit
+examples. Assume $\mu_G(\R)$ is an equivalence. This condition will
+be verified directly for the examples.
+
+Let $L\subset D$ consist of the reduced words ending in $a$.
+Left multiplication by $g$ cannot change the last letter of a word
+longer than $g$. Hence $L\triangle gL$ is finite, and both $L$ and
+its complement are infinite. Form $\U_F$ as follows.
+\begin{itemize}
+\item An object is $(M,(C_d)_{d\in D})$ with $M\in\R$ and
+$C_d\in\C$, equal off a finite set to $F(M)$ for $d\in L$
+and zero for $d\notin L$.
+\item An arrow is $(f,(c_d))$ with $f:M\to M'$ and arbitrary
+$c_d:C_d\to C'_d$ agreeing off a finite set with $F(f)$ on $L$
+and zero elsewhere. Compose and dualize coordinatewise. Sums can
+be taken coordinatewise for the list convention, or outside a
+finite set use the biproduct supplied by $F$.
+\item The right action sends $M$ to $R_g M$ and $C_d$ to
+$R_g C_{p(g)d}$. This is well defined by the finite symmetric
+differences, and satisfies $R_gR_h=R_{hg}$. The same formula
+applies to arrows.
+\end{itemize}
+The subcategory $\I$ with $M=0$ is the finite-list coefficient on
+tags $D=G/N$ with entries in $\C$. The identification is up to the
+canonical equivalence grouping entries at each tag. Finite cuts
+$J\subset D$ give directed decompositions: the cut part has $M=0$
+and entries on $J$, the complement retains $M$ and is zero on $J$.
+Every map to or from an ideal object is caught by its finite support.
+A pair of separate cuts is dominated by the same union cut in
+each summand, and each simultaneous cut is the sum of the two
+individual cuts. This is the cofinality in [Kar, F4]. Duality preserves
+the cuts. Projection to $M$ is full and essentially surjective. Its
+kernel on morphisms consists of finitely supported coordinate arrows
+and each factors through a cut. Hence the quotient is $\R$.
+
+The category permits composites in both directions. At any nonzero
+coordinate of a tail, projection to and inclusion from the corresponding
+cut have composite the identity of that cut. The ideal is not nilpotent.
+
+\begin{thm}\label{main}
+For $\U_F$ as above there is an integral equivalence
+\[
+ T_G(\U_F)\simeq T_N(\C|_N).
+ \tag{4}
+\]
+On $\ker\mu_{G,n}(\U_F)$ and $\cok\mu_{G,n}(\U_F)$, for $m=3,5$,
+\[
+ u_{S_m}r_{S_m}=m,\qquad
+ 2u_{S_3}r_{S_3}-u_{S_5}r_{S_5}=\id .            \tag{5}
+\]
+In particular $P$ vanishes on both groups, so the two missing
+$e$-groups vanish. Joint restriction on these two groups detects
+integrally. No assembly hypothesis on $N$ is used.
+\end{thm}
+\begin{proof}
+The fiber at $1\in D$ in the ideal identifies its arrow with the
+$N$ arrow, including restricted coefficients. This is Lemma
+\ref{components} grouping all entries at one $D$ label. Equation (2)
+and the quotient hypothesis give (4). On the fiber every $S_m$
+is a trivial $N$-set. Hence copying then returning is exactly the
+sum of $m$ identities on the defect of the ideal. The equivalence
+is induced by inclusion and intertwines the two operations. Pass
+to the canonical subgroup and quotient of the defect using Section 1.
+This proves the scalar assertion. In particular
+$2u_{S_3}r_{S_3}-u_{S_5}r_{S_5}=\id$ on these groups.
+Since the marks at the trivial subgroup give $P=0$ for these scalars,
+the assertion about $e$ follows.
+\end{proof}
+
+The conclusion does not assert scalar action on the source or point
+groups. On those groups $eX_I=eY_I=0$. Applying $e$ after localization
+to the two localization sequences gives instead
+\[
+ eX_U\simeq eX_R,\qquad eY_U\simeq eY_R
+ \quad\text{on groups, compatibly with }\mu .                 \tag{6}
+\]
+Thus a missing character on $eX_U$ extends explicitly by transporting
+it across the inverse of the quotient assembly on this summand.
+Even if $\mu_R$ is only an isomorphism on $e$-groups, (6) still
+gives the two vanishings.
+
+More generally, if the two local push restrictions of an integral
+$\chi$ extend across the two local assemblies, then $\chi$ kills the
+kernel by $2\tau_{S_3}-\tau_{S_5}=\id$ there. One can first combine
+the two extensions with these weights and then extend the residual
+character from the assembly image. Local surjectivity also suffices
+for global surjectivity here by (5) on the cokernel. No division is needed.
+
+\section{An example with a surviving order-two summand}
+Take $G=D\times K$ with $K$ any discrete group, even with torsion,
+and $p$ projection. Let $\C$ be finite based vector spaces over
+$\F_2$ with transpose duality. Let $\R$ consist of finite lists of
+these spaces tagged by $G/D$, with morphisms only at equal tags,
+duality preserving each tag and permutation action. Take $F$ to
+forget tags by concatenation. The action on entries of $\C$ is
+trivial. The operations commute strictly in the list model. The
+quotient assembly is the assembly for $D$ by the fiber at the identity
+tag. Its family contains $D$ itself. This verifies the hypothesis
+in Theorem~\ref{main} directly.
+
+There is no $G$-equivariant additive section of $\U_F\to\R$ even
+allowing isomorphisms of functors. Indeed a rank one object over
+the distinguished tag is fixed by $D$. Its lift would be isomorphic
+to all its $D$-translates. Isomorphisms in the category give
+coordinatewise isomorphisms, so its dimension function on $D$
+would be constant, contradicting its prescribed values on the two
+infinite tails. This assertion concerns sections of categories.
+
+Over $\F_2D$ use a representative of a degree-two quadratic form
+\[
+ q=\begin{pmatrix}a&1\\0&b\end{pmatrix}.
+\]
+Its skew symmetrization is invertible. The class has order dividing
+two by the sign relation, and after augmentation its symplectic pair
+has both quadratic values one. The sum of $(-1)^{q(v)}$ on a
+symplectic plane has sign $(-1)^{q(e)q(f)}$, by enumerating the
+four vectors. The sums multiply on orthogonal sums. A Lagrangian
+gives positive sign by cancellation on its other cosets. This gives
+the Arf homomorphism used here. At the field, reduced $K_0$ vanishes
+and negative $K$ vanishes by [KST, Thm.~B(i)] for dimension zero.
+[R, Thm.~17.2, Def.~17.7] show that this detection survives in
+ultimate decoration. No such assertion about $\F_2D$ is used.
+
+Pull to $S_m$ replaces $a,b$ by labeled permutation matrices. A
+two-cycle in a diagonal block is $w+w^*$ and hence disappears
+in the negative refinement. Only fixed letters of the two reflections
+can give nonzero values; none is fixed by both. Each remaining
+symplectic pair therefore has a coordinate Lagrangian. This proves
+$r_{S_m}q=0$, $Pq=15q=q$ for the actual nonzero class.
+
+Since the ideal source groups are killed by $P$, the source
+connecting image of $q$ is zero. Take any lift $x$ to $X_{U,2}$
+and put $z=Px$. Two lifts differ by an ideal image killed by
+$P$, so $z$ is independent of the lift. Also $2z=0$ since $2x$
+comes from the ideal. It maps to $q$, as does its point image
+under the quotient comparison. Thus $z,\mu z$ have exact order
+two. Both pull back to zero on the two covers, since the restriction
+of $P$ to either cover is zero. In particular (5) is a statement
+about assembly defects even when the same detection on the full
+source fails. A point character evaluating to $1/2$ is given by
+projection to the quotient, the tag equivalence, augmentation,
+and the Arf homomorphism with values embedded in $\Q/\Z$.
+
+\textbf{No hidden solution for the remaining summand.}
+One can replace the field by any small additive $K$-category with
+involution, inflated along $G\to K$, and use the same tags with the
+$K$-action also on entries. Use formal lists in both categories
+so forgetting tags is an equivariant additive functor with duality.
+The quotient still has assembly the identity up to equivalence,
+now for $D$ with the underlying entries. Thus (4) contains the
+original arbitrary-coefficient problem for $K$ in its complement
+to $e$. In particular one cannot infer a general isomorphism by
+iteration without a decrease in the problem.
+
+\textbf{A general sufficient condition.}
+If a finite invariant Karoubi filtration has successive quotients
+satisfying Proposition~\ref{small}, then $e\ker\mu_n=e\cok\mu_n=0$
+in all degrees. For each quotient this is equivalent to $eT_n=0$
+for every $n$ by Section 1. Apply the exact idempotent functor to
+the long sequences of (2) and induct. This proof works even when
+the ambient graph of morphisms is connected and has stabilizer $G$.
+If every quotient has full assembly, (2) gives full assembly
+integrally for the filtered coefficient.
+
+The same implications pass to directed colimits of coefficients
+when the maps preserve the duality data. Every entry, finite sum
+of labels and equality to be checked in an orbit category uses
+finite data. Apply [BL, Thm.~5.1(iv)] at each orbit and commute
+colimits in spectra. Filtered colimits on groups are exact.
+No compatible choice of splittings is required.
+
+\section{Quotients by a relation ideal}
+Here is an alternative to cuts. Khan's reduction for $NL^h$ of rings [Kh, Prop.~25(i)] concerns nilpotent ideals. Here we work directly with forms and arbitrary additive categories.
+Let $\J$ be a duality-stable ideal
+of an additive category $\B$. Say the finite-word condition holds
+if, in each finite alphabet of composable or partially composable
+arrows, all words containing at least $N$ designated ideal letters
+vanish for some $N$ depending on the alphabet and designation.
+Allow any finite choice of ordinary and designated letters, with
+repetitions. The ordinary letters need not lie outside the ideal.
+An ideal with $\J^N=0$ certainly qualifies.
+
+\begin{thm}\label{nil}
+Suppose that every finite alphabet consisting entirely of ideal arrows has a bound on the length of its nonzero words (local nilpotence). This includes the finite-word condition above. Then $\Lsp(\B)\to\Lsp(\B/\J)$ is an equivalence.
+For an invariant ideal of $\A$ it suffices for assembly comparison
+that the condition hold on the transported ideal at the point
+$\A\rtimes G$. In that case the quotient induces equivalences on
+$X,Y,T$ and their assembly arrows, compatibly with the covers.
+\end{thm}
+\begin{proof}
+Use the even ordinary quadratic groups first. A form on $M$ is a
+class of $q:M\to M^*$ modulo $w-\epsilon w^*$, with
+$\lambda=q+\epsilon q^*$ invertible, $\epsilon=\pm1$.
+Here and throughout use the bidual identification in the adjoint.
+Any morphism invertible modulo the ideal lifts to an isomorphism:
+lift an inverse, then the two products differ from identities by
+nilpotents and have finite geometric inverses. Thus every nonsingular
+form lifts by lifting a representative.
+
+If a class dies, after adding a hyperbolic form it is isometric
+modulo $\J$ to a hyperbolic form [RA, Prop.~2.8]. The objects needed
+for stabilization are already available since the quotient fixes
+objects. Lift the isomorphism and pull the target back. Subtracting
+a lifted $w-\epsilon w^*$ leaves a target representative $q+r$
+with $r$ in the ideal, where $q$ now denotes the stabilized source.
+For $s:M\to M$ we have in the quadratic quotient
+\[
+ (1+s)^*q(1+s)\equiv q+\lambda s+s^*q s .
+\]
+Indeed $s^*q$ represents $\epsilon q^*s$. Starting at $s_0=0$ put
+\[
+ s_{j+1}=\lambda^{-1}(r-s_j^*q s_j).
+\]
+After expansion each summand of $s_j$ has at least one designated
+$r$ or $r^*$. Each summand of $s_{j+1}-s_j$ has at least $j+1$,
+by subtracting the two quadratic terms and factoring either difference.
+
+In fact the separators are controlled. Set $Y=\lambda^{-1}r$,
+$A=\lambda^{-1}q$ and $s^\dagger=\lambda^{-1}s^*\lambda$.
+Since $\lambda^*=\epsilon\lambda$ this is an involution. In the recursion $Y-s^\dagger A s$, words alternate between letters from $\{Y,Y^\dagger\}$ and from $\{A,A^\dagger\}$, starting and ending with the first kind. The same holds for differences. Absorb each separator into the preceding ideal letter. More explicitly, with $D_j=s_{j+1}-s_j$,
+\[
+ D_0=Y,\qquad
+ D_{j+1}=-D_j^\dagger A s_{j+1}-s_j^\dagger A D_j .
+\]
+Thus every word for $D_j$ has at least $j+1$ letters after absorption,
+all in the fixed ideal alphabet
+\[
+ \{Y,Y^\dagger,YA,YA^\dagger,Y^\dagger A,Y^\dagger A^\dagger\}.
+\]
+A length bound for just this alphabet proves eventual equality of
+successive iterates.
+Consequently the iteration stabilizes in
+finitely many steps and $1+s$ is invertible. This is the desired
+isometry, proving the even ordinary assertion without using $1/2$.
+
+For the lower decorations use [R, Def.~17.1, Thm.~17.2,
+Def.~17.7]. At stage $\langle-m\rangle$, $m\ge0$, degree $n$ is
+obtained by $m+1$ successive cokernels from ordinary groups of degree
+$n+m+1$ on categories with subsets of $m+1$ Laurent variables.
+Indeed each step uses inclusion of constants into the next Laurent
+category with inversion, and naturality applies to each remaining
+inclusion. For example the first cokernel is taken on the map from
+$L_{n+1}(\B)$ to $L_{n+1}(\B[z,z^{-1}])$. For the next stage take
+that construction in degree $n+1$ and compare the two results under
+adjoining a second variable. These are cokernels of groups with
+natural comparison maps on the entire cube, by [R, Def.~17.1] for
+additive categories. Use the cofinal $m$ making $n+m+1$ nonnegative
+and even, so [RA, Thm.~5.2] applies at every corner. In each finite
+Laurent extension the ideal remains of the required kind by expanding
+words into products of a finite alphabet of coefficients. The
+quotient commutes with the extension because the sums are finite.
+All ordinary groups at those corners therefore compare isomorphically,
+and so do the iterated cokernels. Passing to the limit proves the
+claim for all $n$, without exchanging decoration with assembly.
+
+For transport, each component in the quotient lifts, and the kernel
+consists of entries in the ideal. At a stabilizer the crossed category
+uses a subset of the labels of the point and embeds faithfully in it
+on those objects. Thus local nilpotence descends there.
+Formal finite lists do not change the condition by matrix expansion.
+Equivalently at a general orbit forget the base positions of each
+list entry while keeping its index and every group label. This is
+faithful on morphisms. The quotient functor is natural over all
+orbits, including finite-label pulls. Its objectwise equivalences
+therefore give an equivalence on the homotopy colimit as well.
+\end{proof}
+
+\textbf{Test.} Expand a labeled word into entries
+$f_1,R_{g_1} f_2,R_{g_2g_1} f_3,\ldots$ in order of application.
+A uniform bound on the number of ideal letters in nonzero such
+terms suffices. Global ideal nilpotence before transport suffices
+because every translated ideal letter is still in the ideal.
+A bound per finite set of objects before transport alone need not
+survive these accumulating labels. The proof allows nontrivial
+actions on entries and nontrivial compatible dualities.
+
+\section{Alternating arrows that survive crossing}
+Suppose $G$ contains a copy of $D$ on which $p$ is the identity.
+Consider the additive category $\PP_G$ of finite lists over vertices
+$g\in G$. Use the $\F_2$-linear path category with one arrow
+$g\to ga$ and one $g\to gb$ at every vertex. Impose the relation
+that immediate backtracking is zero. The dual fixes vertices, reverses
+paths and transposes matrices. Left translation, turned into a right
+action by inversion, preserves all relations and commutes with the
+duality. Let $\J$ consist of positive-length paths and their linear
+combinations, entry by entry.
+
+A nonzero path is reduced and never revisits a vertex in its coset
+$gD$, by the normal form of the free product of two groups of order
+two. On a full subcategory with a finite set $V$ of vertices a nonzero
+product of ideal entries can have at most $|V|-1$ designated steps:
+their successive endpoints are distinct, even when the entries
+themselves are long paths. This also works with arbitrary ordinary
+entries on $V$ interspersed. For a finite acting subgroup enlarge $V$
+by its finite orbit. Theorem~\ref{nil} then proves that the quotient
+compares isomorphically on all finite stabilizers. By [BFL, Thm.~7.14]
+and the natural square of finite-family comparisons, the same is true
+on every type I stabilizer. The argument does not reach type II.
+
+At the point one vertex represents every object up to finite sums
+and transport isomorphisms. Its endomorphism ring with involution is
+\[
+ R=\F_2\langle x,y\rangle/(x^2,y^2),\qquad x^*=x,\quad y^*=y.
+\]
+Indeed a $g$-component at the identity uses a path to $g^{-1}$.
+There is one such reduced path for $g\in D$ and none otherwise.
+An operator product $xy$ applies the $a$-arrow $x$ after
+the $b$-arrow $y$, along the path $1,b,ba$. It has label $ab$.
+In general multiplication concatenates translated paths in order
+of application, giving every alternating word exactly once. Reversal followed by transport
+fixes the letters. The quotient ring is $\F_2$.
+
+Use (ordinary) skew quadratic degree two with representative
+\[
+ \psi=\begin{pmatrix}x&1\\0&y\end{pmatrix}.
+\]
+The skew symmetrization is invertible. Its reduction is hyperbolic
+and it has order dividing two by characteristic two. We verify
+nonvanishing in the ultimate group by transporting the form to a
+field, without any comparison assumption on $R$.
+
+Put $J=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$.
+The representation
+\[
+ x\mapsto X=E_{12},\qquad y\mapsto Y=E_{21}
+\]
+has $X^2=Y^2=0$ and both images self-adjoint for the involution
+$A\mapsto J A^t J$. Sending a free object to the plane with
+duality comparison $J$ gives an additive functor with duality:
+the adjoint identity intertwines the reversed arrows, and $J^t=J$
+is the bidual compatibility. The transported quadratic representative
+has diagonal blocks $JX=\operatorname{diag}(0,1)$ and
+$JY=\operatorname{diag}(1,0)$, upper right $J$, lower left zero.
+The symplectic pairs $(e_1,f_2),(e_2,f_1)$ have products of quadratic
+values $0$ and $1$. Thus the Arf invariant is $1$ and the class is
+nonzero in ultimate theory by the field argument in Section 7.
+
+Pull to $S_3$ or $S_5$. Each labeled generator in a diagonal block
+again splits into fixed entries and reversed pairs. Such a pair
+vanishes modulo $w+w^*$ regardless of invertibility of its entries.
+The off-diagonal identity still pairs matching letters, so the
+coordinate Lagrangians of Section 7 apply. Hence the class is fixed
+by $P$ and lies in the $e$-part. In the coefficient quotient all
+vertices are separated with trivial stabilizer, so both quotient
+$e$-groups are zero.
+
+\begin{cor}
+Checking even the finite-word condition on every finite block before
+transport, even with comparison on all type I stabilizers, does not
+suffice for comparison on the full source or the point. Yet assembly
+itself for $\PP_G$ and for its quotient is an equivalence.
+\end{cor}
+\begin{proof}
+The components of $\PP_G$ are the right-multiplication paths in
+the left cosets $gD$. Their stabilizers are conjugate to $D$.
+The quotient components have trivial stabilizer. Apply Lemma
+\ref{components} and the defining family. Thus the nonzero point
+class comes from a unique nonzero source class, and both die in
+the respective quotients. This also pinpoints the error in
+discarding all positive paths at the outset.
+\end{proof}
+The first infinite repetition is already $(xy)^j$ for all $j$.
+Adding a bound killing all paths of length $N$ repairs the quotient
+comparison by Theorem~\ref{nil}, but changes the category.
+
+\section{Combining the tests and the remaining problem}
+For example use $G=D\times K$ and take the direct sum of the quotient
+coefficient in Section 7 and the path coefficient in Section 9.
+Map to based $\F_2$-spaces by forgetting the first summand's tags
+and, on the second, killing positive paths and forgetting the vertices.
+Take the direct sum of these outputs. This is an actual equivariant
+functor with duality for the finite-list convention. Form the common
+category of Section 6. The two summands interact through finite
+coordinate matrices: a projection of either tail at a common
+coordinate followed by inclusion into the other is an allowed arrow.
+The section obstruction persists on the first summand. The second
+summand retains the alternating path class by (6). The coefficient
+has (4) and the integral identities (5) for every $K$.
+
+\textbf{A separate reduction of the remaining comparison.}
+For arbitrary $G,\A$ take finite lists with auxiliary tags $g\in G$,
+each entry any object $A$ of $\A$. Allow \emph{all} entries
+$\Hom_\A(A,B)$ between any two tags. Act by inverse left translation
+on the tags and $R$ on the entries, and keep tags under duality.
+After forgetting auxiliary tags this is an equivariant equivalence
+in the transport sense: on each transport category the component
+groups are unchanged on individual entries, finite matrices agree,
+and identity-tag objects suffice for essential surjectivity. More
+formally first forget to the finite-list completion of $\A$, and
+use its equivariant single-entry inclusion from $\A$. Thus the
+whole assembly arrow is unchanged. With only equal-tag arrows
+assembly would be that of the trivial stabilizer, an equivalence.
+
+In the unrestricted version, for each nonzero entry the identity
+between two differently tagged copies and the reverse identity
+compose to an identity. The ideal they generate contains these
+identities, so the finite-word test fails as soon as there are two
+tags and a nonzero object. The component stabilizer becomes $G$.
+Furthermore a full replete subcategory containing any tagged copy
+contains all copies of that object. A filtration just by subsets
+of tags therefore does not supply the required invariant Karoubi
+pieces. The open step for this strategy is to control such returning
+relations without assuming a good stabilizer for the whole component
+or an already verified quotient comparison.
+
+In particular, the results here neither remove $e\ker\mu$ and
+$e\cok\mu$ for arbitrary coefficients nor settle the complementary
+summand in general. The integral obstruction on a given pair of
+layers is the boundary in Section 5.
+\section{A sharp test at 2}
+A quick classification detail will be useful. An infinite virtually cyclic
+$V$ has normal infinite cyclic $C=\langle z\rangle$ of finite index by
+taking a core. Let $\epsilon$ be the conjugation sign. For representatives $t_j$ of $V/C$ write $g t_j=z^{b(g,j)}t_{g j}$.
+Averaging $b(g,j)$ over the finite set of $j$ gives $c(g)$ with
+$c(gh)=c(g)+\epsilon(g)c(h)$ and $c(z)=1$. Hence
+$x\mapsto\epsilon(g)x+c(g)$ has discrete image and finite kernel
+(the kernel meets $C$ trivially). The image is cyclic or infinite
+dihedral by its translation subgroup. In the dihedral case preimages
+of reflection subgroups have order twice that of the kernel. Thus if
+finite subgroups have size at most two, type II groups are copies of
+$D_\infty$.
+
+\begin{thm}\label{sharp}
+Suppose every finite subgroup of $G$ has order at most two. Decompose
+the finite list of finite $G$-sets into its transitive components $S_i$.
+Consider joint pullback for every compatible category and every $n$,
+\[
+ X_n(*)_{(2)}\longrightarrow\prod_i X_n(S_i)_{(2)} .
+\]
+It is injective if some $S_i$ has odd size and for every
+$D_\infty\cong D\le G$ some $|S_i^D|$ is odd. Necessary conditions are
+an odd size and, for each such $D$, some nonempty $S_i^D$. The parity
+condition at $D$ is necessary if $C_G(D)$ acts transitively on each
+nonempty $S_i^D$.
+
+In particular for $G=D_\infty\times K$ with arbitrary torsion-free
+$K$, joint detection holds iff some transitive component has odd size
+and trivial $D_\infty$-action. Failure in this last equivalence is
+witnessed in degree two by an integral class of order two.
+\end{thm}
+\begin{proof}
+An involution has fixed count congruent to the size modulo two.
+Sufficiency is the contraction of Section 3 over $\Z_{(2)}$, with $\Hc=\VC$.
+We prove the necessary conditions with actual refinements.
+
+In the free integral coefficient with trivial action take two involutions
+$a,b$ generating $D$, or $a=b=1$ and $D=1$ for the size test.
+Over the orbit $G/D$ use the $(-1)$-quadratic form
+\[
+ \psi=\begin{pmatrix} a&1\\0& b\end{pmatrix},\qquad
+ \psi-\psi^*=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+ \tag{A6}
+\]
+The entries are endomorphisms of a unit object based at the identity
+coset. The form gives an ordinary even-dimensional quadratic class
+in degree two, then its image under the decoration maps and the map
+$G/D\to E_{\VC}G$. Denote that image by $x$. The negative is isometric
+to the original refinement: conjugate $-\psi$ by
+$\operatorname{diag}(1,-1)$ and the remaining difference is
+$w+w^*$ for $w=\operatorname{diag}(a,b)$ up to sign. Thus $2x=0$.
+
+Collapse, augment all group labels to $1$, and reduce to the field
+$\F_2$. Over this field the quadratic Arf value is $1$, since both
+refinements on the displayed symplectic pair are $1$. To check it in
+ultimate decoration, the field has reduced $K_0=0$ by choice of bases
+and negative $K$-groups zero by [KST, Thm.~B(i)] in dimension zero.
+[R, Thm.~17.2 and Def.~17.7] therefore identify this field's
+ordinary-to-ultimate map as an isomorphism. The Arf invariant itself
+can be read from the sign of
+$\sum_v(-1)^{q(v)}$: on one symplectic pair the sum is
+$2(-1)^{q(e)q(f)}$, products multiply and a metabolic space has
+positive sign by summing along a Lagrangian. This proves Witt
+invariance. No comparison of decorations for $\Z G$ is needed.
+In particular $\mu_2x\ne 0$.
+
+For pull to $S$ work first over $G/D\times S$. Lifting the two
+reflections replaces each by its labeled permutation matrix on $S$.
+Each transposed pair off the diagonal of the $a$-block is $w+w^*$
+for its single directed entry $w$ and disappears in the refinement.
+The same holds for $b$. The cross block remains the identity.
+The removal uses the single directed entry in the transport
+category on the product itself. Its adjoint has the required opposite
+endpoints, even when the labels are different. The form is now the orthogonal sum over $s$ of symplectic pairs with
+diagonal refinements
+\[
+ \big(a\,{\bf1}_{as=s},\, b\,{\bf1}_{bs=s}\big).                \tag{A7}
+\]
+If either vanishes its coordinate line is a free Lagrangian, so this
+summand is zero even before passing to ultimate decoration. The
+remaining pairs alone need care: distinct fixed labels can lie in
+distinct $G$-orbits of $S$. Consequently parity of the \emph{total}
+fixed count cannot in general cancel them.
+
+If $s'=ks$ with $k\in C_G(D)$, the two fixed-label summands give
+the same class after push to $X(S)$. Indeed the orbit maps from $G/D$
+differ by right translation by $k$ up to homotopy, since the choice
+of image in $(E_{\VC}G)^D$ is contractible. Translation returns the
+same form: transport to the basepoint conjugates both labels by $k$
+and the integral coefficients are trivial. Thus even counts kill the
+pull in the stated transitive case, and empty fixed sets always do.
+For $D=1$ each transitive component satisfies the centralizer condition.
+
+For the product, the normal first factor fixes all or none of a
+transitive set. In the former case $K$ acts transitively. This proves
+necessity. Every finite or type II subgroup maps trivially to $K$,
+since an infinite virtually cyclic image in $K$ would be cyclic.
+Thus a single odd component fixed by the first factor supplies all
+required marks, proving sufficiency.
+\end{proof}
+
+\section{A missed character on every overlap}
+Write $\Icy$ for the family of finite and type I subgroups and $I=\Q/\Z$.
+Take $G=D\times\Z$ where $D=\langle a,b\mid a^2=b^2=1\rangle$,
+$r=ab$. Use the category of pairs of based free finite integral modules,
+componentwise transposition duality and componentwise morphisms. Let
+$\Z$ swap the two tags by parity, and let $D$ act trivially. This is
+a genuine action on two distinct summands. Use (A6) in just the first
+tag over $G/D$. Denote its source and point images by $x,y$ in degree
+two. The same decoration and Arf calculation works after forgetting
+the tags by direct sum with the canonical swap isometries and forgetting
+the group. More explicitly, on an individual tagged entry relabel the
+arrow by its underlying integer, reducing modulo two, and sum the
+components. Composition is convolution and reversal is transpose.
+Write $\alpha:Y_2\to\F_2$ for the resulting Arf map.
+Thus $2x=0$, $\alpha(y)=1$.
+
+For $m=3,5$ put $S_m=\Z/m$ with $rj=j+1$, $aj=-j$, $bj=-j-1$,
+and external $\Z$ acting trivially. These are the transitive sets
+for $H_m=\langle r^m,a\rangle\times\Z$. Their overlap is one
+orbit of size $15$ by the Chinese remainder theorem. All finite
+subgroups have marks $(3,5)$ or $(1,1)$, since a reflection fixes
+one letter. The common $D$-fixed sets are empty. Formula (A7) gives
+\[
+ r_3x=r_5x=0,\qquad r_3y=r_5y=0 .                             \tag{A8}
+\]
+Here $r_m$ denotes pull, distinguished from the translation $r$.
+Both statements hold on all nonempty iterated overlaps by pullback.
+
+\begin{thm}\label{miss}
+Let $\mathcal P$ be the family of subgroups of conjugates of $H_3$
+or $H_5$, and set $\mathcal F=(\mathcal P\cap\VC)\cup\Icy$.
+There is a point character $\theta:Y_2\to I$ with
+$\theta(y)=1/2$ whose restriction to $\HH^G_2(E_\mathcal F G)$ is
+zero. It even vanishes on $\HH^G_2(E_\mathcal P G)$. Thus including
+all paths and higher coherences of these covers does not give joint
+character detection. Here and below coefficients are the indicated
+ultimate ones.
+\end{thm}
+\begin{proof}
+On every $G$-space use the integral operator
+\[
+ P=(1-\tau_{S_3})(3-\tau_{S_3})(1-\tau_{S_5})(5-\tau_{S_5}).
+ \tag{A9}
+\]
+It factors as a virtual-set operation through the dihedral quotient
+of order 30. For each $m$ every subgroup mark is $0,1$ or $m$:
+a nonidentity translation has no fixed points and in its absence
+the image is trivial or a reflection. Thus $P^2=15P$ by injectivity
+of marks. By (A8), $Py=15y=y$.
+
+If a subgroup fixes an $S_m$-letter, every subgroup of its finite
+image does too, and the $m$-factor in (A9) restricts to zero as a
+virtual set. This covers all of $\mathcal P$, in particular every
+finite subgroup. On a type I orbit $P^2$ acts by zero on homotopy
+groups by the two-step line argument of Section 3. Therefore for
+$W=E_\mathcal P G$ or $E_\mathcal F G$, every class in
+$\HH^G_2(W)$ is killed by some positive power $P^j$. Put
+\[
+ \theta(z)=\tfrac12\alpha(Pz)\pmod{\Z}
+\]
+where $\F_2$ is identified additively with $\{0,1/2\}\subset I$ via
+the displayed factor. For an image $z$ from $W$, $15^{j-1}Pz=0$,
+so $\theta(z)=0$. This uses oddness on an Arf value without dividing
+an integral class. It proves the claim.
+
+Indeed for $U=S_3\amalg S_5$ the simplicial set with levels
+$U^{k+1}$ and deletion faces realizes $E_\mathcal P G$, since each
+nonempty fixed set gives a contractible nerve of the groupoid having exactly one arrow between any two of its objects. The same realization with $E_{\VC}G$ as a factor
+gives the family intersection. Its equivariant homology is the
+realization of the actual overlap diagram by gluing cells. Applying the representation in Section 1 to this realization,
+the restricted character is zero as a component of the
+homotopy limit, admitting a coherent nullhomotopy. This last statement
+specifies existence, not a preferred choice of nullhomotopy.
+\end{proof}
+
+\textbf{Precise consequence.} The character $\chi=\mu_2\ch\theta$
+has $\chi(x)=1/2$. Even though its local restrictions all vanish,
+choosing zero for those restrictions does not recover it. The point
+class $y$ is in the image of assembly. Neither $x$ nor $\theta$ is
+a witness against the Farrell--Jones conjecture. In this example $G$
+acts properly, isometrically and cocompactly on the Euclidean plane
+by the two factors, so [BL, Thm.~B(ii)] independently gives full assembly.
+
+\input{references}
+\end{document}
