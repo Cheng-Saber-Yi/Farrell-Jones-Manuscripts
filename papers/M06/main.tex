@@ -1,0 +1,948 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{prop}{Proposition}
+\newtheorem{lemma}[prop]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\K}{\widehat K}
+\newcommand{\tr}{\operatorname{Tr}}
+
+\newcommand{\TC}{\mathrm{TC}}
+\newcommand{\ku}{\mathrm{ku}}
+\newcommand{\KU}{\mathrm{KU}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Sq}{\mathrm{Sq}}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\ord}{\operatorname{ord}}
+
+\newcommand{\A}{\mathcal A}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\sB}{\Sigma^\infty}
+\newcommand{\as}{\operatorname{asmb}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\cof}{\operatorname{cofib}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\red}{\mathrm{red}}
+
+\newcommand{\LL}{\mathbf L^{\langle-\infty\rangle}}
+\newcommand{\VC}{\mathrm{VCyc}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HH}{\widehat H}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\Prf}{\mathbb Q_2/\mathbb Z_2}
+\newcommand{\tB}{\widetilde B}
+
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Cat}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Free}{\operatorname{Free}}
+
+\newcommand{\Om}{\Omega}
+\newcommand{\Or}{\operatorname{Or}}
+\newtheorem{theorem}[prop]{Theorem}
+\title[One-degree tests for quadratic assembly]{One-degree tests and a single ring for ultimate quadratic assembly}
+\date{}
+\begin{document}
+\begin{abstract}
+For a fixed discrete group, surjectivity of virtually cyclic
+assembly in degree zero with every additive coefficient with
+involution implies the full quadratic Farrell--Jones conjecture
+with these coefficients. We realize an obstruction category as
+the crossed category of a locally flasque coefficient. There is
+a fixed two-generator group acting on a countable ring for which
+this single surjectivity test is equivalent to the conjecture for
+all groups. The corresponding injectivity test detects universal
+injectivity.
+\end{abstract}
+\maketitle
+\section{The two reductions}
+A degree-zero test involves two separate questions. The first is how
+to see all four residues of a quadratic assembly map. The second is
+how a hypothesis on cokernels can control kernels. We answer the first
+using the cyclic case of \cite[Theorem 7.14]{BFL}. For the second we
+use the obstruction criterion of \cite[Theorem 5.2(ii)]{BL}. Its
+hypothesis concerns the entire obstruction group. We construct a
+coefficient on which assembly has zero source and precisely that
+obstruction group as its degree-zero target.
+
+Throughout, $\LL$ denotes integral ultimate lower quadratic theory.
+Write $\VC$ for the family of all virtually cyclic subgroups, including
+those mapping onto the infinite dihedral group with finite kernel.
+For a family $\mathcal F$ closed under conjugation and taking
+subgroups we use the derived orbit coend of $E_{\mathcal F}G$
+with $G/H\mapsto \LL(\A*_G G/H)$. Assembly is induced by collapse
+of the space to a point. Actions are written on the left. We use
+strict models, by the comparison of \cite[Theorem 0.12 and Lemma 10.7]{Inv}.
+In particular the coefficient quantifier includes nontrivial actions.
+Section~\ref{ring} replaces this quantifier by a single ring and
+Section~\ref{group} gives a simultaneous test for all groups.
+Neither test assumes an answer for that ring.
+
+\section{Three Laurent variables on the assembly arrow}
+Fix any discrete group $G$ and any family $\mathcal F$.
+Use ultimate lower quadratic theory with small additive
+$G$-categories with compatible involution. Let $a_\A$
+be assembly, from $S_\A$ to $T_\A$, and $D_\A$ its cofiber.
+\begin{theorem}
+For $P=\Z^3$ acting trivially and equipped with inversion
+on labels, there is a natural equivalence of arrows
+\[
+ a_{\A[P]}\simeq
+ \bigvee_{I\subseteq\{1,2,3\}}\Sigma^{|I|}a_\A.
+\]
+The cofiber sequences split in the same way. Thus integral
+injectivity in degree zero for every coefficient category
+implies integral injectivity in all degrees. In particular
+this holds for $\mathcal F=\mathrm{VCyc}$ with torsion
+and nontrivial action on $\A$.
+\end{theorem}
+
+\subsection{Construction on the entire orbit diagram}
+Use the transport category for a $G$-set $X$,
+writing $\A*_{G}X$ for the additive finite-list
+construction. Entries have a transport arrow $g$
+from a source position to a target position and
+a coefficient map $gA\to A'$. There is a natural
+identification
+\[
+            (\A[P])*_G X \cong (\A*_G X)[P].
+\]
+Reorder the two finite labels in each entry.
+The coefficient action fixes $P$, so the two orders
+give the same composite. Taking the adjoint reverses
+the transport and inverts the Laurent monomial on
+either side. Finite lists can be retained on both
+sides; pushing positions forward changes neither
+label. In a grouped-sum model the corresponding
+permutations are unitary and satisfy the composition
+identities. This includes collapse to a point.
+
+
+For a coefficient category $C$ form the natural map
+\[
+    (\mathrm BP)_+\wedge\LL(C)\longrightarrow\LL(C[P])
+\]
+by the free assembly cocone for trivial $P$-action:
+include constant coefficients and use the unitary
+monomial transformations for each string of translations.
+The monomials commute with the entry maps and their
+composites use multiplication in $P$. On the free orbit the
+transport groupoid has a unique arrow between any two positions.
+Forgetting positions is a duality equivalence to finite sums in
+$C$, strictly invariant under right translations. The projection
+to the point records on these arrows exactly the monomials above.
+Thus the simplicial replacement over the free orbit calculates
+this map, with composition on every face and the same description
+for all transport functors. For one variable this map is an
+equivalence by \cite[Theorem 7.14]{BFL}, since every infinite
+subgroup of $\Z$ has type I. Iterate three times, using the
+product bar construction and the commuting monomials.
+Consequently we have a natural transformation of
+orbit spectra that is an objectwise equivalence.
+Its inverse exists in the diagram category.
+No choices of abstract splittings of individual
+orbit groups are used.
+
+Derived coend with $E_{\mathcal F}G$ and evaluation
+at the point preserve this equivalence and commute
+with smash by the fixed torus with disjoint basepoint.
+Naturality for collapse supplies the square of
+assembly arrows. The based splitting for a circle
+uses the unit point section of the augmentation to
+the sphere, with cofiber the based circle. Smash
+three copies with ordered coordinates. This proves
+the equivalence and exactness gives the cofiber claim.
+The coordinates are fixed; no linear equivariance
+under change of lattice basis is assumed.
+
+\subsection{Periodicity and the degree check}
+Use the four-periodicity of the nonconnective
+quadratic ad model. More explicitly the twice shifted
+chain complex $C[2]$ in dimension $n+4$ has
+$(C[2])^{n+4-*}=(C^{n-*})[2]$. In the quadratic
+tensor construction the two degree shifts add four
+and leave the transposition signs unchanged.
+Thus relabel the structure in total degree four
+higher. This is double skew suspension up to a common
+sign convention, invertible by shifting back.
+On simplex ads it preserves the face restrictions,
+Poincar\'e pairs and suspension identifications
+because the chain shift is even. It commutes with
+the line transitions of \cite{CP} since moving a two-shift
+past a line degree has sign $+1$.
+
+
+This supplies the same periodicity on the controlled
+telescope, naturally under the coefficient and
+transport functors. The argument uses unbounded
+choice of dimension for finite chain complexes as
+in periodic quadratic theory, not a connective cover.
+In a connective presentation apply the comparison
+after shifting into the stable range. The diagram
+periodicity induces periodicity on source, target
+and cofiber simultaneously.
+
+On $\pi_0$ the eight summands give degrees
+$0,-1,-2,-3$ of $a_\A$ with multiplicities
+$1,3,3,1$. For degree $n$ use $r\in\{0,1,2,3\}$
+with $n+r\equiv0\bmod 4$. Under the same summand
+the boundary
+\[
+                \pi_1D_{\A[P]}\to\pi_0S_{\A[P]}
+\]
+is the boundary $\pi_{1-r}D_\A\to\pi_{-r}S_\A$
+up to the conventional suspension sign. Hence
+universal vanishing of the degree-zero boundary
+also gives all degrees directly. The group $G$
+itself never changes, so its type II virtually
+cyclic subgroups, if present, are retained.
+Nothing in this argument identifies their relative
+terms with zero.
+
+For any fixed $q$, the degrees $q-i$, $0\le i\le3$,
+occur on $\pi_q$. The same argument works for surjectivity.
+
+\section{Detecting the entire obstruction group}
+Fix any discrete group. Use integral ultimate lower
+quadratic theory and small additive coefficients with
+compatible involution throughout. For a family
+$\mathcal F$ write $S_0$ for surjectivity in degree
+zero for every coefficient, and $Z_0$ for vanishing
+of $L_0(\B\rtimes G)$ whenever each restriction
+$\B\rtimes V$, $V\in\mathcal F$, has an additive
+duality-preserving swindle with unitary absorption.
+All $L$ groups below have the ultimate decoration.
+
+\begin{theorem}
+For $\mathcal F=\mathrm{VCyc}$, $S_0$, $Z_0$ and
+universal assembly isomorphism in every degree are
+equivalent. It even suffices to test $S_0$ on the
+controlled coefficients constructed below, one per
+strict original coefficient.
+\end{theorem}
+
+Here a swindle is an additive endofunctor $U$ respecting duality
+with a unitary natural isomorphism $\mathrm{id}\oplus U\cong U$.
+A swindle gives zero spectrum by
+\cite[Theorem 5.1(i)]{BL}. Alternatively, apply
+the functor and absorption on each finite quadratic
+complex, then pointwise at every bounded-control
+stage of \cite[Definition 4.16]{CP}. The natural
+isomorphism has zero extra propagation there.
+Its compatibility with duality identifies the
+quadratic structures, not just their symmetrizations.
+A spectrum zero on every family orbit gives zero
+family homology by cellular excision. Thus $S_0$
+implies $Z_0$. No compatible choice across the
+different subgroups is needed.
+
+\subsection{One slice}
+Use \cite[pp.~16--17]{BL}, (4.1)--(4.8), with auxiliary
+space a point. Strictify first as permitted by
+\cite[p.~16]{BL} and \cite{Inv}, Theorem 0.12, Lemma 10.7
+and its assembly comparison. Convert right actions
+to left by inversion. Put
+$X=(\coprod_{V\in\mathcal F}G/V)^{*\infty}$
+with the weak topology. The colors prevent
+inversions. Each allowed fixed subcomplex is
+contractible: any sphere maps into a finite
+subcomplex which cones off using a new fixed
+color, and one applies Whitehead. Other fixed
+subcomplexes are empty.
+
+Let $\B$ consist of indexed lists on
+$X\times[1,\infty)$, finite in bounded height
+bands and contained horizontally in a finite
+subcomplex. Use labels in $\A$, row and column
+finite matrices of bounded height propagation
+with horizontal $\ell^1$ distance tending uniformly
+to zero at infinity. This is a small category
+using subsets of a fixed countable tag set closed
+under coding pairs and a fixed tagging of sums.
+Use the same tags for duality and group action.
+On crossing by $H\le G$ a component $f_a:aM\to N$
+is the block from $ha$ to $h$ given by $hf_a$.
+Thus an entry on the slice with source coordinate $x$
+and target coordinate $y$ has horizontal displacement
+$\|ax-y\|_1$, independently of $h$. A preceding block
+of label $b$ starts at $hab$. Its contribution to the
+composite at the identity is $f_a\circ a(f_b)$.
+Composition multiplies the labels in that order;
+the adjoint at $a^{-1}$ is $a^{-1}f_a^*$.
+
+To merge repeated positions choose an ordering
+of tags and use the corresponding finite sums
+on the identity slice. On slice $h$ transport
+that sum by $h$. This gives strict fixed objects
+even if a chosen sum convention needs a canonical
+comparison. Matrix components into and out of
+the sums give the inverse bijection on Hom sets;
+the dual comparisons are the canonical biproduct
+ones. Distinct labels have distinct source group
+positions at a fixed target, so no cancellation
+between labels conceals a long displacement.
+
+A compact bound modulo $H$ in $H\times X$
+has finite group projection. Normalizing to
+the identity slice therefore confines the
+horizontal support to finitely many translates
+of compact subsets, hence a finite subcomplex.
+Local finiteness on its product with a compact
+height interval implies finiteness there. Conversely
+the list condition yields local finiteness and
+the required compact bound. A fixed object
+is recovered from its identity slice. The
+finite propagation set of \cite[(4.6)]{BL} recovers
+exactly finitely many group components. These
+arguments also apply for uncountable $H$.
+
+\subsection{Continuous control}
+Use Bartels--L\"uck--Reich (BLR), \cite{BLR},
+p.~9, (3.2)--(3.4). Symmetrize the actual
+projected support. For each matrix the normalized
+pairs lie in $K\times K$ horizontally for a
+single finite subcomplex $K$, including all
+finitely many translated sources. The full
+pairs lie in common translates $hK$. If tail
+distances fail to tend to zero, normalize pairs,
+pass to a subsequence with one endpoint converging
+in $K$, and use the stabilizer-invariant small
+ball about its limit times a high tail. Both
+heights diverge by bounded propagation. This
+contradicts (3.2). Metric balls are weak-open
+by restriction to each simplex.
+
+Conversely let $W$ be an $H_z$-invariant open
+neighborhood of $(z,\infty)$. Near $z$ all its
+positive vertices must occur, by taking distance
+less than the smallest positive coordinate.
+For translates meeting this ball, the inverse
+translate sends this finite vertex set into
+the finite vertex set of $K$. Equal assignments
+differ by left multiplication in $H_z$. Thus
+only finitely many representative complexes
+matter. On each, metric and weak topology
+agree. Shrinking the radius and increasing the
+height threshold once gives a uniform ball-tail
+inside $W$ relative to their union and all its
+$H_z$ translates.
+
+Use half that radius and further increase the
+threshold by the height bound and the tail
+threshold for the half-radius. Intersect with
+$W$ to get the required invariant neighborhood.
+The other endpoint belongs to the same translate of $K$,
+has height above the chosen threshold and is within the
+full radius by the triangle inequality. This is precisely
+the exclusion of pairs in (3.2). This proves both directions,
+hence a duality
+equivalence
+$\B\rtimes H\simeq\mathcal O^H(X;\A|_H)$.
+Only its $H=G$ instance is needed below.
+
+\subsection{Absorption}
+For each $V\in\mathcal F$ the restriction of $X$
+is a $V$-CW complex with contractible fixed spaces
+for all subgroups. Choose a fixed vertex $o$ and
+a $V$-equivariant homotopy $h$ from identity to
+$o$ by equivariant Whitehead. Replay each entry
+in copy $n\ge0$ at
+\[
+ \left(h(x,n/(t+n)),t+n\right).
+\]
+Keep the old tag paired with $n$. This is
+locally finite, and $h(K\times[0,1])$ is compact
+and contained in a finite subcomplex. Within a
+matrix of height bound $a$ the parameter change
+in a copy, for heights $s,t$, is
+\[
+ \frac{n|s-t|}{(s+n)(t+n)}\le \frac{a}{t+n}.
+\] If the original
+height grows, uniform continuity on the finite
+compact domain and the old distance estimate
+apply. For original height below any fixed
+threshold the two parameters converge uniformly
+to one as the new height grows, giving the
+common limit vertex. This proves the tail
+condition by first choosing the original height
+threshold and then the new one. Successive
+copies differ by at most $1/(t+n)$ in parameter
+and one in height. The shift, with the original
+entry matched to copy zero, is a controlled
+unitary natural absorption. It commutes with
+$V$ since the homotopy does; it commutes with
+duality since all label entries are identities
+and the inverse permutation is the transpose.
+The functor on crossed arrows operates on
+each coefficient without changing its group
+label. Naturality for a crossed component uses
+exactly equivariance of the absorption. On morphisms this is the block diagonal operation in the
+copy index, so matrix products use the same index throughout.
+No infinite sum of group labels is introduced.
+
+\subsection{The final quantifiers}
+In particular for each original coefficient $\A$ the
+new coefficient $\B$ has contractible source. Surjectivity
+in degree zero on this particular arrow forces its whole
+degree-zero target to vanish. Equivalently, $Z_0$ now gives $L_0(\mathcal O^G(X;\A))=0$
+for every strict coefficient. Bartels--L\"uck \cite{BL}, Theorem 5.2(ii),
+p.~20, uses a single integer $m_0$ common to
+all additive categories with involution, and
+concludes isomorphism in every degree for the assembly in their (1.3).
+Its family in the obstruction and conclusion is
+$\mathcal F_2$, consisting of overgroups of
+index at most two of members of $\mathcal F$
+(\cite[pp.~7--8]{BL}). Here take $m_0=0$ and
+$\mathcal F=\mathrm{VCyc}=\mathcal F_2$.
+The theorem is stated for a group, with no
+transfer reducibility assumption. The
+strictification comparison returns the general
+coefficients. The converse to $S_0$ is immediate.
+In fact the proof through local vanishing uses
+surjectivity only at $\B(X;\A)$ for each $\A$.
+
+\section{The coefficient ring}\label{ring}
+Use integral quadratic $\LL$. A $G$-ring with
+involution here means an associative unital ring
+with a strict action by automorphisms commuting
+with the anti-involution. Its coefficient is the
+finite free matrix category with adjoint transpose.
+For a small additive $G$-category with compatible
+involution write $a_G(\A)$ for the assembly from
+the virtually cyclic family. We also write $a_G(R)$
+for a ring coefficient.
+
+\begin{prop}
+For each countable discrete group $G$ there is
+a countable $G$-ring $R_G$ with involution generated
+as a unital $G$-ring with involution by two elements,
+one fixed by $G$. In any fixed degree $n$ the following
+are equivalent:
+\begin{enumerate}
+\item $a_G(\A)$ is injective on $\pi_n$ for all
+such $\A$.
+\item $a_G(R_G)$ is injective on $\pi_n$.
+\end{enumerate}
+The equivalence also holds with surjectivity or
+bijectivity in place of injectivity, integrally
+or after localization, and with any fixed spectrum
+parameter smashed on both sides. For arbitrary
+$G$ the reduction to one ring holds without the
+countability or two-generator bound.
+\end{prop}
+The reduction in fact works for any fixed family.
+Two generators allow the translates and adjoints
+of the second generator. There is no claim of a
+finite presentation for this universal ring.
+The construction uses no inheritance of injectivity
+by passage to a quotient coefficient.
+
+\subsection{Direct summands after one controlled direction}
+Let $\Cat\to\D$ be fully faithful with involution,
+and suppose every object of $\D$ has an additive
+complement making the sum isomorphic to an object
+in the image. No form on the complement is required.
+Then
+\[
+                        \LL(\Cat)\to\LL(\D)                   \tag{1}
+\]
+is an equivalence. Here is a proof keeping track of
+the decoration. Use the stages $C_s(-)$ over
+$\mathbb R^s$ of \cite[Definition 4.16]{CP} for $s\ge1$.
+The controlled functor is fully faithful. For
+$Z$ in $C_s(\D)$ choose pointwise complements
+$W$ with $Z\oplus W\simeq P$ in the image of
+$C_s(\Cat)$, using zero off the support.
+These isomorphisms have propagation zero.
+
+First use only the nonnegative half of the last
+coordinate. If $T$ is unit outward translation,
+there is a controlled isomorphism
+\[
+ Z\oplus\bigoplus_{j\ge1} T^j P
+                       \ \cong\ \bigoplus_{j\ge0} T^j P.       \tag{2}
+\]
+Indeed combine $T^j Z$ with $T^{j+1}W$
+at the $j$-th copy. This moves the complementary
+part by one, with the same bound on the inverse.
+The repeated sums exist positionwise since the
+support is in the chosen half-space and is
+locally finite there. Use translation by minus
+one on the strictly negative half. Taking both
+isomorphisms gives (2) in the sense that $Z$
+becomes an image object after addition of an
+image object. This argument does not turn the
+whole controlled category into a flasque one.
+
+A finite chain complex can now be made termwise
+in the image up to isomorphism by adding
+contractible disks on the stabilizing objects
+from (2), one disk per term. Extra image summands
+in adjacent degrees do not change the assertion.
+Transport quadratic structures along these
+chain equivalences, using adjoints on the dual
+factor. Full faithfulness lifts every structure,
+identity and homotopy witness on the new terms.
+
+For a bordism whose boundary is in the image
+perform the same operation on its target and
+compose the incoming map with the stabilization.
+The relative quadratic structure is transported by
+that map, leaving the given boundary fixed. For clarity, (2) also gives the $K_0$ hypothesis used here.
+Surjectivity follows by taking differences. Any equality
+in the split Grothendieck group is witnessed by adding a
+common summand. Stabilize that summand by (2) and lift the
+resulting isomorphism by full faithfulness to get injectivity.
+This is the stable cofinal case of \cite[4.17]{CP}. It proves
+equivalence on the free-decorated $\mathbf L^h$
+spectra at every positive stage. In the controlled
+homotopy colimit the maps are induced by the given
+functor. The stabilizing choices prove equivalence
+only and need not intertwine transitions. This proves
+(1). In particular no identification at the initial
+free stage or assumption on negative $K$-groups
+enters the proof.
+
+\subsection{A split unitization on every orbit}
+Use strict models with duality and strict commuting
+$G$-action. For coherent data one can first use
+formal objects $(g,\epsilon,A)$ evaluated at
+$g_*(*^\epsilon A)$, $\epsilon=0,1$. Use the
+original morphisms between evaluated objects.
+Translation and switching the bit act on entries
+via the action, duality and their comparison
+isomorphisms at the endpoints. The coherence
+identities give the strict relations. Evaluation
+is an equivalence with the given comparisons,
+including after adjoining transport labels.
+Use ordered lists for all finite sums.
+
+Let $I$ be the ring of matrices with finite total
+support on the objects of $\A$, with entries
+$I_{BA}=\operatorname{Hom}_{\A}(A,B)$ and usual
+composition of matrices. Its involution takes
+the entry at $(B,A)$ to the adjoint at $(A^*,B^*)$.
+The group translates labels and entries.
+Use $S=\Z\ltimes I$ with the added central unit.
+Write $e_A$ for the diagonal object idempotent,
+$e_F=\sum_{A\in F}e_A$ for finite $F$ and
+$p_F=1-e_F$ for $F$ closed under duality.
+The category $\B$ uses finite lists of the
+idempotents $e_A,p_F$, with entries $q S p$
+from $p$ to $q$. Its dual sends $e_A$ to
+$e_{A^*}$ and fixes $p_F$. It includes the
+free category via $p_\varnothing$.
+
+For any $G$-set $V$ form the transport categories
+with positions in $V$ and finite label sums.
+Objects of $\B*_G V$ are summands of finite
+free lists there: take complements at the same
+position, enlarging finite sets to be closed
+under duality for single $e_A$'s. The free
+inclusion is full since the label entries at
+the units are unchanged. Thus (1) applies at
+each orbit and at the point. In particular
+the resulting arrow is $a_G(S)$.
+
+The full subcategory of atom lists $e_A$ on
+$V$ is the transport category for $\A$ up to
+finite sums. Indeed $e_B S e_A$ is exactly
+the original group of morphisms, including when $A=B$: multiplication by an integer on the identity is already an original endomorphism. At label $g$ the corner is $e_B S e_{gA}$. A single $e_A$ need not be self-adjoint. Consider the quotient sending atoms
+to zero and each $p_F$ to rank one with integer
+entries taken by augmentation $S\to\Z$.
+A scalar between complements lifts at each
+label $g$ by the scalar multiple of
+$p_{F'} p_{gF}$, with $F'$ the target deletion.
+The kernel consists of finite entries from $I$.
+They factor through atom lists by cutting out
+finitely many objects in source and target,
+using $g^{-1}$ to pull back source cuts.
+One may enlarge every cut to be closed under
+duality. Conversely entries through atoms have
+zero augmentation.
+
+Here the cut off a $p_F$ uses a finite
+duality-stable set $F'\supset F$. The selected
+part consists of the atoms of $F'-F$, and
+the remainder is $p_{F'}$. The comparisons
+are the orthogonal matrix decompositions
+with the duality sending a cut of $A$ to
+the cut of $A^*$. Choices per occurrence are
+directed by union, respect concatenation and
+capture any finite family of incident maps.
+Thus this is a Karoubi filtration at all
+positions, with quotient equivalent to the
+transport category of free integers. There
+is a section using $p_\varnothing$ and scalar
+entries, compatible with transport, duality,
+orbit maps and collapse.
+
+By ultimate localization \cite[5.1]{BL} and the
+section we have an equivalence of arrows
+\[
+               a_G(S)\ \simeq\ a_G(\A)\oplus a_G(\Z).         \tag{3}
+\]
+All morphisms and splittings used here precede
+passage to the derived cellular coend.
+The cuts use individual finite label sets in
+the orbit categories. In the cofinality argument the control
+was applied \emph{after} forming a transport
+category. There is no exchange of a crossed
+category with an infinite controlled matrix
+category.
+
+\subsection{Presentations and a single ring}
+Every $G$-ring with involution is a filtered
+colimit of rings with a finite presentation in
+this same algebraic language. More explicitly
+start from the free ring with variables indexed
+by all translates of the chosen generators
+and their formal adjoints. Impose the given
+group law by translation of the index and
+the involution by switching the adjoint bit
+and reversing words. Take finite generator
+lists from the desired ring and finite lists
+of relations true there, imposing all their
+translates and adjoints. Order these data
+by enlargement. Surjectivity and injectivity
+of the colimit presentation follow because
+each element has a name and each equality
+uses a single finite relation. Maps need
+not be injective at intermediate stages.
+
+For free matrix categories the entire orbit
+diagram commutes with this filtered colimit.
+Each list, label support and equality occurs
+at a finite stage. Use \cite[5.1(iv)]{BL} and the
+derived coend for the source. Smashing with
+any fixed spectrum preserves this argument.
+Exactness of filtered colimits on groups and
+(3) reduce all three properties to the
+finitely presented rings. For arbitrary $G$
+use the unitization of the direct sum over
+a set of all such presentations. Each nonzero
+ring occurs as a unital direct factor by
+its fixed central self-adjoint idempotent.
+The next subsection compresses the generators
+when the presentations can be enumerated.
+
+\subsection{Two generators}
+For countable $G$ enumerate the finite
+presentations by $R_j$, $j\ge1$, allowing
+repetition. Choose distinct integers $d_j\ge2$
+strictly increasing and at least the number
+of generators of $R_j$. In
+$\prod_j\Mat_{d_j}(R_j)$ use the componentwise
+action and the adjoint transpose. Take two
+elements
+\[
+       S_j=\sum_{l=1}^{d_j-1}E_{l+1,l},\qquad
+       D_j=\operatorname{diag}(r_{j1},\ldots,r_{jd_j}),
+\]
+where the diagonal is the generating tuple padded
+with zeroes. Let $R_G$ be the unital subring
+generated by $S=(S_j)$, $D=(D_j)$, their
+translates and their adjoints. The shift is
+fixed. This ring is countable by finite words.
+
+Set $P=1-SS^*$ and $Q=1-S^*S$. They select
+the first and last entries within each block.
+For each $j$ the word
+\[
+             p_j=P(S^*)^{d_j-1}Q S^{d_j-1}P                  \tag{4}
+\]
+is $E_{11}$ in the $j$-th block and zero
+elsewhere. In a shorter block the shift
+vanishes and in a longer block it misses
+the final projection. Hence
+$S^{a-1}p_j(S^*)^{b-1}$ gives every matrix
+unit in that block in isolation. Multiplying
+the diagonal between such units and using
+translates and adjoints generates all
+entries of $R_j$ there. Thus the block unit
+$c_j$ lies in $R_G$ and
+\[
+       R_G\cong\Mat_{d_j}(R_j)\times (1-c_j)R_G
+\]
+with both factors invariant under the action
+and involution. A zero ring, if admitted in
+the enumeration, contributes only a zero
+arrow and may be ignored.
+
+For a product of two unital $G$-rings every
+pair of free modules is a summand of one of
+common rank. The free functor to the paired
+category is full on its image, also at
+transport positions. Apply (1) at each
+orbit to identify the arrow for the product
+with the sum of the two arrows. To spell
+out the splitting at transport positions,
+a list of pairs can be replaced by the union
+of the lists of the separate factors with
+zero in the other factor. The original
+positions are retained. Morphisms split
+since a pair of finite label sets has finite
+union. The same argument applies to the
+central factors of the presentation argument.
+
+Finally the flattening from free matrices
+over $\Mat_{d_j}(R_j)$ to free matrices over
+$R_j$ preserves adjoint transpose and the
+action. It is fully faithful also on every
+orbit, and every object is a summand by
+padding each rank to a multiple of $d_j$
+at its position. Use (1) again. It follows
+that for each $j$ the arrow of $R_j$ is a
+retract of the arrow of $R_G$. This finishes
+the proof of the proposition.
+\qed
+
+\paragraph{Scope.}
+The ambient countable product in the two-generator construction
+is only used for defining two ring elements.
+We never apply $\LL$ to that product in an
+attempt to compute the product of its values.
+The assertion is about each isolated central
+factor, with the residual factor retained.
+In particular nonzero behavior on the
+residual ring has not been excluded.
+For $G$ uncountable the unitized sum in
+the presentation argument has cardinality at most
+$\max(\aleph_0,|G|)$.
+
+\section{A test independent of the group}\label{group}
+Throughout use $\LL$ over the integers, the
+virtually cyclic family including type II, and all
+small additive categories with compatible group
+action and involution. There are a fixed two-generator
+group $\Om$, a countable unital $\Om$-ring $R_*$ with
+involution and a fixed arrow
+\[
+                     a_*:S_*\to Y_* =\LL(R_*\rtimes\Om).
+\]
+Here $S_*$ denotes the spectrum, and $a_*$ is the
+ordinary virtually cyclic assembly for this ring action.
+The crossed ring is generated by four elements
+as a unital ring with involution.
+\begin{prop}
+\leavevmode
+\begin{enumerate}
+\item Universal injectivity, meaning all groups,
+all coefficients and all degrees, is equivalent
+to injectivity of $\pi_0 a_*$.
+\item Universal surjectivity, universal isomorphism,
+and surjectivity of $\pi_0 a_*$ are equivalent.
+
+\end{enumerate}
+\end{prop}
+\subsection{The group}
+Let $H$ be the free product over all finite presentations
+of groups, one group per presentation. A finite
+presentation here means finitely many generators and
+relators, with no finiteness requirement on the group
+presented. The set is countable and so is $H$.
+Use a sequence $h_i$, $i\ge1$, generating $H$,
+for instance the concatenated generator lists.
+Start with $B=H*F(a,b)$ and set
+\[
+ u_i=a^{-i}ba^i\ (i\ge0),\qquad
+ w_0=a,\qquad w_i=b^{-i}ab^i h_i\ (i\ge1).
+\]
+Both families freely generate their subgroups.
+For the first, in a reduced product of nonzero
+powers with successive indices distinct, the
+intervening $a$ powers are nonzero and no $b$
+runs cancel. For the second project away $H$
+and use the same argument with $a,b$ exchanged.
+Define
+\[
+                \Om=\la B,t\mid t u_i t^{-1}=w_i,\ i\ge0\ra .
+\]
+For an elementary embedding check, act on
+$B\times\mathbb N$ by left translation. On restriction
+to either free subgroup there are countably infinitely
+many free orbits. Match these orbits and intertwine
+their regular actions by $u_i\mapsto w_i$ using
+a permutation of the set. This represents $t$,
+so the action extends and $B$ embeds. Now
+$a=tbt^{-1}$, and each $h_i$ is recovered by the
+$i$-th relation. Thus $b,t$ generate $\Om$.
+In particular it contains every finitely presented
+group, not just torsion-free ones.
+
+Use $R_*=R_\Om$ from Section~\ref{ring}, enumerating the finite
+presentations in the language of $\Om$-rings with
+involution. One may use words on $b,t$ and their
+inverses for the translates, allowing repetitions
+in the enumeration. There is no need to decide
+equality in $\Om$.
+
+Together with $b,t$ the two generators of the preceding section
+generate the entire crossed ring with involution:
+adjoint gives inverse group letters and conjugation
+gives translates, with the inverse convention if
+right actions are used. The matrix category of the
+crossed ring identifies with the integrated category
+at the point. The action is generally nontrivial
+and is part of the specification.
+
+\subsection{Passing to subgroups}
+For $J\le G$ and any $J$-coefficient $\A$, use
+the induced $G$-coefficient, finite-support sums
+over $G/J$ of copies of $\A$. With representatives
+$r_v$ of the cosets, $g$ transports from $v$ to
+$gv$ by $(r_{gv}^{-1}g r_v)_*$. The cocycle identity
+and compatibility with duality give the action.
+Take $r_J=1$. For any $G$-set $V$ the full
+subcategory of its integrated lists on the single
+coefficient tag $J$ is exactly the integrated
+category for $J$ on $V|_J$. Indeed a label
+has to fix the tag to contribute. All other
+tags can be transported to that one by unitary
+arrows, moving also the position in $V$.
+This equivalence is natural under position maps.
+
+On passing to the equivariant cellular theory
+the resulting assembly for $G$ is the assembly
+for $J$ on the restricted family, since $G$-orbits
+split on restriction into $J$-orbits and the
+transport theory of a disjoint union is a wedge.
+For an infinite set of orbits use finite lists
+and \cite[5.1(iv)]{BL}. The space $E_{\VC}G$ restricts
+to a model for $E_{\VC}J$. Thus all-coefficient
+injectivity or surjectivity in a fixed degree
+passes to subgroups, including with localization.
+The ring reduction and the embedding above now give the desired degree-zero
+property for every finitely presented group
+from that property on $a_*$.
+
+\subsection{Noninjective filtered diagrams of groups}
+We give details of continuity on the source since
+homology of a free classifying space would miss
+the virtually cyclic stabilizers. Let $G=\operatorname{colim}G_j$
+over a directed poset with arbitrary group maps.
+Use any fixed strict $G$-coefficient $\A$ and
+its pullbacks. The claim is
+\[
+         \operatorname*{colim}_j a_{G_j}(\A|_{G_j})
+                                            \simeq a_G(\A)    \tag{5}
+\]
+using colimits of arrows of spectra.
+For the target, transport entries are finite
+sums of labels and all equalities between a
+finite number of labels hold at a common
+stage. An entry in the limit can be lifted
+by lifting its labels since the action already
+factors through $G$. Finally, if terms of a
+sum merge, the same merger holds at a common
+stage. Apply \cite[5.1(iv)]{BL}.
+
+For the source use the homotopy colimit over
+$\Or_{\VC}G_j$ of the integrated spectra.
+A group homomorphism $\alpha$ takes $G_j/V$
+to the orbit of $\alpha(V)$ and takes transport
+labels and positions to their images. Its
+pushforward on lists uses the same order and
+sums entries on coincident labels. Since the
+action is by restriction, composition and the
+transported adjoint are preserved. The maps
+are compatible with the projections to the
+target. Every image subgroup is still virtually
+cyclic.
+
+Each virtually cyclic subgroup $V$ of $G$
+is finitely presented. For the infinite case
+take a finite-index normal cyclic subgroup by
+taking the core of an infinite cyclic subgroup
+of finite index. A generator, finitely many
+coset representatives, conjugation rules and
+a finite multiplication table with powers of
+the generator present the group by reduction
+to normal form. Hence its inclusion lifts to
+a homomorphism into a stage by lifting the
+finite data and moving up to impose the relators.
+The lift is injective as its composite is the
+inclusion.
+
+Two lifted subgroup objects with the same
+limiting image agree at some stage: write each
+of the finitely many generators of each image
+as a word in the other generators and impose
+these equalities at a higher stage. An orbit
+map is a coset subject to a conjugate-inclusion
+condition. This uses only the finitely many
+generators of its domain stabilizer, with
+membership witnessed by words in the target
+stabilizer. Equality of two such maps is also
+witnessed by one membership. Thus every finite
+string of arrows and every finite comparison
+of strings occurs at a common stage.
+
+For an orbit starting at some stage, its
+successive position sets have colimit the orbit
+of the limiting subgroup, by the same coset
+criterion. Its integrated categories have the
+correct filtered colimit as well. Besides the
+target argument on labels one has only finitely
+many position equations on any finite list
+of entries. These too hold at a common stage.
+The comparison to the limit is fully faithful
+and essentially surjective, with the same
+duality. This also covers an infinite cyclic
+image becoming finite.
+
+In simplicial replacement degree $k$ the bar
+construction is a wedge over strings of length
+$k$ of the spectrum at the initial orbit.
+The preceding checks give the limiting wedge.
+Explicitly, on homotopy groups, an element
+uses finitely many strings. Coincident strings
+are first identified at a common stage and
+then their coefficient equality or zero is
+achieved at a later stage. This proves
+injectivity as well as surjectivity of the
+comparison of wedges. Filtered colimits
+commute with realization, proving (5).
+
+Present any group by a set of generators and
+relations and use finite subsets of both,
+enlarging generators to include all letters
+in the chosen relators. This writes it as such
+a colimit of finitely presented groups. Thus
+the degree-zero assertion passes to every
+group by exactness of filtered colimits.
+No compatible choices of inverses or splittings
+of the assemblies were involved.
+
+\subsection{Conclusion}
+Assume injectivity of the specified degree-zero homomorphism.
+By the ring reduction, induction and continuity just proved, every
+group has degree-zero injectivity for every coefficient. The torus
+splitting gives injectivity in all degrees. If the specified
+map is surjective, the same reductions give surjectivity in degree
+zero for every group and coefficient. Applied to the controlled
+coefficients of Section~3 this implies assembly is an equivalence.
+The reverse implications follow by specialization.
+
+For clarity, one may take the enumeration in the ring construction
+to run over all finite lists of relations in the symbols for the
+two group generators, their inverses, the ring generators and their
+adjoints. The group is fixed before any ring is chosen. The reduction
+does not require a finite presentation of either universal object.
+In particular the single map still contains the entire virtually
+cyclic orbit diagram of the chosen group.
+\qed
+\input{references}
+\end{document}
