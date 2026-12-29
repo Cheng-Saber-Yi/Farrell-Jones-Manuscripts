@@ -1,0 +1,822 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools,mathrsfs,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\topic}[1]{\section{#1}}
+\renewcommand{\paragraph}[1]{\par\smallskip\noindent\textbf{#1}\ }
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}\newcommand{\A}{\mathcal A}\newcommand{\E}{\mathcal E}
+\newcommand{\F}{\mathcal F}\newcommand{\C}{\mathcal C}\newcommand{\Q}{\mathcal Q}
+\newcommand{\HH}{\mathbf H}\newcommand{\VC}{\mathrm{VCyc}}
+\newcommand{\Fin}{\mathrm{Fin}}\newcommand{\Ell}{\mathrm{Ell}}
+\newcommand{\Un}{\mathrm{UNil}}\newcommand{\LL}{\mathbf L^{\langle-\infty\rangle}}
+\newcommand{\cof}{\operatorname{cofib}}\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\colim}{\operatorname*{colim}}\newcommand{\Or}{\mathrm{Or}}
+\newcommand{\ang}[1]{\langle #1\rangle}\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\M}{\mathscr M}\newcommand{\B}{\widehat{\C}}
+\newcommand{\w}{\widehat}\newcommand{\Th}{\Theta}
+\newcommand{\tm}{\mathsf t}\newcommand{\sm}{\smallskip}
+\newcommand{\link}[3]{\href{https://arxiv.org/pdf/#1\#page=#2}{#3}}
+
+\title[Tree retractions and quadratic assembly]{Tree retractions and finite-order classes in integral quadratic assembly}
+\date{}
+\begin{document}
+\begin{abstract}
+We construct a retraction of the map from the homology of a tree to that of a point, on the orbit diagram for a fixed group. We use it to separate relations between different axes and to isolate the joint kernel that can remain over one axis. Applications include classes with identical ellipticity on every ambient tree, a computation of the Moore boundary for the interchange of two reflections, and descent of specified paths along finite covers.
+\end{abstract}
+\maketitle
+Fix a discrete group $G$ and a small additive $G$-category $\A$ with compatible involution. Use integral ultimate lower quadratic $L$-theory in every integer degree. All restrictions include the action and duality. Write $H(W)=\HH^G(W;\LL_\A)$ and abbreviate $H(E_{\F}G)$ by $H(\F)$. In the diagram
+\[
+  Z=H(\Fin)\xrightarrow{a} X=H(\VC)\xrightarrow{\mu}Y=H(*) ,
+  \qquad b=\mu a ,
+\]
+put $U=\cof a$, $V=\cof b$, $u:U\to V$ and $T=\cof\mu$. All spectral operations are derived.
+
+The main result is Theorem~\ref{tree}. Its normalization is the step that permits a comparison of family pairs in Theorem~\ref{block}. We use the two inclusions of the finite family into the virtually cyclic family and into a point throughout. An injectivity assertion for $u$ still leaves an ordinary kernel to check. The last two sections give separate tests for order and for descent of paths in this same classical theory. None of the criteria establishes unconditional injectivity for all groups.
+\topic{Two independent checks on the source}
+For any two composable arrows $Z\xrightarrow{a}X\xrightarrow{\mu}Y$, pasting pushouts gives
+\[
+     (Y\amalg_Z0)\amalg_{X\amalg_Z0}0\simeq Y\amalg_X0,\qquad
+     0\to\cok\mu_n\to \pi_n T\to\ker\mu_{n-1}\to0 .
+\]
+In particular $\cof u\simeq T$. Put $D_n=\ker b_n/\ker a_n$ and identify it with $\im a_n\cap\ker\mu_n$ by applying $a_n$. The exact sequences are
+\begin{equation}\label{ordinary}
+\begin{split}
+0&\to D_n\to\ker\mu_n\to\ker u_n\to0,\\
+0&\to\cok\mu_n\to\cok u_n\to D_{n-1}\to0 .
+\end{split}
+\end{equation}
+Indeed an element of $\ker u_n$ has zero boundary in $\pi_{n-1}Z$. Its lift to $X$ maps to $b_n z$ and can be corrected by $a_n z$. The ambiguity is exactly $D_n$. A point class whose relative image is in $\im u_n$ comes from $X$ by the same lift and correction. The connecting map on the second row is the boundary to $\pi_{n-1}Z$ modulo $\ker a_{n-1}$. Its image and kernel follow by lifting once along $U$ and then along $Y$. These arguments also apply to an elliptic base with the same $Z$.
+
+\paragraph{Commensurability.}
+For infinite virtually cyclic groups take $H\sim K$ when $H\cap K$ is infinite. Every infinite subgroup of an infinite virtually cyclic group has finite index, so this relation is transitive. Choose representatives $c$ of conjugacy orbits of classes. Put $N_c=\operatorname{Stab}_G(c)$ and
+\[
+ P_c=\cof\big(H^{N_c}(\Fin)\longrightarrow H^{N_c}(\Fin\cup c)\big).
+\]
+Here $H^D$ and $\HH^D$ both denote spectrum-valued homology with the restricted coefficient and the class is taken inside $N_c$. The actual inclusions give
+\begin{equation}\label{lw}
+                        \bigvee_c P_c\simeq U .
+\end{equation}
+Induce each pair up from $N_c$ and attach the large member to $E_\Fin$ along the small one by cylinders. A finite subgroup sees equivalent fixed attachments. An infinite virtually cyclic subgroup sees one contractible component since its class fixes the coset uniquely. This proves the assertion by [LW, 2.3] or directly by excision. It also works for any union of classes over $\Fin$. A class containing only type I members contributes zero by [BFL, 7.14] on these subgroups and cellular transitivity. Type II means finite-by-infinite-dihedral. We make no splitting assumption on that extension.
+\topic{Local finiteness of edge groups}
+Let $G$ be the fundamental group of a connected graph of groups, with vertex groups $B_v$ and locally finite edge groups $E_e$. Here every finite subset of an edge group generates a finite group. Use its Bass--Serre tree $S$ without inversions. Write $\E=\Ell(S)$ for the subgroups fixing a vertex and $\mathcal R=\E\cup\VC$. We prove the comparison $H(\mathcal R)\to Y$ by approximating the edge relations.
+
+\paragraph{The system.}
+Fix a maximal tree in the graph. Keep every vertex group and all stable letters. Replace $E_e$ by a finite subgroup $C_{e,i}$ at both ends, using the two original embeddings. Choose $C_{e,i}=1$ off a finite set of unoriented edges. These choices form a directed set by taking the generated subgroups componentwise. The induced maps $G_i\to G_j$ and $\phi_i:G_i\to G$ preserve generators and are surjective. Every final relation occurs at a stage. The presentation therefore computes $\colim_i G_i=G$ without any injectivity of the bonding maps.
+
+\paragraph{The family.}
+At a stage the edge stabilisers are finite. By [Kn, A(b)] the family is $\Ell(S_i)\cup\VC(G_i)$. Indeed a pointwise end-pair stabiliser acts on the line by translations with finite kernel. Index-two enlargement allows reversals. A finite extension of an elliptic subgroup has a finite orbit and fixes the centre of its finite hull after subdivision. Conversely a nonelliptic virtually cyclic subgroup has a normal finite-index infinite cyclic subgroup acting by translations, so preserves its axis. The argument works unchanged for any subgroup acting on $S_i$. Thus the small family assembles for each subgroup, with its restriction.
+
+Every member of the small family has image in $\mathcal R$. To enlarge it to $\phi_i^*\mathcal R$, take the product of the two classifying spaces. Projection to the smaller one is an equivalence on all fixed spaces. Projection to the larger one is a homology equivalence by the assertion just proved on each stabiliser of its cells. This verifies the actual pullback hypothesis in [Kn, 1.9].
+
+\paragraph{Why the enlargement matters.}
+In $L*L\to L$ given by folding an infinite locally finite group, use the graph with both vertices and final edge equal to $L$ by identity maps. The final family is all subgroups. At the stage with trivial edge the entire free product is neither elliptic nor virtually cyclic. Thus even this system need not have equality of the two families.
+\topic{The limit and the vertex decomposition}
+\paragraph{Independent passage to the limit.}
+For a $G$-orbit $R$, the pullback $\phi_i^*R$ is transitive. Its transport category with coefficient $\phi_i^*\A$ has the same finite lists of labelled objects at every stage. Each transport arrow in the limit lifts, and equality of two labels in the limit holds at a later stage. Homomorphism groups are finite matrices of finite sums of such arrows with entries in $\A$. Coefficients on identified labels agree because the action is restricted from $G$. Composition and duality pass to the limit. Thus [BL, 5.1(iv)] gives
+\[
+ \colim_i \HH^{G_i}(\phi_i^*R;\LL_{\phi_i^*\A})\ \simeq\ H(R).
+\]
+The map on each stage is relabelling by the quotient on arrows. It is natural for orbit maps and for the stage maps. Extending over $G$-cells by colimits gives the same formula for all $G$-CW complexes. Indeed each pullback cell is still a single orbit cell, so the orbit formula computes its homology by the same cellular diagram. Apply this to $E_{\mathcal R}G$ and the point. This proves the needed relative equivalence directly. Absolute directed-colimit closure alone would not justify the family step.
+
+\paragraph{The two pushouts.}
+Let $\mathcal L$ consist of finite groups and nonelliptic virtually cyclic groups. It is a family since an infinite subgroup of such a group cannot fix a vertex. Attach $\mathcal L$ over $\Fin$ to $\E$ in the target and to $\E\cap\VC$ in the source. These family unions are pushouts by the fixed-set test. Subtracting $Z$ gives on both sides the same summand $P_{\rm hyp}$, the wedge in \eqref{lw} on nonelliptic classes. On the base use the tree, multiplied by $E_\Fin$ or $E_\VC$ where appropriate. This computes the relative base by gluing the relative vertex spectra along the relative edge spectra.
+
+For a locally finite edge group $\VC=\Fin$ and absolute assembly holds by [BFL, 1.6] applied to its finite subgroups. Thus both $U(E_e)$ and $V(E_e)$ vanish. On the indicated inclusions excision gives
+\begin{equation}\label{lf}
+ u(G)\simeq\left(\bigvee_v u(B_v)\right)\vee\operatorname{id}_{P_{\rm hyp}},
+ \qquad T(G)\simeq\bigvee_v T(B_v).
+\end{equation}
+Every infinite elliptic virtually cyclic subgroup fixes a unique vertex, since a subgroup fixing an edge lies in a torsion group. An infinite intersection forces that same vertex. This also checks the indexing of the vertex terms. No conclusion about the absolute kernel has yet been inferred from the wedge of defects.
+\topic{The orbit diagram and the aim of the transfer}
+Now let $S$ be \emph{any} nonempty simplicial $G$-tree without inversions. Choose an invariant orientation by choosing one orientation per geometric edge orbit. Use sets $S_1,S_0$ of edges and vertices and endpoints $p_0,p_1$. A tree with inverted edges can first be subdivided. No local finiteness of the tree or isotropy is assumed.
+
+For an orbit spectrum $F:\Or G\to\mathrm{Sp}$ set
+\[
+ (\mathsf D F)(R)=\HH_F^G(R\times S),\qquad
+                 \epsilon_F:\mathsf D F\longrightarrow F.
+\]
+Here $\epsilon$ is projection and $\HH_F$ is the colimit extension from orbits by equivariant cells. We use $F(R)=\LL(\C(R))$, where $\C(R)$ is the finite-list transport category. Its objects are lists of pairs $(r,A)$ and a matrix entry from $(r,A)$ to $(s,B)$ is a finite sum over $g$ with $gr=s$. In right-action conventions the coefficient of $g$ is a map $A\to g^*B$. Composition uses pullback and product of arrows. The dual entry at $g^{-1}$ uses $(g^{-1})^*$ on the dual map, as well as matrix transpose. We use a strict model via [BT, proof of 0.12, 9.4 and 10.7]. This replaces the whole coefficient diagram by an equivalent one. A nontrivial action on the duality is retained.
+
+For arbitrary discrete $G$-sets $R$, $\LL(\C(R))$ is still $\HH_F^G(R)$, by the sum over orbits [BT, 11.2]. The comparison is natural by the maps on individual orbit summands. Hence $\mathsf D F$ is computed as the homotopy coequalizer of the two endpoint maps of the finite categories after $\LL$.
+
+\begin{thm}\label{tree}
+There exists a map $\sigma:F\to\mathsf D F$ of orbit diagrams with $\sigma\epsilon_F\simeq1$. Consequently for all $G$-CW complexes $W$ the maps
+\[
+ H(W\times S)\longrightarrow H(W)
+\]
+have a simultaneous spectral left inverse natural in $W$.
+\end{thm}
+The proof occupies Sections 5--7. The whole diagram is needed. A left inverse at $W=*$ would not control the specified homotopies used to pass to the relative map. Simplicial actions are treated with equivariant CW models and products in compactly generated spaces. We do not require a natural choice of a fixed vertex for every elliptic subgroup or make a claim about morphisms between different trees.
+
+\topic{Finite matrices and unitary paths}
+For a $G$-set $D$, enlarge $\C(D)$ to $\B(D)$ by allowing lists indexed by sets of size at most an infinite cardinal $\kappa\geq |S_0|+|S_1|$. Use a small model, for example ordinal-indexed lists with ordinal concatenation and fixed enumerations of the two tree sets. Retain finite sums of transport arrows per entry and require row and column finiteness. This permits multiplication and transpose with the same involution. Relabelling a $G$-set keeps all indices, even on a noninjective map. Let $\Q(D)$ be the quotient by the ideal of maps factoring through finite lists.
+
+\begin{lem}\label{kar}
+The ideal consists of matrices with finitely many nonzero entries. Relabelling preserves the fibre sequence
+\[
+      \LL\C(D)\xrightarrow{i}\LL\B(D)\xrightarrow{q}\LL\Q(D).
+\]
+Its zero homotopy on finite lists uses their canonical isomorphism to zero in the quotient.
+\end{lem}
+\begin{proof}
+Maps out of finite lists meet finitely many rows and maps into finite lists meet finitely many columns. Conversely restrict a finite matrix to its finite row support. Finite subsets of the indices give directed decompositions into a finite part and its complement through which all these maps factor in the appropriate direction. These decompositions are compatible with direct sum and transpose. This is a Karoubi filtration. Apply [BL, 5.1(ii)]. The quotient restricted to finite lists factors through a category of zero objects with unique arrows. This gives the indicated natural nullhomotopy.
+\end{proof}
+
+\paragraph{Two coherence conventions used below.}
+A unitary natural isomorphism between duality preserving functors gives a path on $\LL$. For a string of such isomorphisms use the category of copies $(A,j)$ of each object, $0\le j\le k$, with the same hom groups as downstairs, duality keeping $j$. Projection is an equivalence. On a mixed arrow transport the value of the first functor by the specified source and target isomorphisms. Unitarity makes this a functor with duality. The inclusions at the tags have a contractible space of inverses to the projection after applying $\LL$. Equivalently the categories of copies over all simplices map levelwise equivalently to the constant diagram. They give compatible paths for composition and commuting squares by [BL, 5.1(iii)]. More explicitly, the copied categories are the products with the indiscrete groupoids on finite ordinal sets, with duality inverting the arrows of these groupoids. For an order map use the corresponding relabelling. The projections form a levelwise equivalence to the constant object. Evaluations on all copies are compatible with faces by composition of the given isomorphisms, and with degeneracies by insertion of identities. This avoids choosing unrelated homotopies on single edges. The construction works objectwise on diagrams with natural isomorphisms throughout. For example, two equal composites of unitary transformations out of one functor give a square by taking the category of copies indexed by the four corners. The comparison lives in the functor category, so the paths apply to the entire incidence diagram.
+
+\topic{The two transfers and their prescribed difference}
+Finite direct sums of functors induce addition on spectra coherently. Indeed $\LL(\mathcal B^k)\simeq\LL(\mathcal B)^k$ by projections, using the split filtration by factors. The sum functor restricts to the identity on each factor up to the unit isomorphisms, so gives the fold. Coherence follows by testing a map from this finite coproduct on the inclusions, using the same unitary paths there. All sums below use fixed orders and the zero summand is omitted using its canonical unit. For precision, on a fixed diagram the restriction from maps out of
+a finite coproduct to the product of the mapping spaces is itself an
+equivalence of spaces. Specifying the restrictions with their
+identifications thus leaves a contractible fiber. The unit and
+reordering homotopies have the required restrictions by the category
+of copies above, including on composable strings. No infinite sum of
+maps of spectra is used.
+
+For $j=0,1$ the full transfer $T_j:\C(R)\to\B(R\times S_j)$ repeats each letter $(r,A)$ once at every $s\in S_j$. A transport summand $g$ acts by $s\mapsto gs$ with its original coefficient. These are additive functors preserving the involution, natural for every orbit map. Their matrices are row and column finite because the input has finitely many transport summands and each $g$ permutes the index set.
+
+Fix a vertex $o$ temporarily. Write $S_1^+$ for edges with $p_1$ farther from $o$ and $S_1^-$ for the rest. Compress $T_1$ to each part on the source and target of each matrix, then pass to $\Q$. Denote these assignments by $T^+,T^-$.
+
+\begin{lem}\label{trans}
+These compressions are functors with involution in the quotient. There are unitary natural isomorphisms there
+\begin{equation}\label{pair}
+ qT_0\simeq p_0 T^-\oplus p_1 T^+,\qquad
+ qT_1\simeq T^-\oplus T^+ .
+\end{equation}
+They commute with orbit relabelling.
+\end{lem}
+\begin{proof}
+Changing the root from $o$ to $go$ changes the farther endpoint precisely on the finite segment between them. For each label the omitted cross-block entries are finite. The defect of multiplication is a sum of products through these cross-blocks and is finite by row and column finiteness. Adjoint interchanges the two indices and inverts the transport, so compression respects it. The second isomorphism is reindexing. For the first, pair every edge with its farther endpoint, obtaining all vertices except $o$. On each input list the omitted root is finite. The matching is a permutation off a finite part, unitary modulo that ideal. Naturality on a summand $g$ fails before taking the quotient only on the finite path and root exceptions just described. The choices do not involve $R$. In particular for $R\to R'\to R''$ the row and column indices remain in place, the transport labels are unchanged and the reindexings agree with those for the composite. Distinct object labels may coincide after relabelling, but their indices are never identified.
+\end{proof}
+
+\topic{Lifting the difference and checking the root}
+Write $\Th,\widehat\Th,\Th^q$ for the homotopy coequalizers of $p_0,p_1$ on finite, enlarged and quotient spectra, with argument $R\times S_j$. Exactness of finite colimits in spectra and Lemma~\ref{kar} give
+\[
+       \Th=\mathsf D F\longrightarrow\widehat\Th
+                     \longrightarrow\Th^q .
+\]
+Let $\iota$ denote the vertex map into a coequalizer. Form $B=\iota\LL(T_0)$ and $C=\iota\LL(p_0T_1)$ into $\widehat\Th$. In $\Th^q$ choose the path
+\begin{equation}\label{path}
+ qB \ \simeq\ \iota(p_0T^-+p_1T^+)
+      \ \simeq\ \iota(p_0T^-+p_0T^+)
+      \ \simeq\ qC .
+\end{equation}
+We suppress $\LL$ in the middle. The outer paths are \eqref{pair} and the inverse of its second identification after $p_0$. The middle is the coequalizer path from $p_1$ to $p_0$ on the positive block alone. Thus $B-C$ with \eqref{path} gives $r:F\to\Th$ in the functor category. In detail, in the mapping spectrum out of $F$ a point of the fibre is a map and a path to zero downstairs. Subtract $qC$ along \eqref{path} and use cancellation at the endpoint. The construction is natural for all orbit arrows and their composites.
+
+\paragraph{Check at one elliptic orbit $R=G/H$.}
+Choose an $H$-fixed vertex $x$ and set $x_{gH}=gx$. One can use the root $x_r$ separately at each label $r$ to compute the \emph{same} quotient path. Indeed match the two sign sets by the identity on their intersections, with inverse the transpose. The omitted sets per label lie on $[o,x_r]$, and each input list has only finitely many labels. These matchings are unitary in the quotient and are natural on all transport matrices. They commute there with both matchings of \eqref{pair} since the common edges have the same farther endpoint. For three root choices the composites equal the direct matching off a finite set, hence agree in the quotient. Applying the paths of Section 5 to these commuting squares and using naturality of the coequalizer path gives a homotopy of \eqref{path} relative to its endpoints. Here the middle slide is a path of maps out of the entire edge
+spectrum. Precomposing it with the path comparing the positive
+compressions produces the required square for that slide. Gluing to
+the two squares of unitary transformations gives the claimed relative
+homotopy, with the full vertex and edge transfers unchanged at the
+two ends. Uniform control in $r$ is unnecessary.
+
+
+\paragraph{The finite term and its sign.}
+With equivariant roots, both sign sublists are preserved by every transport. Denote their honest large transfers by $E^-,E^+$. Write $I_x$ for the finite functor placing a letter at $(r,x_r)$. Before taking the quotient there are now exact unitary identifications
+\[
+ T_0\cong i I_x\oplus p_0E^-\oplus p_1E^+,\qquad
+ T_1\cong E^-\oplus E^+ .
+\]
+Here $i$ is the inclusion of finite objects. Applying exactly the three steps of \eqref{path} upstairs, with $i I_x$ held fixed, gives a path from $B$ to $i\iota\LL(I_x)+C$. Downstairs it is \eqref{path} with the zero summand $qi I_x$ removed by its canonical contraction. The square comparing the first reindexing with its quotient commutes because the root inclusion becomes the unique zero map. The endpoint slide is constant on the root. The last reindexing concerns only edges. This proves the assertion about the prescribed path, including its zero homotopy, which is essential to the lift.
+
+Explicitly, whenever $A\to B'\to C'$ is a fibre sequence, a path upstairs from $b$ to $i(a)+c$ whose projection followed by the prescribed contraction of $qi(a)$ is $\gamma:qb\leadsto qc$ identifies $(b-c,\gamma-qc)$ in the fibre with $a$. This follows by subtracting $c$ along the path and taking the remaining tail of the projected path at each time. Applied here it gives $r_R\simeq\iota\LL(I_x)$ with positive sign. Projection from $R\times S$ is an equivalence on the orbit homology for elliptic $H$, by the $H$-equivariant contraction to $x$. The computed map is its inverse.
+
+\paragraph{Normalization on every orbit at once.}
+The map $\mathsf D r$ is an equivalence by cellularity, because the cells of $R\times S$ have elliptic stabilisers. Also $\epsilon_{\mathsf D F}$ is an equivalence, since it removes one $S$ factor from $R\times S\times S$ and the projection is a fixed-space equivalence. Here iterating $\mathsf D$ computes that product by cellular extension. Naturality gives
+\[
+ r\epsilon_F\simeq \epsilon_{\mathsf D F}\, \mathsf D r .
+\]
+This is an equivalence of diagrams. Set $\sigma=(r\epsilon_F)^{-1}r$ and extend over cells. This proves Theorem~\ref{tree}. No choice of $x$ was used to define $r$ on the orbit diagram.
+\hfill$\square$
+\topic{The actual columns and their kernels}
+Write $\E=\Ell(S)$, $\mathcal L=\Fin\cup(\VC\setminus\E)$ and put
+\[
+ X_0=H(\E\cap\VC),\quad Y_0=H(\E),\quad m_0:X_0\to Y_0,
+\]\[
+ P=\cof(Z\to H(\mathcal L)),\quad W=\cof(Y_0\to Y).
+\]
+Write $u_0:U_0\to V_0$ for $m_0$ after subtracting $Z$ from each object. Denote by $f:P\to W$ the map on cofibres from the square with top $Z\to H(\mathcal L)$, bottom $Y_0\to Y$. The homotopy comes from the family maps to the point.
+
+\begin{thm}\label{block}
+For every such action there are equivalences of arrows
+\begin{equation}\label{blocks}
+   \mu\simeq m_0\vee f,\quad
+   u\simeq u_0\vee f,\quad
+   D_n(G)\cong\ker(Z_n\to (Y_0)_n)/\ker(Z_n\to (X_0)_n).
+\end{equation}
+Here $Z_n$ denotes $\pi_n Z$, and similarly below. On $U$ the two inclusions are the actual family maps. The identification of $P$ as a summand of $X$ uses the retraction.
+\end{thm}
+\begin{proof}
+Split the coefficient diagram $F\simeq\mathsf D F\oplus F'$ by Theorem~\ref{tree}, taking $F'=\cof(\epsilon_F)$. Both projections operate simultaneously on all the family maps. Homology for $F'$ vanishes on $\E$-spaces. Thus the $\mathsf D F$ parts at $\Fin,\VC,*$ are $Z,X_0,Y_0$ and the $F'$ parts are $0,P,W$. To check the last two assertions, the family union gives
+\[
+ H(\VC)\simeq X_0\amalg_Z H(\mathcal L).
+\]
+In addition $E_{\mathcal L}G\times S$ is a model for $E_\Fin G$, since $\mathcal L\cap\E=\Fin$. Hence the cofibres for $F'$ are exactly as stated, with their actual comparison. In the relative diagram the map from the $\mathcal L$ pair into the $\mathsf D F$ part factors through the cofiber of the equivalence
+\[
+             H(E_\Fin G\times S)\longrightarrow
+                           H(E_{\mathcal L}G\times S).
+\]
+It is zero, including the specified homotopy supplied by the map of pairs. The elliptic inclusion maps to zero in the $F'$ part by cellularity. More explicitly, the quotient $F\to F'$ gives on the
+$\mathcal L$ pair the cofiber of the map from an already zero relative
+spectrum. It thus identifies that entire column with $P$. Dually,
+$\epsilon$ is an equivalence on the elliptic pair, on which the
+normalization forces its inverse. The map on $Z$ lies wholly in this
+last part at both ends. Taking kernels and their quotient now proves
+the claim on $D_n$.
+\end{proof}
+\topic{The common base of quotient axes}
+Take a surjection $\rho:G\to Q$ where $Q$ acts without inversions on $S$ and pointwise stabilisers of segments of some fixed length are finite. Here $\E$ refers to the action pulled back to $G$. By [Kn, A(b)] and [BT, 11.2--11.3] assembly holds over $\rho^*(\Ell_Q\cup\VC(Q))$. Indeed use the additive completion of the category induced from $\A$ along $\rho$ and compare the classifying space and the point. The induction equivalence on homology groups in all degrees suffices to check the equivalence of this actual assembly map. The original coefficient need not descend.
+
+Take one $\ell$ per orbit of axes of hyperbolic elements, and let $G_\ell$ be the full inverse image of its setwise stabiliser. On $G_\ell$ define
+\[
+ S_\ell=\cof\big(Z(G_\ell)\to H^{G_\ell}(\mathcal L|_{G_\ell})\big),
+ \qquad W_\ell=\cof\big(H^{G_\ell}(\ell)\to Y(G_\ell)\big).
+\]
+The stabiliser in $Q$ acts on the line with finite kernel. Its elliptic subgroups are finite and the fixed projection to the line tests ellipticity. Attach induced points along induced lines to $S$. The fixed-set test gives the pullback family above, since every nonelliptic member preserves a unique axis and every elliptic member sees equivalences on its fixed attachments. The analogous source attachment uses the pairs defining $S_\ell$. Any transporter between nonelliptic classes with that same axis preserves it, by taking an infinite intersection. Thus $P=\bigvee S_\ell$, $W\simeq\bigvee W_\ell$ and $f=\bigvee f_\ell$ on the actual comparisons. In particular $\mathcal L|_{G_\ell}$ only uses virtually cyclic subgroups of $G_\ell$.
+
+Let $\delta_n:W_n\to(V_0)_{n-1}$ be the connecting homomorphism. For $s\in\ker f_n$ the image of its actual source summand in $V_n$ lifts to a unique $d_n(s)\in(V_0)_n/\im\delta_{n+1}$. Write $\lambda_n(s)$ for its further image modulo the elliptic source. These are precisely the ambiguities from changing a filling and from adding an elliptic relation, respectively.
+\begin{cor}\label{lambda}
+For every integer $n$,
+\begin{equation}\label{zero}
+ \boxed{\delta_n=0,\qquad d_n=0,\qquad \lambda_n=0.}
+\end{equation}
+In degree $n$ the kernels and cokernels of $\mu$ are the direct sums of those of $m_0$ and all $f_\ell$. The corresponding relative statement uses $u_0$. Moreover $T\simeq\cof(m_0)\vee\bigvee_\ell\cof(f_\ell)$.
+\end{cor}
+\begin{proof}
+Projection $V\to W$ has a section by \eqref{blocks}, so its connecting map vanishes. If $s\in\ker f_n$, its actual source column in $V_n$ projects to zero in $W_n$ and by the pair computation to zero in $(V_0)_n$. Thus the unique residual base class is zero even before taking the quotient by $\im(u_0)_n$. This proves all three claims.
+\end{proof}
+
+\topic{What can still cancel}
+The conclusion of \eqref{zero} has a specific direction. Every nonzero element of a local kernel would survive as an element of the global kernel. Two different line kernels cannot be made harmless by choosing incompatible base fillings. For an element of $\ker f_n$ every filling gives the same base class, since variations are in $\im\delta_{n+1}=0$. There is no replacement of a specified filling by an arbitrary relative point loop. For example a loop in $\pi_{n+1}V$ comes from $Y$ precisely when its boundary in $Z_n$ vanishes.
+
+\paragraph{Classes sharing one line.}
+The argument does not split the domain of $f_\ell$ on the target by commensurability inside $G_\ell$. With $P_c$ as in \eqref{lw}, put
+\[
+ K_{\ell,n}=\ker\left(\bigoplus_{c\text{ over }\ell}\pi_n P_c
+                           \longrightarrow \pi_n W_\ell\right).
+\]
+Applying Theorem~\ref{block} to $G_\ell$ on its own line shows that this is also the kernel of the very same sum into $V(G_\ell)_n$. It is a direct summand of the ordinary kernel for $G_\ell$ in the chosen splitting. The argument gives no vanishing by itself.
+
+\paragraph{Countercheck on purely formal diagrams.}
+Let $Z=U_0=0$, $V_0=V=H(\Z/4)$, $S_1=S_2=H(\Z/4)$ and $W_1=W_2=0$, where $H$ here denotes an Eilenberg--Mac Lane spectrum. Use addition $u:S_1\vee S_2\to V$. Each column into $V$ is an isomorphism and the target base inclusion is the identity, yet $\lambda_0$ is addition. The two classes $1,-1$ cancel. Thus an abstract split target or the snake lemma alone cannot prove \eqref{zero}. This example lacks the simultaneous retraction on the pair used in Theorem~\ref{block}. It gives no group counterexample.
+
+\paragraph{Countercheck before taking the quotient.}
+On the integer line with increasing edges and root zero, let $P_+$ project to edges $j\ge0$, and $t$ shift right. On the positive sublist,
+\[
+       (P_+ t P_+)(P_+t^{-1}P_+)=1-e_{00} .
+\]
+This computation on the index matrices already disproves exact multiplicativity before the quotient. The missing entry is a finite matrix. In the enlarged category it must be tracked, as in the calculation of the root.
+
+\topic{An incidence formula for the absolute obstruction}
+For an arbitrary tree write $B_v,E_e$ for stabilisers of orbit representatives and take one orientation per edge. For $M=Z,X,Y,U$ let
+\[
+ \partial^M_n:\bigoplus_e M(E_e)_n\to\bigoplus_v M(B_v)_n,\quad
+ I_M=\im\partial^M_n,\quad K=\bigoplus_v\ker\mu_n(B_v).
+\]
+The map is the terminal embedding minus the initial embedding, each transported to its chosen vertex. In particular loop edges can act by a nontrivial difference. Let $p:\bigoplus_v X(B_v)_n\to\bigoplus_v U(B_v)_n$ be the quotient map in the cofiber sequence, with no surjectivity intended.
+
+\begin{prop}\label{inc}
+Assume on every edge that $\mu_n(E_e)$ is onto and $\mu_{n-1}(E_e)$ is injective. Then
+\begin{equation}\label{formula}
+ \ker(m_0)_n\cong K/(K\cap I_X),\qquad
+ D_n(G)\cong \frac{K\cap p^{-1}(I_U)}{K\cap I_X}.
+\end{equation}
+For locally finite edges one has
+\begin{equation}\label{obstruction}
+\boxed{\quad
+ \ker\mu_n(G)\cong K/(K\cap I_X),\qquad
+ D_n(G)\cong \frac{\bigoplus_v D_n(B_v)}{K\cap I_X}.\quad}
+\end{equation}
+In particular ordinary injectivity in degree $n$ passes from all vertices to this graph, as does $D_n=0$.
+\end{prop}
+\begin{proof}
+Use the cellular cofiber sequence, edges to vertices to the whole base, at each $M$. An element in $\ker(m_0)_n$ has zero lower edge boundary by edge injectivity. Lift it to the $X$ vertices. Their point image is an incidence and can be removed by lifting the corresponding edge elements along $\mu_n$. This gives an element in $K$ with ambiguity $K\cap I_X$. Its image in $(U_0)_n$ is zero precisely if its vertex image under $p$ is in $I_U$. Now apply \eqref{ordinary} and \eqref{blocks}. For locally finite edges $I_U=0$, $K\cap\ker p=\bigoplus_vD_n(B_v)$, and $f$ is an equivalence by the two pushouts in Section 3. This proves \eqref{obstruction}.
+\end{proof}
+The case of a graph with one vertex and no edges recovers the original obstruction at that vertex. No unconditional vanishing for arbitrary vertices follows. Even independently of the transfer, \eqref{lf} and naturality of $\pi_{n+1}T\to X_n$ show that all ordinary kernel elements for locally finite edges come from vertex kernels.
+\topic{Separating classes by changing the tree}
+\begin{prop}\label{patterns}
+For any set of $G$-trees group the classes $c$ of \eqref{lw} by the set of trees on which they are elliptic. Write $U_\tau$ for the subwedge for a pattern $\tau$. Then
+\[
+           \ker u_n=\bigoplus_\tau\ker\big((U_\tau)_n\to V_n\big).
+\]
+The same assertion holds for $K_{\ell,n}$ using arbitrary trees for $G_\ell$, even if these actions do not extend to $G$.
+\end{prop}
+\begin{proof}
+Ellipticity is constant on each class by finite-index closure. For one tree the natural endomorphism $\epsilon_F\sigma$ applied to $(U,V,u)$ keeps exactly the elliptic columns of $U$ by Theorem~\ref{block}. Its complement keeps the other columns. Hence either subrelation of a kernel relation is itself zero in $V_n$. Every relation has finite support by compactness of sphere spectra. Pick one distinguishing tree per pair of unequal patterns appearing in the relation and repeat the operation. The operators on $V$ need not commute. For the second assertion first compute $K_{\ell,n}$ in $V(G_\ell)_n$ as in Section~10.
+\end{proof}
+
+\paragraph{A second test for $D_n$.}
+A finite product $B$ of $G$-trees (acting separately on the factors) models the family $\mathcal B$ of simultaneous ellipticity, containing $\Fin$. Projection $H(W\times B)\to H(W)$ has a natural left inverse by composing the individual ones with the other factors included in $W$. The pair argument of Section 8 therefore works with $\mathcal B$ and $B$. In particular $D_n=0$ if
+\[
+      m_B:H(\mathcal B\cap\VC)\longrightarrow H(\mathcal B)
+\]
+is injective on $\pi_n$. A sufficient cellular test is injectivity of $\mu_{n-p}(G_\sigma)$ for each $p$-cell, together with surjectivity of $\mu_{n-p+1}(G_\sigma)$ for $p>0$. Indeed apply the comparison to the skeletal rows from dimension $p-1$ to $p$ with quotient the wedge of $p$-fold suspended stabiliser spectra. Lift a kernel element back to the previous skeleton by injectivity at the quotient. Remove its target boundary there by surjectivity one degree higher. Induction starts at the vertices. If all cell stabilisers have $b$ an equivalence, then $Z\to H(B)$ is an equivalence by the same cellular argument and $b$ even splits.
+
+\topic{An ordinary injection criterion}
+\begin{thm}\label{cover}
+Fix the actual coefficient and an integer $n$. Suppose there is a nonempty collection of finite products $B$ as in Section 12, each with $(m_B)_n$ injective. Suppose every class containing an infinite type II group is elliptic on all factors of at least one such $B$ (which can depend on the class). Then $\mu_n$ is injective.
+\end{thm}
+\begin{proof}
+One product kills $D_n$. On every product ordinary base injectivity implies relative base injectivity by \eqref{ordinary}. Projecting any relative relation to that base kills every elliptic coefficient of the relation separately by \eqref{lw}. This removes all type II classes. The remaining terms vanish by [BFL, 7.14]. Apply \eqref{ordinary} once more.
+\end{proof}
+
+For a single tree one can use \eqref{formula} to test base injectivity. In particular a tree having all type II groups elliptic needs only the vertex injections and edge hypotheses in Proposition~\ref{inc}, without acylindricity or a restriction on long segment stabilisers. If all the relevant base maps are equivalences, each class can be projected out of $V$ by a spectral left inverse. Different products for different classes do not supply a simultaneous projection onto an infinite wedge or generate all of $Y$.
+
+\paragraph{Directed unions.}
+The ordinary implications, including $D_n=0$, hold if proved on every finitely generated subgroup for the restricted coefficient, with unrelated choices of tests. Indeed for $G=\bigcup G_i$ over those subgroups use $E=E_\F G$ for $\F=\Fin,\VC$. Restrict $E$ at each stage and induce to $G$ again. This gives $G/G_i\times E$ with the evident transition maps. For $H\in\F$, $(G/G_i)^H$ is eventually nonempty since $H$ is finitely generated. Any finite list of fixed cosets becomes one at a common later stage by including their representatives. The filtered homotopy colimit of the fixed sets is therefore contractible. Outside $\F$ the $E$ factor has empty fixed sets. One can compute this assertion on the orbit diagrams of fixed spaces. By cellular induction $Z$ and $X$ are the filtered colimits of their subgroup versions. For $Y$ use the union of the transport categories at the point and [BL, 5.1(iv)]. Filtered colimits on homotopy groups are exact.
+
+\paragraph{A limit of this criterion.}
+If every action of the group on a tree has a global fixed vertex, each $m_B$ already is the original assembly. The criterion does not reduce the problem for that group.
+
+\topic{A two-dimensional quotient with arbitrary kernel}
+Let $\rho:G\twoheadrightarrow Q=\Z^2\rtimes_{-1} C_2$ be any surjection. The following result concerns ordinary injectivity for the given coefficient only. For a primitive vector $v=(r,s)$ up to sign, take the action on a line $L_v$ by
+\[
+      (i,j)\longmapsto(x\mapsto x+si-rj),\qquad
+                      b\longmapsto(x\mapsto-x),
+\]
+where $b$ generates $C_2$. Use half-integer vertices. Let $E_v,H_{v,0},H_{v,1}$ be the actual inverse images in $G$ of the edge stabiliser $\Z v$ and the vertex stabilisers at $0,1/2$. These two latter subgroups downstairs are infinite dihedral. In $G$ the kernels can be arbitrary and the reflections need not lift to involutions.
+
+\begin{thm}\label{slope}
+Assume $\mu_n(H_{v,i})$ is injective for both values of $i$ and every slope $v$. At one chosen slope $v_0$ assume $\mu_n(E_{v_0})$ is surjective and $\mu_{n-1}(E_{v_0})$ injective. Then $\mu_n(G)$ is injective. In particular the assumptions do not require full assembly for all inverse images of virtually cyclic subgroups.
+\end{thm}
+\begin{proof}
+At $v_0$ Proposition~\ref{inc} gives injectivity of $(m_{L_{v_0}})_n$, killing $D_n$ and detecting every class with finite image. An infinite virtually cyclic image in $Q$ contains a finite-index infinite translation subgroup along a unique rational direction. Distinct directions are separated by $L_v$, since a class of infinite image is elliptic on $L_v$ exactly when its direction is $v$. To finish, one must still handle each direction without the other edge hypotheses. We give the details below.
+
+\noindent
+For that purpose let $\mathcal B_*=\rho^*\Fin(Q)$ and $\mathcal B_v=\Ell(L_v)$, with the action pulled back to $G$. Denote the corresponding base assembly arrows by $m_*$ and $m_v$. The family $\mathcal B_*$ is modelled by the product of the two coordinate lines. Its intersection with any cell stabiliser on $L_v$ is computed by restricting this product. The product retraction of Section 12 is available simultaneously on every $G$-space.
+
+
+\paragraph{Completion of the proof of Theorem~\ref{slope}.}
+In the comparison $m_*\to m_v$ take the cofiber on source and target. To compute it by cellular gluing, multiply $L_v$ by $E_{\mathcal B_*}$, and on the source also by $E_\VC$. At $E_v$ the target comparison is an equivalence because $E_v\to\Z v$ pulls back $\Fin$ and [BT, 11.3] reduces it to [BFL, 7.14] for $\Z$. The source comparison is an equivalence as well. Every virtually cyclic subgroup with infinite image in $\Z v$ has finite kernel and type I, and on such a subgroup the restricted smaller family is $\Fin$. Use [BFL, 7.14] and cellular transitivity. On subgroups with finite image there is nothing to check.
+
+Consequently the cofiber arrow is the wedge of the two vertex cofiber arrows with no incidence left. At a vertex $H=H_{v,i}$ this arrow is
+\[
+ \cof\big(\HH^{H}(\mathcal B_*|_H\cap\VC)\to X(H)\big)
+ \longrightarrow
+ \cof\big(\HH^{H}(\mathcal B_*|_H)\to Y(H)\big).
+\]
+The product retraction restricted to $H$ makes it a direct summand of $\mu(H)$ as an arrow. It is thus injective on $\pi_n$. The source of the cofiber arrow for $m_*\to m_v$ is precisely the wedge of the $P_c$ of direction $v$, by the family union over $\Fin$ or \eqref{lw}. These are genuine global classes since both families are conjugation invariant.
+
+Now project a relation in $V_n(G)$ coming from $U_n(G)$ to the base of $L_v$ and then to the cofiber of $m_*\to m_v$ on the target. This is a map on relative homology, since $Z$ already lies in the smaller family. The first projection keeps the elliptic classes. The second kills the finite-image classes. The remaining comparison is the injective wedge just proved. This removes direction $v$ for every $v$. The test at $v_0$ has already removed the finite-image classes and $D_n$, which completes the proof.
+\end{proof}
+
+\paragraph{Logical scope.}
+Even without any assembly hypothesis, the same argument separates different directions, and inside a direction it separates the two vertex residual maps. The argument tests their joint kernels in their respective actual point quotients. It does not prove the vanishing of either joint kernel. No assembly theorem for $G$ or $Q$ is used in this reduction.
+\topic{The full remaining arrows in any finite rank}
+One can identify the whole target by using assembly only on the quotient. Suppose $\rho:G\twoheadrightarrow Q_d=\Z^d\rtimes_{-1} C_2$, $2\le d<\infty$, with arbitrary kernel. Put $\mathcal B_*=\rho^*\Fin$ and $\mathcal B_v=\rho^*\{\text{finite or virtually cyclic of direction }v\}$, with primitive $v$ up to sign. For a subgroup $H$ let $m_*^H$ be the base arrow
+\[
+ \HH^{H}(\mathcal B_*|_H\cap\VC)\longrightarrow \HH^{H}(\mathcal B_*|_H),
+ \qquad R_H=\cof\big(m_*^H\longrightarrow \mu(H)\big)
+\]
+where $R_H$ is an arrow obtained by taking cofibres at both ends.
+
+\begin{thm}\label{rank}
+For each $v$, choose a basis of the transverse lattice $\Z^d/\Z v$. For $\eta\in(\Z/2)^{d-1}$ let $H_{v,\eta}$ be the inverse image in $G$ of the stabiliser of a representative point $\eta/2$ in the transverse Euclidean action. Then
+\begin{equation}\label{rankeq}
+          \mu(G)\simeq m_*^G\ \vee\
+                 \bigvee_{v,\eta} R_{H_{v,\eta}} .
+\end{equation}
+Each residual arrow is a summand of $\mu(H_{v,\eta})$. Its domain is the relative contribution of the nonelliptic lifts for the induced axial line action. The obstruction $D_n(G)$ is the obstruction of $m_*^G$ relative to the same $Z$.
+\end{thm}
+\begin{proof}
+The product of $d$ coordinate lines models $\mathcal B_*$. Its retraction gives the splitting into $m_*^G$ and the cofiber arrow as in Section 8. By [BL, B(ii)] on the proper cocompact Euclidean action of $Q_d$, and [BT, 11.3], assembly from $\rho^*\VC(Q_d)$ holds. The union of the $\mathcal B_v$ is that family, with pairwise intersection $\mathcal B_*$. Homotopy gluing over the common family works for this arbitrary set of pieces. On fixed points one sees a star of contractible spaces, one outer space, or the empty space. The analogous statement holds after intersecting with $\VC(G)$. Subtracting the common base therefore gives a wedge over $v$.
+
+
+
+\paragraph{Transverse cells.}
+The product of $d-1$ half-integer subdivided lines in the transverse coordinates is a model for $\mathcal B_v$. The image in the transverse group of a subgroup fixing a point is finite. Conversely a finite image fixes a point. The preimage in $Q_d$ of such a finite group is virtually cyclic with translation part contained in $\Z v$. A positive-dimensional cell has trivial stabiliser in the effective transverse group, because an element reversing every coordinate can preserve a cell only by fixing its centre in the half-integer vertex grid. Vertices with reflections are indexed up to orbits by their doubles modulo twice the lattice. Thus every positive-dimensional cell has stabiliser $\rho^{-1}(\Z v)$ in $G$, and the zero-cells give precisely the stated $H_{v,\eta}$.
+
+Compute the relative arrow by comparing with the product with $E_{\mathcal B_*}G$ as in Section~14. The residual arrow at every positive-dimensional cell vanishes on both sides by the cyclic comparison in Section~14. Excision leaves just the vertex wedge. The restricted $\mathcal B_*$ on each vertex group can also be computed by the action on the actual affine line over that transverse point. In $Q_d$ this stabiliser acts faithfully there as an infinite dihedral group. In $G$ one retains the full kernel. The corresponding projection to the point splits on the orbit diagram by Theorem~\ref{tree}. This proves all assertions of Theorem~\ref{rank}.
+\end{proof}
+
+\paragraph{Consequences for the ordinary problem.}
+Let $N=\ker\rho$. For a fixed $n$ suppose $\mu_n$ is injective on the inverse images of the finite reflection groups and $\mu_{n-p}$ is injective and $\mu_{n-p+1}$ surjective on $N$ for $1\le p\le d$. The cellular test of Section 12 on the product of $d$ coordinate lines gives $D_n=0$ and injectivity on $m_*^G$. Ordinary injectivity on the groups $H_{v,\eta}$ in degree $n$ then suffices for $G$. The signed rank-two criterion in Section 14 uses a different, one-direction edge test.
+
+For comparison, in all degrees the two obstruction groups $\ker\mu_n$ and $\cok\mu_n$ are the respective direct sums for the arrows in \eqref{rankeq}, with the same statement for the defect spectra. Full assembly requires all these arrows to be equivalences. The local generation assertion needs a separate proof.
+
+\topic{Equal projected heights with nonsplit lifts}
+Here is an explicit check independent of an absolute assembly theorem for the example. Let
+\[
+ P=(\Z d\oplus\Z t\oplus C_2 z)\rtimes\ang b,\quad b^2=1,\quad
+ b d b=d^{-1},\quad b t b=z t^{-1},\quad bzb=z .
+\]
+We use multiplicative notation for the normal abelian subgroup. The displayed automorphism squares to the identity. Write $a=tb$, $J=\ang{a,b}$ and $J_r=\ang{d^r a,b}$. Projection killing $d$ identifies $J_r$ with $J$, with inverse $a\mapsto d^r a$. Indeed
+\[
+       (d^ra)^2=z,\qquad t_r=(d^ra)b=d^rt,\qquad
+       b t_r b=z t_r^{-1}.
+\]
+Under $P\to P/\ang z=Q_2$ both lifts inside $J_r$ of the first reflection of $J_r/\ang z$ have square $z$. Its extension is nonsplit. The translations for $r=0,1$ project to the identical $t$ in $J$ but are not commensurable even up to conjugacy, by their slopes in $Q_2$.
+
+\paragraph{All coefficients.}
+For $P$ on the transverse line $L_{(r,1)}$ the stabilisers at vertices and edges are virtually cyclic. This follows from the finite kernel of $P\to Q_2$. Hence $m_{L_{(r,1)}}$ is an equivalence by cells. Theorem~\ref{block} therefore detects the entire slope in $V(P)$, killing all other slopes under that projection. The same cell argument works for every primitive $v$, including $(1,0)$. The projection to $Q_2$ has finite kernel, so no infinite subgroup has finite image. Theorem~\ref{cover} gives ordinary injectivity, in particular $D_n=0$. This argument uses no absolute assembly for $P$. Also for any discrete group $B$, the induced actions on $P\times B$ still separate the two patterns, for arbitrary compatible coefficients. Nonvanishing with an unspecified coefficient on this larger group is not asserted.
+
+\paragraph{Order four.}
+Put $\Delta=\ang{b,aba^{-1}}$. The translation $aba^{-1}b=t^2z$ has infinite order, $b$ inverts it, and no power equals $z$. Thus $\Delta\cong D_\infty$, $\Delta\cap\ang z=1$ and $[J:\Delta]=4$. Use the coefficient of finite free integral modules componentwise on
+\[
+                      J/\Delta\times\Z/3
+\]
+with transpose duality. On the first factor use the projection to $J$. On the second $d$ adds one, $t,z$ are trivial and $b$ negates. These permutations satisfy the relations. Both $d$ and $z$ act nontrivially on the category.
+
+
+\paragraph{Point and relative orders.}
+For the action of $J_r$ the stabiliser at $(\Delta,0)$ is
+\[
+              \ang{b,(t_r^2z)^{\,3/\gcd(3,2r)}}\cong D_\infty .
+\]
+The orbit has size four or twelve for $r=0,1$ respectively. On this orbit the homology with the permutation coefficient agrees with integral homology of the stabiliser in the sense of the same $L$-spectrum. To check this, split each tuple into its labelled summands. A transport arrow $g$ carries a label to its translate, and duality reverses that arrow. The transport category on a cell becomes that for its product with the orbit. Induction from the stabiliser now gives the claim simultaneously for $\Fin$ and the point. Other orbits split off by finite direct sum.
+
+For the positive orientation [CDK, Section 6 and Lemma 6.4], with its parameter $4k+2$, identifies the composite from $\Un_{4k+3}(\Z;\Z,\Z)$ through the point to $V(D_\infty)_{4k+3}$ as an isomorphism. The group contains an element of order four by [CD, Corollary 1.9] and [CDK, p.~2]. This gives a point lift of order four on each $J_r$, $r=0,1$. To check its inclusion into $P$, on the transverse tree $J_r$ is the entire vertex stabiliser at zero. The edge group $\ang{d^rt,z}$ has $V=0$ by [BFL, 7.14]. Thus $V(J_r)$ includes as a summand of the relative elliptic base by cellular excision, and hence of $V(P)$ by the projection in Section 8. The opposite slope is killed by that projection. For instance in the translation subgroup generated by $t_r,z$,
+the cyclic subgroup generated by $t_r^2z$ has index four. The additional
+translation condition on the second label multiplies this by
+$3/\gcd(3,2r)$, since $b$ fixes the label. No orientation twist is
+introduced by this permutation calculation. The two classes therefore generate $(\Z/4)^2$ at the point and modulo the whole finite-family image. For coefficients pulled back to $P\times B$ they still do so by the projection retraction.
+
+\paragraph{An infinite commensurator.}
+With $L$ infinite locally finite, $L\times J$ has the product graph decomposition with the factor $L$ on both vertices and the edge by the presentation, since $a^2=z$ and $[b,z]=1$ give $J=C_4*_{C_2}(C_2\times C_2)$. Both vertices are locally finite. Every infinite virtually cyclic subgroup has a translation power in $\ang t$, by removing its finite $L$ coordinate and $z$. Hence the unique class has commensurator all of $L\times J$. Use just $J/\Delta$ and the projection to $J$. Both here and in the preceding paragraph the retraction on $V$ is justified by relabelling the same transport arrows along inclusion and projection with the pulled-back coefficient. Finite isotropy maps to finite isotropy, so the composite is the identity on the pair. This checks the order-four claim. 
+\topic{Two different kinds of identification}
+\paragraph{A real incidence relation.}
+Let $D=D_\infty$ and consider
+\[
+ G=(D\times C_2)*_D(D\times C_2)=D\times(C_2*C_2).
+\]
+Use ordinary integral coefficients with positive orientation. Choose the nonzero order-four class $\xi\in V(D)_{4k+3}$ from Section~16. Its two images at the vertices are individually of order four since each vertex projects back to $D$. Each remains of order four in $V(G)$ by the same retraction. Their difference is zero in $V(G)$, as the two composites out of $D$ agree. In the cellular sequence it is the image of the signed edge incidence applied to $\xi$, up to the sign of the chosen edge. The corresponding relation also holds at the point for the specified point lifts.
+
+This is an actual obstruction to dropping the relative edge contribution when the edge is virtually cyclic of type II. The vertex classes come from the same global commensurability class and are elliptic on the displayed tree. The equal-height examples in Section~16 have inequivalent slopes. Keeping only their common projection can artificially identify them. To see this, take the coefficient on $J/\Delta$ pulled back to $P$, then choose the same class on $J$ using the two sections $J\to J_r$. The projection to $J$ kills their difference but the two transverse projections detect it in $V(P)$.
+
+\topic{Passage through a group presentation}
+Here is a stronger closure statement with the coefficient quantifier included. It applies even to systems where the tree actions do not form a compatible system.
+
+\begin{prop}\label{limits}
+Let $G=\colim_i G_i$ over a directed set, with arbitrary bonding homomorphisms and structure maps $\phi_i$. For a coefficient $\A$ on $G$ use precisely $\phi_i^*\A$. Then $D_n(G)$, $\ker\mu_n(G)$ and $\cok\mu_n(G)$ are the filtered colimits of the corresponding groups at the stages. The same holds for kernels and cokernels of $u_n$.
+\end{prop}
+\begin{proof}
+For $\F=\Fin,\VC$ the family spectrum is the homotopy colimit of the orbit spectrum on $\Or_\F G$. To see it, take the homotopy colimit of the orbits themselves. The $H$-fixed diagram has category of elements the arrows from $G/H$ into this orbit category. It has an initial object for $H\in\F$ and is empty otherwise. Taking homology gives the claim.
+
+Use the standard category of orbits labelled by actual subgroups with maps specified by cosets. A group homomorphism sends a subgroup to its image, a coset to the image representative times the image subgroup, and transport labels to their images. The two families are closed under images. Each subgroup in the limit family lifts at some stage since it is finitely presented. For an infinite virtually cyclic group take the core of a finite-index infinite cyclic subgroup. Use this normal cyclic subgroup, a finite transversal, its multiplication table up to powers and its conjugation signs. These relations reduce every word to a power and one transversal letter, proving sufficiency. Lift a finite generating set and enforce the finite relations at a later stage. The lift is injective because its limit composite is the given inclusion. Two stage subgroups with equal final image become equal later by comparing each of their finite generating sets with words in the other. Orbit arrows lift after imposing a finite list of conjugation inclusions on generators. Equality of two cosets likewise holds eventually.
+
+Hence every fixed finite string of composable arrows lifts and equal limit strings agree later. Over each such string, at its starting orbit, the transport categories have colimit the final transport category by the finite-list argument in Section~3. Here object labels in a coset set may also merge. Any finite matrix in the limit can be represented later with the prescribed source and target, since the finitely many endpoint equalities become true. Duality and composition agree under relabelling.
+
+
+\paragraph{Completion of the colimit proof.}
+In simplicial degree $k$ of the homotopy colimit bar construction the terms are wedges over strings of length $k$ of the value at the starting orbit. Passing to homotopy groups, a representative uses only finitely many strings. For any surviving string choose a lift once and follow its images. The preceding comparison and [BL, 5.1(iv)] compute the colimit of its summand. Any other lift merges with it eventually. In particular, for
+injectivity first merge the finitely many terms over each equal final
+string. A zero sum on that string then becomes zero by the transport
+comparison on the cofinal tail of a single lift. This handles
+noninjective transition maps on the wedge indices. Thus the map of filtered colimits to the final bar construction is a degreewise equivalence. Realization commutes with colimits. The point calculation uses the same finite-list argument at $G/G$. Everything commutes with the two family maps and with assembly. Exactness of filtered colimits of abelian groups gives the claims, including the quotient defining $D_n$.
+\end{proof}
+
+\paragraph{Scope of this argument.}
+The bar proof uses finite presentation of the family members and closure under images. We did not use it for the arbitrary final elliptic family in Section 3. For the latter we used full pulled-back stabilisers for a surjective system, even when those stabilisers are not finitely generated.
+
+\paragraph{What remains open.}
+There are two independent issues in the unrestricted problem.
+\begin{enumerate}
+\item For a general full inverse image of a reversing line group, even after all available ellipticity tests, one needs vanishing of the subgroup of $K_{\ell,n}$ supported on each remaining pattern, in the notation of Section~10. In particular different lifts of the same translation can have identical ellipticity on every available tree. Nothing here lets one infer independence from the separate maps on summands.
+\item For $D_n$ the test of Section~12 needs an actual base with a vanishing finite-family obstruction. Without a useful action even this first reduction can be empty. In a torsion-free group $a$ is an equivalence by [BFL, 7.14], so unconditional $D_n=0$ would already imply ordinary integral injectivity there.
+\end{enumerate}
+Surjectivity still requires the target terms in the respective cokernel formulas. The next section treats distinct lifts having the same ellipticity on every ambient tree. Section 20 extends that argument to certain finitely generated inverse images with moving directions. The contribution of a stationary direction still requires its own computation.
+\topic{Separation invisible on every ambient tree}
+Let $M$ be a torsion-free abelian group, $A=M\oplus\Z t$, and let
+\[
+            \rho:G\twoheadrightarrow A\rtimes_{-1} C_2
+\]
+have arbitrary kernel. Partition the classes in \eqref{lw} by the direction of their projected translations in $A\otimes\mathbb Q$, using index $0$ for finite image. Write $U_\xi$ for each subwedge.
+
+\begin{thm}\label{rational}
+In this setting
+\[
+     \ker u_n(G)=\bigoplus_{\xi}\ker\big((U_\xi)_n\longrightarrow V_n(G)\big).
+\]
+Suppose $M$ has positive rank $h$ (possibly infinite). Put $E=\rho^{-1}(\Z t)$. If $\mu_{n-p}(E)$ is injective and $\mu_{n-p+1}(E)$ surjective for every positive integer $p\le h$, and $\mu_n$ is injective on every $\rho^{-1}(\ang{t,w b})$ for $w\in M$, then $D_n(G)=0$. Here $b$ denotes the reversing generator, using multiplicative notation for $w b$. If also $\mu_n$ is injective on inverse images of all infinite dihedral subgroups of the quotient, then $\mu_n(G)$ is injective.
+\end{thm}
+\begin{proof}
+Use the directed family of nonzero finitely generated $M_i\le M$ and take $G_i=\rho^{-1}((M_i\oplus\Z t)\rtimes C_2)$. Each $M_i$ is free abelian of rank $h_i\le h$. The comparison of Section 18 applies to the restricted coefficients. The indexing by the rational ambient direction is unchanged on each class under inclusion. For a fixed $\xi$, its summands over all stages compute the $\xi$ summand in the limit. Indeed the subfamily comprising finite groups and the classes with the indicated label restricts to the same subfamily at every stage. Use the fixed-coset argument of Section 13 for this family. Equivalently \eqref{lw} splits compatibly by these labels since each subfamily inclusion is natural.
+
+At every stage the product of transverse lines killing any chosen primitive direction makes that direction and the finite-image classes elliptic and all other directions nonelliptic. The full coordinate product tests the finite-image part alone. By the pair argument of Section 8 the relations separate into their labelled parts. A finite relation in the limit lifts to a relation at some later stage. Each part is already zero there in the target. This proves the kernel identity, also for $M=0$ by a single line.
+
+For the assertion about $D_n$ use only the transverse product killing $t$. Its dimension is $h_i$. Its positive-dimensional cell stabilisers are exactly $E$, and its vertex groups are inverse images of $\ang{t,w b}$ for appropriate $w\in M_i$. These are full inverse images in $G$, since the prescribed downstairs subgroups are already contained in the stage. The cellular test of Section 12 gives $D_n(G_i)=0$ and injectivity on that transverse base. In particular it detects the finite-image part. For any other direction apply the argument of Sections 14--15 to the $h_i$-dimensional transverse complex. After removal of the finite-image base the positive-dimensional residual arrows vanish by the type I comparison. All remaining vertex residual arrows are summands of the assemblies on the given dihedral inverse images. The additional hypothesis gives their injectivity in degree $n$. Thus the relative kernel and $D_n$ vanish at each stage. Proposition~\ref{limits} proves both ordinary claims.
+\end{proof}
+
+\paragraph{An explicit group.}
+In the group $P$ of Section~16 replace $\Z d$ by $(\mathbb Q,+)$, writing its elements $d(q)$, with $b$ taking $d(q)$ to $d(-q)$. Denote the resulting group by $\widetilde P$. For $r\in\mathbb Q$ define $t_r=d(r)t$, $a_r=d(r)a$ and $J_r=\ang{a_r,b}$. The map forgetting the rational coordinate has image $J$. Every $J_r$ is a section of it and $a_r^2=z$. These groups give different global classes with the same nonzero projected translation.
+
+\begin{prop}\label{invisible}
+The $J_r$ have identical ellipticity on every simplicial tree for $\widetilde P$, also after taking their copies in $\widetilde P\times B$ for arbitrary $B$. Nevertheless their distinct directions cannot enter a mixed relation without each directional subrelation already vanishing in $V$. For $\widetilde P$ itself all coefficients have absolute assembly isomorphisms. For a single explicit coefficient on $\widetilde P\times B$ these lifts contribute a copy of $\bigoplus_{\mathbb Q}\Z/4$ at the point and modulo the entire finite-family image in degrees $4k+3$.
+\end{prop}
+\begin{proof}
+The translation length of $d(q)$ is divisible by every positive integer, by taking powers of $d(q/m)$, so is zero. It commutes with $t$. If $t$ is hyperbolic, its centraliser preserves the axis without reversing it. The elliptic $d(q)$ fixes that line pointwise. If $t$ is elliptic, project a vertex fixed by $d(q)$ to the invariant subtree fixed by $t$ to get a common fixed vertex. Hence $t_r$ is hyperbolic exactly when $t$ is.
+
+Since $\ang{t_r}$ has finite index in $J_r$, this proves the first assertion. The argument also applies on restricting any action of the product. Apply Theorem~\ref{rational} to the quotient forgetting $z$ and $B$ for the second assertion. This separates whole direction groups of classes even if individual local injectivity is not known. For $\widetilde P$ alone each subgroup with rational denominators dividing $i!$ is the group of Section~16 in the basis $d(1/i!),t$. The kernel of its map to $Q_2$ has order two. In \eqref{rankeq} its base has finite cell stabilisers and all vertex preimages are virtually cyclic. Both the base arrow and all vertex residual arrows are equivalences. Proposition~\ref{limits} gives the full assertion on $\widetilde P$.
+
+\paragraph{One coefficient for all rational slopes.}
+Use finite-support tuples of finite free integral modules on
+\[
+               \Omega=J/\Delta\times(\mathbb Q/3\Z),
+\]
+with componentwise transpose. On the first factor use the projection to $J$. On the second, $d(q)$ shifts by $q$, $b$ negates, $z,t$ are trivial. Pull back to the product with $B$. This coefficient does not factor through the map forgetting the rational translations. Each object has finite support, and the restriction to the $J_r$-orbit of $(\Delta,0)$ is a direct factor with complement the other orbits. Its stabiliser is
+\[
+      \ang{b,(t_r^2z)^{k_r}},\qquad
+      k_r=\min\{j>0:2jr\in 3\Z\}.
+\]
+This is infinite dihedral. The same transport comparison as in Section~16 gives an order-four point lift on each $J_r$. For a finite list of indices $r$ take a stage containing them all. Their directions there are $(i!r,1)$ and the transverse tree of each has $J_r$ as the entire vertex stabiliser at zero. The edge group is type I. Thus each order remains four and the classes are independent modulo $\Fin$ by the proof in Section~16. This holds at every later stage as well. A relation in the limit would already occur at one of those stages by Proposition~\ref{limits}. Finally the projection off $B$ retracts the inclusion for the chosen coefficient. Since the relative images have exact order four, the specified point lifts also have that order.
+\end{proof}
+
+For the tree obtained by projecting to $J$ all these directions sit over the same line. Its actual relative map $f$ also detects the indicated finite sums by Section 8. This example explains why a single list of actions on the final group can miss separations that are visible using the supports of the relations.
+
+\topic{Free direction orbits in a mapping torus}
+This section gives a finite-generation test beyond the directed-union example. Let $G=H\rtimes\ang s$, with $\ang s=\Z$, and suppose
+\[
+ H\twoheadrightarrow Q_0=(M\oplus\Z t)\rtimes_{-1} C_2
+\]
+is equivariant for conjugation by $s$ and an automorphism preserving the translation subgroup. Use the same coefficient on $G$, including the transport along $s$. The induced automorphism acts on the directions of Section 19. Write $\mathcal B_*$ for the preimage in $H$ of $\Fin(Q_0)$, and $\mathcal B_\xi$ for the preimage of the family of finite groups and virtually cyclic groups of a nonzero direction $\xi$. Define
+\[
+ W_\xi=\cof\big(\HH^{H}(\mathcal B_*)\to \HH^{H}(\mathcal B_\xi)\big),\qquad
+             f_\xi:U_\xi(H)\to W_\xi .
+\]
+
+\begin{lem}\label{localstage}
+There is an equivariant equivalence
+\[
+ \bigvee_{\xi\ne0}W_\xi\longrightarrow
+          \cof\big(\HH^{H}(\mathcal B_*)\to Y(H)\big)
+\]
+with the permutation and transport of the summands. At the level of ordinary groups one has
+\[
+ \ker(f_\xi)_n=\ker\big(U_\xi(H)_n\longrightarrow V(H)_n\big).
+\]
+\end{lem}
+\begin{proof}
+The quotient $Q_0$ satisfies absolute assembly by the lattice stages, [BL, B(ii)] and [BFL, 1.6]. Apply [BT, 11.3] and the fixed-set union of Section 15. The map is induced by the actual inclusions of families into the point comparison, hence equivariant for the infinite cyclic action. One can take the bar models over the orbit subcategories so that conjugation transports the whole diagram. The type of equivalence asserted can be checked on underlying spectra.
+
+For the kernel identity use the stages of Section 19. If $M=0$ take a single rank-one stage. Each member of any displayed pullback family lies in some stage, since its image is finitely generated. Thus the fixed-coset proof in Section~13 works for these particular larger families too. At a stage the coordinate product retraction gives \eqref{blocks} for the base $\mathcal B_*$. The source columns of nonzero direction have zero base projection. Their map to the residual is the wedge of the $f_\xi$ by the first assertion. This proves the kernel identity at each stage and hence in the limit. No equivariance of the stage retractions is asserted.
+\end{proof}
+
+
+\begin{thm}\label{moving}
+Every infinite orbit $\mathcal O$ of nonzero directions contributes a direct summand to the source $U(G)$ equivalent to $U_\xi(H)$ by the actual inclusion at any representative $\xi\in\mathcal O$. For any finite sum with one column per chosen orbit and one element of the complementary summand, a relation in $V(G)_n$ holds exactly when the remaining element maps to zero and each chosen representative belongs to $\ker(f_\xi)_n$. In particular all these kernels separate from each other and from the rest.
+\end{thm}
+\begin{proof}
+Let $R=G/H$ with commuting right translation by $\Z$. For a $G$-space $B$ the homotopy orbits of $\HH^{G}(R\times B)$ are $\HH^{G}(E_{\le H}G\times B)$, where $\le H$ is the family of subgroups of $H$. Indeed the homotopy orbits of the discrete $G$-set $R$ for the right action are a model for $E_{\le H}G$, and homology preserves this realization. Induction identifies $\HH^{G}(R\times B)$ with $\HH^{H}(B|_H)$. We choose the generator of the commuting action to induce the conjugation transport by $s$, using right translation by $s^{-1}$. On the slice at $H$ one returns from $s^{-1}H$ by the transport $s$. This sends the space label $x$ to $sx$, the object $A$ to $(s^{-1})^*A$ and the transport $h$ to $shs^{-1}$. The comparison is unitary since the inverse transport gives its adjoint. Repeating it gives the comparison for every power. Thus the family maps computed on the slice respect the specified action.
+
+Take $B=E_\Fin G,E_\VC G,*$. The three homotopy-orbit spectra compare equivalently to $Z(G),X(G),Y(G)$. For $\Fin$ this is the fixed-set criterion. For $\VC$ every virtually cyclic group mapping infinitely to $\Z$ is type I, so use [BFL, 7.14] and transitivity. For the point use [BT, 11.3] and [BFL, 7.14] on $\Z$. The maps commute, including the maps on cofibres.
+
+The equivariant splitting of $U(H)$ by directions uses actual inclusions, as does the comparison in Lemma~\ref{localstage}. On the orbit of $\xi$ with trivial stabiliser the wedge of translates is induced from a single spectrum. Its homotopy orbits are that spectrum by the inclusion of the chosen translate, since the free contractible parameter space contracts after induction. The same holds for the target wedge of $W_\xi$. The complementary source maps to the complementary target or zero. In particular the finite-image columns already factor through the smaller family $\mathcal B_*$ as a diagram. Its contraction in the residual comparison is equivariant. Projecting a relation to these target coordinates forces membership in each indicated kernel. By the lemma each such element already maps to zero in $V(H)_n$, so is zero after mapping to $V(G)_n$. In this last implication the map from the chosen column to the
+global one is the unit from a single translate into homotopy orbits.
+It agrees with inclusion followed by the comparison to $G$, since on
+$R$ that comparison is collapse. This proves the converse too. The argument takes no coinvariants of a nonequivariant splitting.
+\end{proof}
+
+
+\paragraph{The invariant layer one degree lower.}
+For $P=Z,X,Y$ let $C_P$ be the coinvariants of $P(H)_n$ and $I_P$ the invariants of $P(H)_{n-1}$ under the indicated transport. Homotopy orbits for $\Z$ are the cofiber of $1-s$ by the cellular line. Thus there are natural exact rows
+\[
+                   0\to C_P\to P(G)_n\to I_P\to0 .
+\]
+For $x=a,b,\mu$ let $\theta_x:\ker I_x\to\cok C_x$ be the connecting map between rows. Lift the invariant in the middle term, apply $x$ and take the resulting coinvariant modulo $\im C_x$. The snake lemma gives
+\begin{equation}\label{wang}
+\begin{split}
+0&\to\ker C_\mu\to\ker\mu_n(G)\to\ker\theta_\mu\to0,\\
+0&\to\ker C_b/\ker C_a\to D_n(G)
+                         \to\ker\theta_b/\ker\theta_a\to0 .
+\end{split}
+\end{equation}
+For the second row apply the first calculation to $a,b$ separately. Their kernel sequences are nested since $b=\mu a$, with the identity on the $Z$ row. Taking quotients gives the displayed formula. These rows apply without finite-generation conditions.
+
+For example, if $\mu_n(H)$ and $\mu_{n-1}(H)$ are injective, ordinary injectivity for $G$ is equivalent to surjectivity of
+\[
+           Y(H)_n^{s}\longrightarrow(\cok\mu_n(H))^{s}.
+\]
+In fact $I_\mu$ is injective, and the kernel of $C_\mu$ is the cokernel of this last map by applying the kernel-cokernel sequence of $1-s$ to the short exact sequence at $H$. This is an actual point-lift test. Invariant relative classes by themselves do not supply the lift.
+
+\paragraph{A failure of naive descent.}
+For the inclusion $\Z/4\to(\Z/4)^2$, $x\mapsto(x,0)$, use trivial action on the source and $s(x,y)=(x+y,y)$ on the target. The map is injective but zero on coinvariants. Each quotient element is invariant and only zero lifts invariantly. As a diagram of Eilenberg--Mac Lane spectra with $a=1$ this yields an order-four $D_0$ after homotopy orbits although $D_0$ before taking them was zero. This formal example shows why taking coinvariants needs a separate check. It gives no counterexample to group assembly.
+
+
+\paragraph{Finitely generated nonsplit sample.}
+Replace the rational coordinate of $\widetilde P$ by $\Z[1/2]$ to obtain $H_0$. Put
+\[
+       \Gamma=H_0\rtimes\ang s,\quad
+       s d(q)s^{-1}=d(2q),\quad s t s^{-1}=t,\quad
+       sbs^{-1}=b,\quad szs^{-1}=z .
+\]
+This is generated by $d(1),s,t,b$, since $z=(tb)^2$. For arbitrary $B$ take $G=\Gamma\times B$ with $H=H_0\times B$. The quotient in this section forgets $z$ and $B$ on $H$. There is also a projection of $G$ onto $J$ killing $d(q),s,B$. The $J_r$ for $r=1,3$ give the same projected translation under this last projection. They give different infinite direction orbits for the first quotient, since no integral power of two equals three. Conjugation in $H$ preserves each direction.
+
+On every simplicial $G$-tree $d(1)$ has length zero since it is conjugate to its square. Every $d(q)$ has length zero by taking a suitable power. The argument of Proposition~\ref{invisible} then gives identical ellipticity for all $J_r$. Yet Theorem~\ref{moving} separates the orbits of $1$ and $3$ in the actual $V(G)$ for every coefficient. On the line obtained from $J$ both are hyperbolic, so the assertion applies inside its single residual arrow as well.
+
+Use the twelve-point coefficient with labels
+\[
+           J/\Delta\times \big(\Z[1/2]/3\Z[1/2]\big).
+\]
+The second factor has order three, $s$ doubles it, $d(q)$ translates by $q$, $b$ negates and $t,z,B$ act trivially there. The first factor uses the projection to $J$. This action respects the scaling relation. As in Section~19, the stabilisers in the selected orbits are infinite dihedral, with orbit sizes twelve and four respectively. Their order-four classes remain of order four modulo $\Fin$ on $H_0$ by the transverse tests on dyadic stages. They survive on $H$ by projection retraction for this coefficient. Lemma~\ref{localstage} and Theorem~\ref{moving} preserve those orders and give $(\Z/4)^2$ modulo $\Fin$ and at the point of $G$. For $B=1$, $\mu(\Gamma)$ itself is an equivalence by dyadic stages and the homotopy-orbit comparison. No absolute assertion is made for arbitrary $B$.
+
+After the moving terms have been removed, the two stationary directions $d,t$ in this example are distinguished by projection to the line of $J$. Its elliptic side contains the $d$ direction and the finite-image term. If $B$ is torsion-free the latter term vanishes. Indeed a type II subgroup with finite $Q_0$-image in $H$ would have infinite virtually cyclic image in $B$, hence infinite cyclic image, impossible for a finite-by-dihedral group. For a periodic direction the stabiliser in $\Z$ is nontrivial. Its invariant layer and the joint kernel inside the direction remain to be checked in general.
+
+
+\section{The Moore boundary for a reversal of the fundamental interval}
+For an arrow $f:X\to Y$ set $D=\pi_n\cof f$, $C=\cok f_n$ and
+$B=\ker f_{n-1}$. Use the extension $0\to C\to D\to B\to0$.
+For $m=2^r$ the image of the Moore boundary from
+$\pi_{n+1}((\cof f)/m)$ is $D[m]$, the subgroup killed by $m$.
+The obstruction for $x\in B[m]$ to lifting to this subgroup is
+$mz\bmod mC$ for any lift $z$. This follows by changing $z$ by an element of $C$.
+For $x\in B[2]$ set $c=2z$. Then $x$ lifts to $D[2^r]$ exactly when
+$c\in 2C+C[2^{r-1}]$. In particular, the Moore boundary for $m=2$
+vanishes precisely when $C[2]=0$ and $B[2]\to C/2C$ is injective.
+For a representative $a$ of $x$ with paths $p:fa\simeq0$ and $q:ma\simeq0$,
+the obstruction is the difference of $mp$ and $fq$ in $Y_n/(fX_n+mY_n)$,
+up to the common sign convention. Indeed the fibre representative $(a,p)$
+multiplied by $m$ can be transported along $q$ to the zero source.
+
+\begin{prop}
+Take $D_\infty=\ang{a,b\mid a^2=b^2=1}$ and let $\sigma$ interchange
+the generators. For $G=D_\infty\rtimes_\sigma\Z$ use untwisted integral
+coefficients. Let $f$ be the map from the homology of one vertex orbit
+of the quotient line to the point. On the Cappell summand of $\ker f_3$,
+identified below with $F=x\mathbb F_2[x]$, the projection of the Moore
+boundary for $n=4$ is
+\[
+ \begin{cases}
+ \ker\lambda & r=1,\\
+ F & r\ge2,
+ \end{cases}
+ \qquad
+ \lambda(w)_o=\sum_{k\ge0}[x^{2^ko}]w\quad(o>0\text{ odd}).
+\]
+The full virtually cyclic assembly is an equivalence.
+\end{prop}
+\begin{proof}
+The line assembles to the point by [BT, 11.3] for the quotient to $\Z$
+and [BFL, 7.14]. Multiplying the virtually cyclic space by this line
+does not change its homology. On each stabilizer with infinite projection
+use the finite-family comparison, and otherwise the line contracts
+equivariantly. Projection of the product to the line also gives an
+equivalence since its stabilizers are virtually cyclic.
+Thus for $M=\LL(\Z[D_\infty])$ the arrow $f$ is the second arrow of
+$M\xrightarrow{1-\sigma}M\to Y(G)$ by the cellular line.
+Its cofiber is $\Sigma M$.
+
+For the decoration, [CK, 1.1] gives $\mathrm{Wh}(D_\infty\times\Z^j)=0$
+for all $j\ge0$. Project successively from Laurent $K_1$ to the lower
+summands of [LS]. Trivial units give at most a free class under the
+first projection (the exponent of the new variable times the unit
+class), and zero under the second. Hence reduced $K_0$ and all negative
+groups vanish. The decoration comparisons of [Ra, Section 17] are
+isomorphisms compatible with the switch. By [CDK, 6.4] the Cappell
+summand maps isomorphically to the relative term modulo the finite
+family in degree three. Its complement is the finite-family image,
+preserved by the switch. The Cappell inclusion respects the switch
+by [BDK]. In the notation of [BDK, Theorem 11] put
+\[
+ U'=\frac{x(\Z/4)[x]}{\ang{2x^{2i}-2x^i\mid i>0}_{\rm add}} .
+\]
+On $U'\oplus F$ the difference map is $(P,L)\mapsto(0,\bar P)$.
+Here the minus in $1-\sigma$ has no effect in $F$. In the rotated
+long exact sequence the middle group $D$ is $\pi_3 M$ and its
+projection to $B$ is the difference, up to sign. Thus on these
+coordinates the extension is
+\[
+ 0\longrightarrow 2U'\oplus F\longrightarrow U'\oplus F
+ \xrightarrow{\ (P,L)\mapsto\bar P\ } F\longrightarrow 0 .
+\]
+Indeed modding out by twice $U'$ removes all its displayed relations.
+Both this calculation and the finite-family complement use only a
+switch-invariant decomposition on groups. The additive generators $x^o$ and $x^{2^ko}-x^o$
+for $k>0$ have orders four and two respectively and are independent:
+the inverse substitution recovers each monomial with precisely the
+defining relations. Doubling any lift of $w$ consequently gives
+$\sum_o\lambda(w)_o\,2x^o$. This proves the formula.
+
+For instance the class $j_1[x]$ in [BDK, Example 13] is represented by
+the dimension-one negative quadratic complex with differential $2I$ and
+\[
+ \psi_0=\begin{pmatrix}2a&1\\1&b\end{pmatrix},\qquad
+ \psi_1=\begin{pmatrix}-2a&0\\-2&-b\end{pmatrix}.
+\]
+Here $\psi_1+\psi_1^*=-2\psi_0$ and $\psi_0$ is invertible modulo two.
+Transposing the latter refinement matrix $\psi_1$ changes it by the
+boundary of an off-diagonal entry in resolution degree two.
+Concretely $\psi_1^*-\psi_1$ is $A-A^*$ with $A_{12}=-2$
+and other entries zero, the even resolution differential with
+negative sign involution. The boundary $x$ needs order four, whereas $x+x^2$ lifts by $x-x^2$
+in $U'$. After the edge is attached $j_1[x]$ still has order four
+in the point group since its double is outside the image of the difference.
+\end{proof}
+
+\section{Descent of a specified path}
+For any integer $n$ and the full assembly $f$ put
+\[
+ \mathcal P(f)=X\times^h_Y Y\quad\text{over }(f,2),\qquad
+ \alpha:X\to\mathcal P(f),\quad a\mapsto(2a,fa,\mathrm{can}).
+\]
+A class $\xi=(b,y,p:fb\simeq2y)$ in degree $n$ has a strong solution if
+it belongs to $\im\alpha_n$. In particular the two endpoint homotopies
+must agree with $p$ up to homotopy relative to the endpoints.
+The kernel of forgetting paths is $Y_{n+1}/(fX_{n+1}+2Y_{n+1})$,
+by the fibre of $f-2$. Thus $4\xi=\alpha_n(2b)$ because twice the class
+less $\alpha_n b$ is in this kernel.
+
+For a finite $G$-set $S$ use the homology of the product with $S$ at
+both source and target. Let $R_S$ copy a list over all letters, sending
+a transport entry $g$ from $s$ to $gs$, and let $I_S$ forget the letters.
+These are duality-preserving functors because permutations transpose to
+their inverses. They act on the entire assembly arrow and on $\mathcal P$.
+Composition uses unitary reindexings as in Section 5. For $S=G/H$ one
+recovers the $H$-arrow by restricting to the fibre at $H$.
+
+\begin{thm}
+Let $G$ surject onto the additive plane $P=\mathbb F_q^2$ for odd $q$.
+Use subscripts $L$ and $0$ for coset sets of the inverse images of
+lines through zero and of zero. If $2y=fb$ and each $R_L y$ has an
+assembly preimage $a_L$, then a preimage of $y$ is
+\[
+       \sum_L I_La_L-I_0a_0-\tfrac{q-1}{2}b ,
+\]
+where $a_0$ is obtained by further restriction of any one $a_L$.
+If every $R_L\xi$ has a strong solution then so does $\xi$.
+\end{thm}
+\begin{proof}
+Use dot products on $U=\bigoplus_L\Z[P/L]$ and $V=\Z[P]\oplus\Z^q$,
+the last factor trivial. Let $\chi$ be the quadratic character extended
+by zero and $D_{ij}=\chi(i-j)$. Its row and column sums vanish, and
+$D^tD=qI-\mathbf1\mathbf1^t$: for different columns use the ratio of
+their linear factors, taking every field value except one.
+Thus
+$W=\left(\begin{smallmatrix}0&\mathbf1^t\\\mathbf1&D\end{smallmatrix}\right)$
+satisfies $W^tW=qI$.
+Choose linear quotient coordinates on each $P/L$ with pullback $j_L$.
+On its zero-sum part use $j_LD/q$ into $\mathbb Q[P]$.
+This is equivariant and isometric since $j_L^tj_L=qI$.
+Different images are orthogonal by joint uniform distribution and their
+dimensions sum to $q^2-1$. Send the constant vectors to the columns of
+$W$ in the orthonormal coordinates $\mathbf1_P/q,e_1,\ldots,e_q$.
+The resulting rational isometry has graph meeting $M=U\oplus(-V)$ in
+a primitive invariant Lagrangian $K$. Indeed this intersection is saturated
+of half rank, so unimodularity gives a surjection $\rho:M\to K^*$.
+The kernel is precisely $K$ since the rational graph equals
+its own orthogonal complement and we used its full integral
+intersection. For the pairing $B$ one has $B^{-1}\rho^*:K\hookrightarrow M$ and
+$\rho B^{-1}\rho^*=0$.
+
+We verify the resulting transfer relation at every orbit, including the
+point (compare [FH, 5.4]). Tensoring a $g$-entry with the matrix of $g$
+on a lattice $N$ defines $F_N$ with dual $F_{N^*}$. Apply this pointwise
+in any bounded controlled delooping. For a quadratic Poincar\'e complex
+$(C,\psi)$ take $E=F_MC$, $D'=F_{K^*}C$ and $j=F_\rho:E\to D'$.
+Use $B^{-1}$ on the lattice factor of the dual followed by $F_M(\psi_i)$
+to obtain each $\Psi_i$. Then $j\Psi_i j^*=0$ termwise. The pair
+$(j;0,\Psi)$ satisfies the relative cycle identities because the
+whole image of the boundary structure vanishes. To check duality let
+$h$ be the dimension of the complex at the chosen controlled stage
+and put $i=F_{K\hookrightarrow M}$. In the cone convention with
+terms $D'_r\oplus E_{r-1}$ the relative duality
+\[
+ (D')^{h+1-*}\longrightarrow\operatorname{Cone}(j)
+\]
+has first component zero and second component the signed suspension
+of $((1+T)\Psi_0)j^*$, with the quadratic sign included in $T$.
+Since $B^{-1}\rho^*$ is the inclusion of $K$, this factors as the
+suspended original duality on $F_K C$ followed by $(0,\Sigma i)$.
+The first map is a chain equivalence. The second is a degreewise
+split inclusion with quotient the cone of the identity of $D'$,
+hence a chain equivalence too. This is the relative test of [Ra].
+The splittings use ordinary integer matrices at each object.
+They need not be lattice intertwiners. Finite replication changes
+no control coordinate and these splitting matrices have propagation
+zero. Thus the argument applies at each level of [CP, Definition 4.16].
+The two permutation lattices give precisely the copy-and-forget
+functors, and the negative form on the second negates its class.
+Passing to the colimit gives
+\[
+ A=\sum I_L R_L-I_0R_0=q\quad\text{on orbit homotopy groups}.
+\]
+At the point this proves the first formula, since the image of
+the first two terms is $qy$ and the last subtracts $(q-1)y$.
+Restriction to zero through any chosen line uses the identification
+of the composite finite cover with the zero-subgroup cover.
+The same identification respects the paths in $\mathcal P$.
+
+For the strong assertion write $\Delta=q-A$ and
+$b'=\sum I_L a_L-I_0 a_0$ using the strong solutions on the covers.
+Then $\alpha_n b'=A\xi$. On the source $\Delta$ lowers the skeletal
+filtration because it acts trivially on the homotopy groups of the cell
+quotients. Every class has finite filtration by compactness. At the point
+it acts trivially, so once both endpoints vanish one more application
+kills the loop. Choose an even $k$ with $\Delta^k\xi=0$. Then
+\[
+ a=\sum_{j=0}^{k-1}q^{k-1-j}\Delta^j b'
+      -\frac{q^k-1}{2}b
+\]
+has $\alpha_n a=\xi$ by telescoping, $4\mid q^k-1$ and the identity for
+$4\xi$ above. This uses an orbitwise bordism together with a filtration
+argument and requires no simultaneous choice of orbitwise fillings.
+\end{proof}
+
+\input{references}
+\end{document}
