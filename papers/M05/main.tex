@@ -224,7 +224,10 @@ $L=\bigvee_S\Sigma E$. There are triangles
 with comparison $j:F\to C$. One has
 $\pi_n F=M\otimes_R\pi_{n-2}E$ and $b$ is induced
 by $M\hookrightarrow R^{(S)}$ by tensoring with
-$\pi_{n-2}E$. This induced map can have kernel.
+$\pi_{n-2}E$. This induced map can have kernel. In these triangles
+$T_1$ includes the vertex, and the prime on $T'$ or $B'$
+always denotes the cofiber of the vertex map, whether or not
+that map is injective on groups.
 Indeed prior to balancing
 the graph cofiber is 2-connective with homology $M$
 in degree two alone. Split the free idempotent $uv$
@@ -248,8 +251,23 @@ $\Z^{(J)}$ since the boundary image is free abelian.
 Then $w(p)=\sum_x a(px)x^{-1}$ on cycles $p$.
 Alternatively allow separate scalar functions provided
 each translated cycle has finite total support in
-$(j,x)$. Differences for equal $w$ are gradients
-coordinatewise, by path integration. Use chosen words
+$(j,x)$. For the extension assertion, let $C_1$ be the integral edge
+group. The sequence $M\to C_1\to J_0$ splits over $\Z$ since
+$J_0$ is free as an abelian group. Extend the entire map
+$[1]w:M\to\Z^{(J)}$ along a single such splitting. Here $[y]$
+takes the coefficient of $y\in G$. For $p\in M$ the identities
+\[
+ a(px)=[1]w(px)=[x^{-1}]w(p)
+\]
+give the stated finiteness. Conversely for separate functions
+with this finiteness the formula for $w$ is right linear,
+by replacing $x$ by $h^{-1}x$ in the formula for $w(ph)$.
+Differences for equal $w$ are gradients
+coordinatewise, by path integration. If the difference takes
+values in the direct sum, integration from $1$ gives a
+direct-sum-valued primitive, since each path is finite.
+For unrestricted separate functions the primitive may take
+values in the product. Use chosen words
 to label each arrow $g$ by the integral from $x$ to
 $gx$. On a generator use its own edge. Composition
 and reversal defects have finite total support by
@@ -433,6 +451,27 @@ the cylinder ends collapse and $y_1$ is constant
 in its cylinder coordinate. Substitution of
 $(A^*-1)y_2-\eta y_2y_1$ kills the first term by
 the cofiber triangle and leaves a multiple of $\eta$.
+To spell out the mapping torus calculation, take the normal
+subgroup $a=0$ with coordinates $(b,c)$. Conjugation by
+$(1,0,0)$ sends $(b,c)$ to $(b,c+b)$, so $y_1$ is the first
+circle of this fiber and $y_2$ the second. Use the gluing
+convention giving this monodromy. Reversing the base generator
+only changes the signs in the argument. In the stable splitting
+of the fiber, the restriction of the second output to either
+axis has degree one. The component on the twofold smash is
+the stable Hopf construction of multiplication. Write
+$\partial_A$ for collapse of a fiber to obtain the suspended
+fiber with disjoint basepoint. The stable triangle has successive
+arrows
+\[
+ (T_A)_+\xrightarrow{\partial_A}\Sigma(\mathbb T^2_+)
+     \xrightarrow{\Sigma(A-1)}\Sigma(\mathbb T^2_+),
+\]
+where $T_A$ denotes the mapping torus and the arrows are taken
+on suspension spectra. The product $x y_1$ is represented on
+the cylinder by the base parameter smashed with the first fiber
+coordinate. It is $(\Sigma y_1)\partial_A$ up to orientation.
+Consequently it is $\pm(\Sigma(\eta y_2y_1))\partial_A$.
 Products containing the pair still factor through
 $\eta$ by the stable diagonal. More explicitly, for each
 finite subset of size at least two, first project to just
@@ -455,6 +494,10 @@ which prescriptions can subsequently be imposed.
 
 \section{Graph calculation and correction}\label{sec8}
 We call a projection to a one-circle summand a single component.
+The degree convention is that a label circle contributes one
+suspension and localization contributes another. Thus on
+$\pi_k C$ a single lies in $\pi_{k-2}E$, whereas differences
+of null paths on a $k$-sphere lie in $\pi_{k-1}E$ per single.
 For the class of the lifted disk used below, take its
 characteristic map before balancing and then smash over
 the sphere group ring with the given coefficient spectrum.
@@ -544,6 +587,8 @@ With $r=v_P D_I(u)$ as above, $w=(wv)u$ gives $D_J(w)=(wv)_P D_I(u)=w_P r$.
 For a coordinate $w_s$ of the boundary this gives
 $(br)_s=\tau e_s$, and $rj=\sigma v_Pu_P=\sigma\,1$.
 
+In particular neither of the next two diagram chases requires
+a monomorphism after tensoring the inclusion of cycles.
 A kernel element of
 $\pi_n T'\to\pi_n B'$ maps to zero on $F$ by
 injectivity of $j$, so lifts from $\ell\in\pi_n L$.
@@ -553,8 +598,12 @@ comes from $x\in\pi_n E$ lifting to $z\in\pi_{n+1}B'$.
 For its image $y$ in $C$, $bry=\tau ey=0$. Subtract
 assembly of a lift of $\sigma ry$ in $T'$ from $z$.
 This changes $x$ only by a class zero in $T$.
-Now $r(y-j\sigma ry)=0$. Rename the corrected
-classes $z,y,x$. Take $k=n+1$ and $P=\pi_{n-1}E$. Then $D_J(w)y=(wv)_P D_I(u)y=w_P r y=0$.
+Now $r(y-j\sigma ry)=0$. Explicitly, if $t'$ is the lift, the new representative in
+$\pi_{n+1}B'$ is $z-A't'$ with $A':T'\to B'$ the comparison.
+Its boundary in $\pi_n E$ is $x-\partial_T t'$, and
+$\partial_T t'$ maps to zero in $\pi_n T$ by the vertex
+sequence. Its image in $\pi_{n+1}C$ is $y-j\sigma r y$,
+as required. Rename the corrected classes $z,y,x$. Take $k=n+1$ and $P=\pi_{n-1}E$. Then $D_J(w)y=(wv)_P D_I(u)y=w_P r y=0$.
 Fix a representative of $z$ throughout.
 \section{Path calculus on the actual arrows}\label{sec9}
 Write $D(\mathcal N)=\cof(\LL(q_{\mathcal N}))$
@@ -691,9 +740,12 @@ arrow, with contractible cofiber. The resulting
 path there is the class of the unlabelled lift,
 also obtained by pushing forward that lift from
 trivial labels. Adding a loop shifts a sum by the
-same loop by coordinate inclusion. Consequently
-translation between opposite fibers is bijective
-and every element has an inverse.
+same loop by coordinate inclusion. More explicitly, over a fixed family $a$ choose a path $p$.
+For a path $p'$ over $-a$, the sum $p+p'$ lies over the zero
+family. It differs from the identity path by a unique loop.
+Subtracting this loop from $p'$ gives an inverse to $p$.
+The kernel over the zero family therefore has exactly the
+ordinary loop group law.
 
 For a gradient the conjugated unlabelled rule is
 an actual lift. Constants in the primitive cancel
@@ -754,6 +806,24 @@ bijects the support in the pairs $(g,x)$ on a fixed cycle,
 even though it can destroy pointwise finiteness on
 individual edges.
 
+Here is the path bookkeeping for the row construction.
+Denote the fixed full path by $\Gamma$ and the lattice
+map $e_i\mapsto\sum_g a_{gi}e_g$ by $m_A$.
+The path copied from $(m_A)_*\Gamma$ gives a single point
+of the path torsor for the $G$ blocks. Transport it by the
+one blockwise functor whose $g$th component is $T_g$.
+This functor preserves the finite-total ideal, since it
+performs a bijection on positions in each block. It sends a
+gradient section to a gradient section, with primitive
+$b_g(xg)$ in block $g$ if the old primitive was $b_g(x)$.
+The comparison at the vertex is the permutation with the same
+coefficient action as on the lower functor. Thus this operation
+descends through the gradient quotient. It acts on the kernel
+by the direct sum of the actions of $g$ on $\pi_n E$, as is
+seen on finite corners. Applied to two coordinates at once in
+each block it commutes with both projections and addition of
+labels, including their vertex comparisons.
+
 For two rows use the paired matrix on the same
 full path. Before translation, addition is the
 joint path definition by the actual copy formulas.
@@ -777,8 +847,15 @@ $xg$ into $xhg$. On the path itself the position functors satisfy
 $T_hT_g=T_{hg}$, since an input at $xhg$ is first moved to $xh$
 and then to $x$ and its coefficient is acted on by $hg$.
 Using this identification on the vertex as well gives the same
-comparison triangle as in Section~\ref{sec9}. The reindexing
-therefore introduces no additional loop in the kernel.
+comparison triangle as in Section~\ref{sec9}. For precision, let $P_h$ be the block permutation sending $g$
+to $hg$ and $\mathcal T$ the simultaneous varying translation.
+Then $m_{hA}=P_hm_A$ and
+$\mathcal T P_h=P_h T_h^{\rm all}\mathcal T$, where
+$T_h^{\rm all}$ applies the same translation everywhere.
+The fold absorbs $P_h$ and intertwines $T_h^{\rm all}$ with
+$T_h$. These identities use the same reindexing maps on
+both sides of each square. The reindexing therefore
+introduces no additional loop in the kernel.
 Thus $w\mapsto\Phi(wv)$ splits the scalar extension
 $R$-linearly, since $vu=1$. This avoids any assertion
 about composition of two arbitrary group ring
@@ -818,7 +895,11 @@ that path. On $E$ compare the transported
 identification with the second prescribed one.
 The discrepancy is a loop in the fiber over the
 specified map to $Y$, hence after translation a
-map $\lambda:\Sigma E\to K$. Explicitly the fiber
+map $\lambda:\Sigma E\to K$. Here a comparison over
+$M(B,Y)$ includes a path between the lifts in $M(B,X)$
+and a filling identifying its projection with the prescribed
+bottom comparison. Equality of components in $M(B,Y)$
+alone would not supply such data. Explicitly the fiber
 of lifts over $M(B,Y)$, based at the second lift,
 is $M(B,K)$, with restrictions to $M(E,K)$.
 In its homotopy fiber a point consists of a map
@@ -886,7 +967,18 @@ specified contraction. Its augmentation is constant.
 The split inclusion of Section~\ref{sec5} identifies its
 reduced class with the label loop of Section~\ref{sec8}.
 Since the coefficient at $1$ is unchanged this
-is the suspended identity on groups. Evaluating
+is the suspended identity on groups. In the notation of
+Section~\ref{sec14}, $K$ for a single circle identifies with
+$\widetilde{\LL}(\A[\Z])\simeq\Sigma E$. The composite on
+representatives is
+\[
+ S^{n+1}\xrightarrow{z}B'\xrightarrow{\partial}\Sigma E
+          \xrightarrow{\lambda}K\longrightarrow\LL(\A[\Z]).
+\]
+The last map is the inclusion of the augmentation fiber.
+Under the circle splitting the two components of the last
+two arrows together are zero and the identity on groups,
+up to the common orientation sign. Evaluating
 $\lambda\partial$ on $z$ uses $\partial z=\Sigma x$.
 Thus the difference of the trivial and gradient
 paths is $\pm x$. The gradient section was divided
@@ -989,7 +1081,12 @@ normalized primitive $a$, so
 \[
                   c(g,h)=a_g+g a_h-a_{gh}.
 \]
-Only this difference needs finite support.
+Only this difference needs finite support. More precisely the
+surjection on $H^2$ first gives a lift of the cohomology class.
+Choose a normalized representative $c$ of that lift and then
+a normalized $a$ in the coinduced module. The finite sums
+$\sum_y c(g,h)(y)$ reduced modulo two need only represent
+$\alpha$ up to a coboundary. We never sum the entries of $a_g$.
 
 Put $\Lambda=\Z[t,t^{-1}]$ with $\overline t=t^{-1}$.
 Use the additive category $\mathcal M$ of free based families
@@ -1107,7 +1204,13 @@ sends the reduced part into the kernel of augmentation. The comparison at $\Z$ i
 sequence and vanishing of reduced projective and negative
 $K$-groups there. The Arf inclusion of \cite[p.~4]{D}
 is the identity on this term after localization at two, which
-detects the entire reduced source. Change of decoration commutes
+detects the entire reduced source. Indeed the defining map
+on the coefficient in degree two is the nonzero endomorphism
+of $k$. The reduced filtration in total degree four has just
+this one quotient, so there is no extension ambiguity. Moreover
+a homomorphism from $H_2(G;k)$ to the point term $\Z$ is zero.
+Consequently the inclusion is already determined integrally
+by its edge map. Change of decoration commutes
 with assembly by naturality of the orbit diagram. More explicitly,
 use the category of free modules over the transport groupoid
 before applying either decoration. Over a simplex of the free
@@ -1156,7 +1259,6 @@ In the topological case equality of Kirby--Siebenmann invariants
 also suffices without a spin hypothesis by \cite{D}. No prescribed
 homotopy equivalence is claimed to be realized.
 
-\clearpage
 \input{references.tex}
 \par\nobreak\bigskip
 \end{document}
