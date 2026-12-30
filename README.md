@@ -1,5 +1,7 @@
 # Farrell–Jones Manuscripts
 
+[简体中文](README.zh-CN.md)
+
 Eleven research drafts on assembly maps in algebraic K-theory and quadratic L-theory, with a related study of graph assembly for Karoubi L-theory.
 
 > **Status** · The manuscripts are works in progress. Independent human verification remains unconfirmed. The collection does not claim a solution of the general Farrell–Jones conjecture.
