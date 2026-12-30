@@ -391,6 +391,11 @@ has finite support. Only the finitely many unmatched rows of $N^+$
 remain to be checked, and each is finite. Thus $f^+$ factors through
 a finite positive family. This identifies the ideal exactly.
 The diagonal provides a section and essential surjectivity.
+More explicitly the pair $(V_M,1)$ is a morphism from $M$ to
+the diagonal on $M^-$. Its two unitary defects are projections
+onto finite unmatched labels on the positive side, with zero
+negative part. It is therefore a unitary isomorphism in the
+quotient, natural there by \eqref{match}.
 
 In $\B(\A)$ countable block repetition $W$ satisfies
 $1\oplus W\cong W$ by a unitary reindexing. Flasqueness and the
@@ -428,8 +433,20 @@ For $q_M=v_Mv_M^*$ use the functor
 Its maps lie in $q_N Q(S)q_M$. The inverse on this morphism
 group sends $b$ to $v_N^* b v_M$. Conjugate transpose corresponds
 to duality for the standard forms on the self-adjoint summands.
-The image contains the free generator and hence its finite sums
-up to isomorphism. After idempotent completion every finitely
+In detail, put $Q=Q(S)$. The standard form
+$(x,y)\mapsto x^*y$ on $q_M Q$ is nonsingular. A right linear
+functional $\lambda$ on this module is represented by
+$x=\lambda(q_M)^*$, since $\lambda(q_M)q_M=\lambda(q_M)$.
+Under these identifications the adjoint of $v_N f v_M^*$ is
+$v_M f^* v_N^*$. This gives the duality isomorphism, including
+compatibility with biduality.
+
+For a sum of $d$ copies of $U$, with inclusions $i_a$, the row
+of entries $v_{U^d}i_a$ gives a unitary from $Q^d$ onto
+$q_{U^d}Q$. Its adjoint is the inverse by the biproduct
+identities. These unitaries intertwine every matrix over $Q$,
+so the composite from free $Q$-modules via the paired category
+is naturally isometric to the usual inclusion into projectives. After idempotent completion every finitely
 generated projective occurs. Here we complete with duality,
 allowing arbitrary idempotents with the dual idempotent on the
 dual object. We have not assumed that every projective is itself
@@ -523,7 +540,12 @@ $d(gx)+L_g(x)-d(x)$. It vanishes on $a,b,j(H)$ and therefore
 on their subgroup. This diagonal change of basis belongs to the
 paired category even if $d$ is unbounded. It is the same on
 both sides and every diagonal entry is unitary.
-The output again comes from $R[w^{\pm1}]$.
+The output again comes from $R[w^{\pm1}]$. Indeed the new
+pair still differs in only finitely many entries for each input,
+since the same diagonal acts on both sides. This gives a pair
+over the smaller ring before extension of scalars. The argument
+requires neither a bound on $d$ nor a joint finite exceptional
+set for the subgroup.
 
 \term{The common endpoint}
 At $x_*$ put $c_0=\gamma(b,x_*)$ and
@@ -559,7 +581,15 @@ circle leaves just the subsets $\{1,2\}$ and $\{1,3\}$, where
 position three is the duplicate. The latter misses output
 position two, even after the coefficient map. On $\{1,2\}$
 the duplicate is at the point and the ordered output is $(z,w)$
-without transposition. This term is $+L_n(\Z\phi)$.
+without transposition. This term is $+L_n(\Z\phi)$. In particular, the fact that
+$c_0$ need only commute with $\phi(H)$ causes no change of
+variables in the ambient group ring. We use the homomorphism
+$\Z\times H\to H$, $(v',h)\mapsto c_0^{v'}\phi(h)$ on the
+coefficient group, leaving the first two circles in place.
+The two singleton projections of the diagonal can each be
+computed by forgetting the other circle. Both composites are
+the identity, so no choice of a splitting of the diagonal or
+division by two enters the calculation.
 \end{proof}
 
 Consequently, for $v\in E_{n-2j}$,
@@ -608,13 +638,27 @@ over the decoration changes in the Rothenberg sequences
 \cite[Theorem 17.2 and Definition 17.7]{Ran}. This applies
 naturally, including on the coefficient diagrams for assembly.
 For a real $C^*$-algebra $B$, the resulting groups $L_n(B)\loc$
-identify naturally with $\KO_n(B)\loc$. The comparison on the
+identify naturally with $\KO_n(B)\loc$. To specify the degree
+shift, Theorem B of \cite{LNS} gives, in degrees $0,1,2,3$,
+the groups $\KO_0$, $\operatorname{coker}(\eta:\KO_0\to\KO_1)$,
+$\ker(\eta:\KO_6\to\KO_7)$ and $\KO_7$. Here $\eta$ denotes
+the real Hopf class. Its action vanishes after inverting two.
+If $\xi\in\KO_4(\R)$ is the standard generator, then
+$\xi^2=4\beta_{\R}$ for the real Bott generator $\beta_{\R}$.
+Multiplication by $\xi$ is therefore invertible there. This
+accounts for the shift by four in the last two groups and
+extends the identification to negative degrees.
+The comparison on the
 assembly arrow is essential. By \cite[Theorems B, 7.1 and 7.4,
 Remark 7.5]{LNS}, after inverting two and passing to periodic
 $K$-theory the composite of real group-ring assembly with
 reduced completion corresponds to real Baum--Connes assembly.
 Here the proper classifying space can be taken to be $EK$.
-See also the comparison diagram in \cite[(5.1)]{LS}.
+In applying this square one uses the periodicized comparison
+itself on both vertical sides. The list of groups alone would
+not identify the horizontal map. Periodicization is valid also
+on the source since the telescope commutes with smashing with
+$BK_+$. See also the comparison diagram in \cite[(5.1)]{LS}.
 
 Finally $E_m\to L_m(\R)$ is multiplication by eight in
 signature coordinates for $4\mid m$ (the integral generator has
@@ -694,8 +738,14 @@ $V_N^*f^-V_M$ is bounded, and countable repetition of a fixed
 bounded map has the same norm. Thus both the filtration and
 the swindle survive. In the functor to projectives the equality
 $\End(U)=Q_b(S)$ and the bounded inverse on morphism groups
-give the same completion argument. This proves that
-$(\iota_b)_*$ is an isomorphism.
+give the same completion argument. More precisely the finite
+positive subcategory is unchanged, since every finite matrix
+extends to a bounded adjointable operator. The quotient is now
+the category of negative families with bounded adjointable
+extensions, with the same row and column condition. Its
+repetition functor is defined on this category itself.
+Thus $(\iota_b)_*$ is an isomorphism. This argument does not
+approximate unbounded operators by bounded ones.
 
 All the weighted permutations in Section~\ref{recover} extend
 to unitaries. Thus $\widehat\rho$ lifts to
@@ -764,8 +814,16 @@ observation to $y-A_{H,n}r_n^{\mathrm{loc}}(y)$ and obtain
 \begin{equation}\label{support}
             d_{k,n}\loc(y)=\pr_k r_n^{\mathrm{loc}}(y).
 \end{equation}
+Indeed $d_{k,n}$ factors after localization as augmentation
+following $k$ applications of $D$, each carrying the relevant
+completion kernel to the next one. This uses kernel invariance
+in degrees $n,n-2,\ldots,n-2k+2$ and requires no uniform bound
+on powers of two in the unlocalized kernels.
 The right-hand sides are coordinates of a single element of the
-localized direct sum. For $y$ coming from $Y_n$ every integral
+localized direct sum. Choose a representative $v/2^a$ of
+$r_n^{\mathrm{loc}}(y)$ with $v\in X_n$. One finite set,
+the support of $v$ in \eqref{coordinates}, works for all $k$
+in \eqref{support}. For $y$ coming from $Y_n$ every integral
 coordinate embeds in its localization. Only finitely many of
 these coordinates can therefore be nonzero.
 There is no interchange of localization with an infinite product.
