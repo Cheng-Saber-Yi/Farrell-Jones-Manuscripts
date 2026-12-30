@@ -1,5 +1,7 @@
 # Farrell–Jones Manuscripts
 
+**Yi Cheng and Yuetong Luo**
+
 Eleven research drafts on assembly maps in algebraic K-theory and quadratic L-theory, with a related study of graph assembly for Karoubi L-theory.
 
 > **Status** · The manuscripts are works in progress. Independent human verification remains unconfirmed. The collection does not claim a solution of the general Farrell–Jones conjecture.
@@ -9,15 +11,15 @@ Eleven research drafts on assembly maps in algebraic K-theory and quadratic L-th
 | ID | Manuscript (PDF) | Pages | Source |
 |:---|:---|---:|:---|
 | M01 | [Cyclic detection and abelian retractions in low-degree integral assembly](papers/M01/M01-Low-Degree-Integral-Assembly.pdf) | 15 | [TeX](papers/M01/main.tex) · [References](papers/M01/references.tex) |
-| M02 | [Integral algebraic K-assembly for tree actions and three-dimensional Poincaré duality groups](papers/M02/M02-Tree-Actions-and-Poincare-Duality.pdf) | 32 | [TeX](papers/M02/main.tex) · [References](papers/M02/references.tex) |
+| M02 | [Integral algebraic K-assembly for tree actions and three-dimensional Poincaré duality groups](papers/M02/M02-Tree-Actions-and-Poincare-Duality.pdf) | 33 | [TeX](papers/M02/main.tex) · [References](papers/M02/references.tex) |
 | M03 | [Algebraic K-theory of signed Higman groups and groups acting on trees](papers/M03/M03-Signed-Higman-Groups.pdf) | 32 | [TeX](papers/M03/main.tex) · [References](papers/M03/references.tex) |
-| M04 | [Integral Dennis traces, local orbit tests and delayed cancellation in algebraic K-theory](papers/M04/M04-Dennis-Traces-and-Delayed-Cancellation.pdf) | 30 | [TeX](papers/M04/main.tex) · [References](papers/M04/references.tex) |
+| M04 | [Integral Dennis traces, local orbit tests and delayed cancellation in algebraic K-theory](papers/M04/M04-Dennis-Traces-and-Delayed-Cancellation.pdf) | 31 | [TeX](papers/M04/main.tex) · [References](papers/M04/references.tex) |
 
 ## Quadratic L-theory and related assembly problems
 
 | ID | Manuscript (PDF) | Pages | Source |
 |:---|:---|---:|:---|
-| M05 | [Integral injectivity of quadratic assembly in cohomological dimension two](papers/M05/M05-Quadratic-Assembly-in-Dimension-Two.pdf) | 18 | [TeX](papers/M05/main.tex) · [References](papers/M05/references.tex) |
+| M05 | [Integral injectivity of quadratic assembly in cohomological dimension two](papers/M05/M05-Quadratic-Assembly-in-Dimension-Two.pdf) | 19 | [TeX](papers/M05/main.tex) · [References](papers/M05/references.tex) |
 | M06 | [One-degree tests and a single ring for ultimate quadratic assembly](papers/M06/M06-One-Degree-Tests.pdf) | 17 | [TeX](papers/M06/main.tex) · [References](papers/M06/references.tex) |
 | M07 | [Periodic axes and integral quadratic assembly for groups acting on trees](papers/M07/M07-Periodic-Axes-and-Quadratic-Assembly.pdf) | 16 | [TeX](papers/M07/main.tex) · [References](papers/M07/references.tex) |
 | M08 | [First returns and graph assembly for Karoubi L-theory](papers/M08/M08-First-Returns-and-Graph-Assembly.pdf) | 13 | [TeX](papers/M08/main.tex) · [References](papers/M08/references.tex) |
