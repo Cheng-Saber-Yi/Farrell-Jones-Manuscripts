@@ -433,7 +433,7 @@ where \(\bar A_i\) is spanned by labels outside \(E\). These bimodules are free 
 \begin{equation}\label{dpos}
  D=C\oplus\bigoplus_{j\ge1}\ \bigoplus_{g\in P^j} Rg.
 \end{equation}
-To verify the identification, move intervening edge-group labels across the balanced tensor products, then to use coset representatives in the usual normal form. The ring \(A\) is also the ring pushout of \(A_1\leftarrow C\to A_2\), by its universal property.
+To verify the identification, move intervening edge-group labels across the balanced tensor products and then use coset representatives in the usual normal form. The ring \(A\) is also the ring pushout of \(A_1\leftarrow C\to A_2\), by its universal property.
 \begin{prop}\label{target}
 There is an equivalence
 \begin{equation}\label{treesplit}
@@ -756,10 +756,12 @@ $U_0'({}^x V_0'-{}^{xe}({}^{e^{-1}}\!V_0'))=0$ at $xy$.
 Thus $(Q')^3=0$, while the lower right block of $(Q')^2$
 is nonzero. Treating the four coefficients as untwisted
 would give $U_0'(V_0'-{}^{e^{-1}}\!V_0')\ne0$ at $xy$.
-Moreover $x$ and $xe$ already give the same based state
-at length one, by comparing the two words of length three
-above. This illustrates both the need for the action and
-the ambiguity of the first letter.
+For $d=3$ the words $(x,y,x)$ and $(xe,e^{-1}y,x)$ have
+the same product $xyx$. Their successive prefix offsets,
+including that of the empty prefix, are $1,e,1,1$.
+Thus $e\in B$ by \eqref{Bset}, and $[x]_1=[xe]_1$ in $U_1$
+although $x\ne xe$. This illustrates both the need for the
+action and the ambiguity of the first letter.
 \end{rem}
 
 \section{Lifting a nilpotent matrix to a free group}\label{nilwin}
